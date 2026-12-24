@@ -1,0 +1,284 @@
+{
+ "info": {
+  "species": "mouse",
+  "shape": [
+   200,
+   400,
+   200,
+   51
+  ],
+  "voxel_mm": [
+   0.055,
+   0.055,
+   0.055
+  ],
+  "shells_bval_count": {
+   "0": 5,
+   "4000": 46
+  },
+  "n_volumes": 51,
+  "mask_voxels": 3247274,
+  "dti_shell": 4000.0,
+  "prep_notes": "",
+  "gradient_check": {
+   "identity_score": 0.8148,
+   "best_score": 0.8667,
+   "best_transform": [
+    [
+     1,
+     0,
+     0
+    ],
+    [
+     0,
+     1,
+     0
+    ],
+    [
+     0,
+     0,
+     -1
+    ]
+   ],
+   "applied": true,
+   "wm_fa_threshold": 0.318,
+   "top5": [
+    [
+     0.8667,
+     [
+      [
+       1,
+       0,
+       0
+      ],
+      [
+       0,
+       1,
+       0
+      ],
+      [
+       0,
+       0,
+       -1
+      ]
+     ]
+    ],
+    [
+     0.818,
+     [
+      [
+       1,
+       0,
+       0
+      ],
+      [
+       0,
+       -1,
+       0
+      ],
+      [
+       0,
+       0,
+       1
+      ]
+     ]
+    ],
+    [
+     0.8148,
+     [
+      [
+       1,
+       0,
+       0
+      ],
+      [
+       0,
+       1,
+       0
+      ],
+      [
+       0,
+       0,
+       1
+      ]
+     ]
+    ],
+    [
+     0.8125,
+     [
+      [
+       1,
+       0,
+       0
+      ],
+      [
+       0,
+       -1,
+       0
+      ],
+      [
+       0,
+       0,
+       -1
+      ]
+     ]
+    ],
+    [
+     0.7935,
+     [
+      [
+       1,
+       0,
+       0
+      ],
+      [
+       0,
+       0,
+       -1
+      ],
+      [
+       0,
+       1,
+       0
+      ]
+     ]
+    ]
+   ]
+  },
+  "dti_measured": {
+   "AD_wm_p5_50_95": [
+    0.00028538384806298404,
+    0.00040496836046599913,
+    0.0007352503750155696
+   ],
+   "RD_wm_p5_50_95": [
+    8.951718375113532e-05,
+    0.00015583809659819835,
+    0.00024913648787833995
+   ],
+   "MD_gm_p5_50_95": [
+    0.00024444174713004433,
+    0.0003060865962209559,
+    0.0003588464861139451
+   ],
+   "FA_mask_p50_p90_p99": [
+    0.17082783579826355,
+    0.3939031958580017,
+    0.733869194984436
+   ],
+   "n_wm": 315875,
+   "n_gm": 1918517,
+   "wm_definition": "FA>=0.4"
+  },
+  "priors_derived_recipe": {
+   "wm_d_par_range": [
+    0.00025,
+    0.00075
+   ],
+   "wm_d_perp_range": [
+    5e-05,
+    0.00025
+   ],
+   "gm_d_iso_range": [
+    0.0002,
+    0.0004
+   ],
+   "csf_d": 0.002
+  },
+  "priors_used": {
+   "wm_d_par_range": [
+    0.0003,
+    0.0009
+   ],
+   "wm_d_perp_range": [
+    5e-05,
+    0.0003
+   ],
+   "gm_d_iso_range": [
+    0.00025,
+    0.0004
+   ],
+   "csf_d": 0.002
+  },
+  "priors_source": "fixed (grg1:mice_force_fit_api.py:28-38)"
+ },
+ "metrics": {
+  "species": "mouse",
+  "mask_voxels": 3247274,
+  "wm_voxels_dti": 315757,
+  "gm_voxels_dti": 1936938,
+  "force_vs_dti_fa": {
+   "spearman_rho": 0.9930097268051794,
+   "pearson_r": 0.991264283657074,
+   "mae": 0.01883983612060547,
+   "median_force": 0.15210659801959991,
+   "median_dti": 0.17089109122753143
+  },
+  "force_vs_dti_md": {
+   "spearman_rho": 0.9975659201352801,
+   "pearson_r": 0.9948419332504272,
+   "mae": 1.4899944744684035e-06,
+   "median_force": 0.00029526001890189946,
+   "median_dti": 0.0002959574921987951
+  },
+  "force_vs_dti_rd": {
+   "spearman_rho": 0.9980374286065223,
+   "pearson_r": 0.9949964284896851,
+   "mae": 2.19374078369583e-06,
+   "median_force": 0.000269103969912976,
+   "median_dti": 0.0002677117590792477
+  },
+  "medians_wm": {
+   "force_nd": 0.5241554379463196,
+   "force_odi": 0.37805861234664917,
+   "force_fw": 0.1190682202577591,
+   "force_wm_fraction": 0.6955840587615967,
+   "force_fa": 0.5194573998451233,
+   "force_unc_iqr_nd": 0.12601923942565918,
+   "force_unc_iqr_odi": 0.10298051685094833,
+   "force_entropy": 3.154310941696167,
+   "force_num_fibers": 1.4264057874679565
+  },
+  "medians_gm": {
+   "force_nd": 0.3271600902080536,
+   "force_odi": 0.6492298245429993,
+   "force_fw": 0.26081550121307373,
+   "force_wm_fraction": 0.43909934163093567,
+   "force_fa": 0.11649960279464722,
+   "force_unc_iqr_nd": 0.14098751544952393,
+   "force_unc_iqr_odi": 0.11867689341306686,
+   "force_entropy": 3.903965473175049
+  },
+  "n_eff_median_wm_gm": [
+   23.436880111694336,
+   49.59873962402344
+  ],
+  "wm_peak_count_fraction_1_2_3": [
+   0.4690759033053899,
+   0.49826290470203355,
+   0.03266119199257657
+  ],
+  "frac_mask_nd_at_0_or_1": 0.0,
+  "wm_definition": "DTI FA>=0.4 & DTI MD<1e-3 (P90 fallback if <1% of mask)",
+  "gm_definition": "0.05<DTI FA<0.2 & DTI MD<1e-3",
+  "fluid_fraction_mask_dti_md_ge_1e-3": 0.00043759781281160754,
+  "dti_comparator": "WLS DTI on b0 + smallest shell (b=4000), same subset FORCE uses for its DTI labels",
+  "tracking": {
+   "n_seeds": 300000,
+   "seed_voxels": 649456,
+   "stop": "continue while FORCE FA >= P50 (0.152) and FORCE wm_fraction >= 0.4",
+   "seed_rule": "FORCE FA >= P80 (0.253) & >=1 peak",
+   "step_mm": 0.027499999850988388,
+   "max_angle_deg": 45,
+   "min_length_mm": 0.5499999970197678,
+   "n_streamlines_raw": 112075,
+   "n_streamlines": 112075,
+   "median_length_mm": 3.8774999789893654
+  }
+ },
+ "source": {
+  "source": "Duke CIVM N54900 (Badea et al.), ex vivo C57BL/6 mouse, Fomblin; copy on grg1:mice_data (Patch2Self-denoised)",
+  "license": "lab-internal copy (CIVM); confirm sharing terms before redistribution",
+  "vivo": "ex vivo"
+ }
+}

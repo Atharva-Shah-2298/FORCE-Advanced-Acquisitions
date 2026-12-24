@@ -1,0 +1,347 @@
+{
+ "info": {
+  "species": "rat",
+  "shape": [
+   220,
+   128,
+   108,
+   325
+  ],
+  "voxel_mm": [
+   0.15,
+   0.15,
+   0.15
+  ],
+  "shells_bval_count": {
+   "0": 25,
+   "1032": 60,
+   "2078": 60,
+   "3994": 60,
+   "6038": 60,
+   "7756": 60
+  },
+  "n_volumes": 325,
+  "mask_voxels": 842552,
+  "dti_shell": 1031.608977,
+  "prep_notes": "",
+  "gradient_check": {
+   "identity_score": 0.5997,
+   "best_score": 0.6437,
+   "best_transform": [
+    [
+     1,
+     0,
+     0
+    ],
+    [
+     0,
+     -1,
+     0
+    ],
+    [
+     0,
+     0,
+     1
+    ]
+   ],
+   "applied": true,
+   "wm_fa_threshold": 0.438,
+   "top5": [
+    [
+     0.6437,
+     [
+      [
+       1,
+       0,
+       0
+      ],
+      [
+       0,
+       -1,
+       0
+      ],
+      [
+       0,
+       0,
+       1
+      ]
+     ]
+    ],
+    [
+     0.5997,
+     [
+      [
+       1,
+       0,
+       0
+      ],
+      [
+       0,
+       1,
+       0
+      ],
+      [
+       0,
+       0,
+       1
+      ]
+     ]
+    ],
+    [
+     0.5875,
+     [
+      [
+       1,
+       0,
+       0
+      ],
+      [
+       0,
+       1,
+       0
+      ],
+      [
+       0,
+       0,
+       -1
+      ]
+     ]
+    ],
+    [
+     0.581,
+     [
+      [
+       1,
+       0,
+       0
+      ],
+      [
+       0,
+       -1,
+       0
+      ],
+      [
+       0,
+       0,
+       -1
+      ]
+     ]
+    ],
+    [
+     0.5721,
+     [
+      [
+       1,
+       0,
+       0
+      ],
+      [
+       0,
+       0,
+       -1
+      ],
+      [
+       0,
+       1,
+       0
+      ]
+     ]
+    ]
+   ]
+  },
+  "dti_measured": {
+   "AD_wm_p5_50_95": [
+    0.0003476494362957696,
+    0.0005252928149485657,
+    0.001209489636853414
+   ],
+   "RD_wm_p5_50_95": [
+    6.445829089985069e-05,
+    0.0002126993045279146,
+    0.0004304314108747896
+   ],
+   "MD_gm_p5_50_95": [
+    0.00027040280736527977,
+    0.0003609851357790163,
+    0.0008432180548626816
+   ],
+   "FA_mask_p50_p90_p99": [
+    0.26854828000068665,
+    0.5090456604957581,
+    0.8856399655342102
+   ],
+   "n_wm": 160211,
+   "n_gm": 115037,
+   "wm_definition": "FA>=0.4 & MD<1.0e-3"
+  },
+  "priors_derived_recipe": {
+   "wm_d_par_range": [
+    0.00030000000000000003,
+    0.00125
+   ],
+   "wm_d_perp_range": [
+    5e-05,
+    0.00045000000000000004
+   ],
+   "gm_d_iso_range": [
+    0.00025,
+    0.0008500000000000001
+   ],
+   "csf_d": 0.002
+  },
+  "priors_used": {
+   "wm_d_par_range": [
+    0.00030000000000000003,
+    0.00125
+   ],
+   "wm_d_perp_range": [
+    5e-05,
+    0.00045000000000000004
+   ],
+   "gm_d_iso_range": [
+    0.00025,
+    0.0008500000000000001
+   ],
+   "csf_d": 0.002
+  },
+  "priors_source": "derived from this specimen's DTI: 5-95% AD/RD in WM, MD in GM, rounded outward to 0.05e-3; csf_d room-temperature water 2.0e-3"
+ },
+ "metrics": {
+  "species": "rat",
+  "mask_voxels": 842552,
+  "wm_voxels_dti": 160211,
+  "gm_voxels_dti": 116199,
+  "force_vs_dti_fa": {
+   "spearman_rho": 0.8515785141600646,
+   "pearson_r": 0.9012159109115601,
+   "mae": 0.14883242547512054,
+   "median_force": 0.13166406750679016,
+   "median_dti": 0.26845306158065796
+  },
+  "force_vs_dti_md": {
+   "spearman_rho": 0.9870283698967042,
+   "pearson_r": 0.9866557717323303,
+   "mae": 7.91882339399308e-05,
+   "median_force": 0.0003834638628177345,
+   "median_dti": 0.0003714410122483969
+  },
+  "force_vs_dti_rd": {
+   "spearman_rho": 0.9829724867399775,
+   "pearson_r": 0.9858723878860474,
+   "mae": 7.909152191132307e-05,
+   "median_force": 0.00034709397004917264,
+   "median_dti": 0.00031398743158206344
+  },
+  "medians_wm": {
+   "force_nd": 0.587314784526825,
+   "force_odi": 0.3534027934074402,
+   "force_fw": 0.05204572156071663,
+   "force_wm_fraction": 0.7849737405776978,
+   "force_fa": 0.3118591606616974,
+   "force_unc_iqr_nd": 0.12318108975887299,
+   "force_unc_iqr_odi": 0.10750310122966766,
+   "force_entropy": 3.5338971614837646,
+   "force_num_fibers": 1.8374645709991455
+  },
+  "medians_gm": {
+   "force_nd": 0.40436816215515137,
+   "force_odi": 0.5807861685752869,
+   "force_fw": 0.05299711227416992,
+   "force_wm_fraction": 0.546180248260498,
+   "force_fa": 0.08113845437765121,
+   "force_unc_iqr_nd": 0.10918886214494705,
+   "force_unc_iqr_odi": 0.0980556458234787,
+   "force_entropy": 3.8996622562408447
+  },
+  "n_eff_median_wm_gm": [
+   34.2572135925293,
+   49.385765075683594
+  ],
+  "wm_peak_count_fraction_1_2_3": [
+   0.3543264819519259,
+   0.4763031252535719,
+   0.16937039279450225
+  ],
+  "frac_mask_nd_at_0_or_1": 0.0,
+  "wm_definition": "DTI FA>=0.4 & DTI MD<1e-3 (P90 fallback if <1% of mask)",
+  "gm_definition": "0.05<DTI FA<0.2 & DTI MD<1e-3",
+  "fluid_fraction_mask_dti_md_ge_1e-3": 0.231629620486332,
+  "dti_comparator": "WLS DTI on b0 + smallest shell (b=1032), same subset FORCE uses for its DTI labels",
+  "tracking": {
+   "n_seeds": 300000,
+   "seed_voxels": 168511,
+   "stop": "continue while FORCE FA >= P50 (0.132) and FORCE wm_fraction >= 0.4",
+   "seed_rule": "FORCE FA >= P80 (0.223) & >=1 peak",
+   "step_mm": 0.07500000298023224,
+   "max_angle_deg": 45,
+   "min_length_mm": 1.5000000596046448,
+   "n_streamlines_raw": 303143,
+   "n_streamlines": 303143,
+   "median_length_mm": 6.150000244379039
+  }
+ },
+ "split_half": {
+  "n_vols_half": [
+   163,
+   162
+  ],
+  "voxels": 842552,
+  "split": "alternate volumes within each shell (b0 included)",
+  "fa": {
+   "spearman_rho": 0.964605379715029,
+   "icc_like_ccc": 0.9741800466888494,
+   "median_abs_diff": 0.014039110392332077
+  },
+  "md": {
+   "spearman_rho": 0.9798582064552034,
+   "icc_like_ccc": 0.99818978225431,
+   "median_abs_diff": 1.3286946341395378e-05
+  },
+  "nd": {
+   "spearman_rho": 0.9658450130953801,
+   "icc_like_ccc": 0.9817015881286908,
+   "median_abs_diff": 0.018269915133714676
+  },
+  "dispersion": {
+   "spearman_rho": 0.9664805344515035,
+   "icc_like_ccc": 0.98266871374684,
+   "median_abs_diff": 0.01963461935520172
+  },
+  "wm_fraction": {
+   "spearman_rho": 0.9645303355083129,
+   "icc_like_ccc": 0.9823319719086414,
+   "median_abs_diff": 0.02342742681503296
+  },
+  "csf_fraction": {
+   "spearman_rho": 0.9131261387207916,
+   "icc_like_ccc": 0.996635474548249,
+   "median_abs_diff": 0.008535334840416908
+  },
+  "num_fibers": {
+   "spearman_rho": 0.8258550845478635,
+   "icc_like_ccc": 0.8924903945841147,
+   "median_abs_diff": 0.10162979364395142
+  },
+  "dti_fa": {
+   "spearman_rho": 0.8128514340810601,
+   "icc_like_ccc": 0.88860913524808,
+   "median_abs_diff": 0.047928906977176666
+  },
+  "dti_md": {
+   "spearman_rho": 0.9724839228850398,
+   "icc_like_ccc": 0.995419003384639,
+   "median_abs_diff": 1.9506245735101402e-05
+  },
+  "timings": {
+   "half0_generation_s": 111.15203646000009,
+   "half0_fit_s": 290.3292994200019,
+   "half1_generation_s": 113.46092166798189,
+   "half1_fit_s": 300.93825392297003
+  }
+ },
+ "source": {
+  "source": "Utrecht post-mortem rat connectome, RCR01 (Sinke et al. 2018, BSF), Zenodo 10.5281/zenodo.11119038",
+  "license": "CC-BY-4.0",
+  "vivo": "ex vivo (perfusion-fixed, in skull, Fomblin)"
+ }
+}

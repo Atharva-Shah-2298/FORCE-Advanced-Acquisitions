@@ -1,0 +1,9 @@
+numpy
+scipy
+pandas
+matplotlib
+nibabel
+joblib
+ray
+svgutils
+graymatter_swissknife==1.4.3

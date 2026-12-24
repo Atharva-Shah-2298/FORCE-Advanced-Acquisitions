@@ -1,0 +1,216 @@
+{
+ "subject2": {
+  "dataset": "Szczepankiewicz et al. Data in Brief 2019 (doi:10.1016/j.dib.2019.104208), github filip-szczepankiewicz/Szczepankiewicz_DIB_2019, license BSD-3-Clause; in-vivo brain, Siemens 3T, TE 91 ms, 92x92x25 slab, motion-corrected merged series BRAIN_FWF_MERGED_mc (377 vols: 13 b0; LTE and PTE each 10/10/16/46 dirs at b=100/700/1400/2000; STE 50 each at b=100/700/1400/2000), exact b-tensors from xps.mat",
+  "why": "the DIPY qte_lte_pte release contains one Kerkela subject only; DIB2019 is the next preference (LTE+PTE+STE)",
+  "eval_slice": "z=12 (mid-axial, even), tissue masks from DTI on b0+LTE b<=1400 with subject-1 thresholds",
+  "voxels": {
+   "WM": 943,
+   "GM": 870,
+   "CSF": 411,
+   "all": 3054
+  },
+  "noise_sigma_over_S0_pct": {
+   "WM": 4.231009483337402,
+   "GM": 2.7901558876037598,
+   "CSF": 1.5140098333358765,
+   "all": 3.189176321029663
+  }
+ },
+ "protocol": "same stock matching (DIPY FORCEModel, k=50, beta=2000, posterior). Held-out: 5 folds of LTE/PTE directions per shell (b0 and STE always fitted). STE test: fit b0+LTE+PTE, predict all 200 STE. LTE->PTE: fit b0+LTE, predict all 82 PTE. rho: Spearman vs QTI+ (SDPdc, all 377 vols) with QTI-apparent atom labels.",
+ "libraries": {
+  "broad (v3 prior, 2M)": "gen_lib v3 prior regenerated at the DIB protocol (DIPY generator + b-tensor kernel)",
+  "v4 frozen subject-1 prior (2M)": "subject-1 empirical-Bayes seeds (results/eb_params_sm3_9k.npz, 9000 Kerkela TUNE voxels) and KDE bandwidth 2, unchanged; 1.75M atoms simulated at the DIB protocol + the same CSF branch (free-water-dominant atoms of the first 1.5M v3 atoms)",
+  "v4 prior learned on subject 2 (2M, ceiling)": "same recipe, seeds = NLLS fits on 4000 random voxels of subject 2 odd (TUNE) slices"
+ },
+ "table": {
+  "broad (v3 prior, 2M)": {
+   "heldout_pct_S0": {
+    "WM": 4.34040747969134,
+    "GM": 2.881856009806287,
+    "CSF": 1.8285487593319223,
+    "all": 3.4232250060488996
+   },
+   "ste_heldout_pct_S0": {
+    "WM": 4.019725804389897,
+    "GM": 3.0305331583186765,
+    "CSF": 2.2348613634982493,
+    "all": 3.4318900231066483
+   },
+   "lte2pte_pct_S0": {
+    "WM": 4.101995540954809,
+    "GM": 3.0994615125077183,
+    "CSF": 1.851267735674383,
+    "all": 3.447013038389304
+   },
+   "rho_vs_qtiplus_apparent": {
+    "md|WM": 0.9665,
+    "md|GM": 0.9987,
+    "md|CSF": 0.9767,
+    "md|all": 0.9949,
+    "fa|WM": 0.9129,
+    "fa|GM": 0.5499,
+    "fa|CSF": 0.1793,
+    "fa|all": 0.8402,
+    "ufa|WM": 0.9419,
+    "ufa|GM": 0.9819,
+    "ufa|CSF": 0.2845,
+    "ufa|all": 0.9772,
+    "c_md|WM": 0.7729,
+    "c_md|GM": 0.9881,
+    "c_md|CSF": 0.992,
+    "c_md|all": 0.9344,
+    "c_c|WM": 0.8896,
+    "c_c|GM": 0.2528,
+    "c_c|CSF": 0.3029,
+    "c_c|all": 0.565,
+    "mk|WM": 0.7563,
+    "mk|GM": 0.9795,
+    "mk|CSF": 0.9933,
+    "mk|all": 0.9703
+   }
+  },
+  "v4 frozen subject-1 prior (2M)": {
+   "heldout_pct_S0": {
+    "WM": 4.1543630887545,
+    "GM": 2.862223573111734,
+    "CSF": 1.8109384479840247,
+    "all": 3.3402747318706267
+   },
+   "ste_heldout_pct_S0": {
+    "WM": 4.0090799231147844,
+    "GM": 3.032544701383778,
+    "CSF": 2.309304369933994,
+    "all": 3.4465551288866725
+   },
+   "lte2pte_pct_S0": {
+    "WM": 4.0776253818239,
+    "GM": 3.0120484638359057,
+    "CSF": 1.884595721512515,
+    "all": 3.4001504752811087
+   },
+   "rho_vs_qtiplus_apparent": {
+    "md|WM": 0.9716,
+    "md|GM": 0.9993,
+    "md|CSF": 0.9787,
+    "md|all": 0.9951,
+    "fa|WM": 0.9117,
+    "fa|GM": 0.5769,
+    "fa|CSF": 0.5452,
+    "fa|all": 0.8617,
+    "ufa|WM": 0.9228,
+    "ufa|GM": 0.9909,
+    "ufa|CSF": 0.1278,
+    "ufa|all": 0.9751,
+    "c_md|WM": 0.7716,
+    "c_md|GM": 0.9944,
+    "c_md|CSF": 0.9905,
+    "c_md|all": 0.9338,
+    "c_c|WM": 0.9008,
+    "c_c|GM": 0.4133,
+    "c_c|CSF": 0.6609,
+    "c_c|all": 0.6939,
+    "mk|WM": 0.9183,
+    "mk|GM": 0.9881,
+    "mk|CSF": 0.9899,
+    "mk|all": 0.9924
+   }
+  },
+  "v4 prior learned on subject 2 (2M, ceiling)": {
+   "heldout_pct_S0": {
+    "WM": 4.025595654195134,
+    "GM": 2.837649896915807,
+    "CSF": 1.8171029886349048,
+    "all": 3.29451286277508
+   },
+   "ste_heldout_pct_S0": {
+    "WM": 3.9816494716591473,
+    "GM": 3.0166789589106124,
+    "CSF": 2.2628925724964213,
+    "all": 3.4180081639254367
+   },
+   "lte2pte_pct_S0": {
+    "WM": 4.034710828234567,
+    "GM": 2.964500255595478,
+    "CSF": 1.8725818260941975,
+    "all": 3.3466065733707695
+   },
+   "rho_vs_qtiplus_apparent": {
+    "md|WM": 0.9728,
+    "md|GM": 0.9992,
+    "md|CSF": 0.9738,
+    "md|all": 0.9963,
+    "fa|WM": 0.9236,
+    "fa|GM": 0.6351,
+    "fa|CSF": 0.5113,
+    "fa|all": 0.8812,
+    "ufa|WM": 0.9347,
+    "ufa|GM": 0.9893,
+    "ufa|CSF": 0.1581,
+    "ufa|all": 0.9741,
+    "c_md|WM": 0.8365,
+    "c_md|GM": 0.9935,
+    "c_md|CSF": 0.9882,
+    "c_md|all": 0.9581,
+    "c_c|WM": 0.9085,
+    "c_c|GM": 0.6029,
+    "c_c|CSF": 0.5775,
+    "c_c|all": 0.8229,
+    "mk|WM": 0.9374,
+    "mk|GM": 0.9873,
+    "mk|CSF": 0.9886,
+    "mk|all": 0.9938
+   }
+  },
+  "QTI-WLS": {
+   "heldout_pct_S0": {
+    "WM": 4.32081935583901,
+    "GM": 3.0845074202548095,
+    "CSF": 2.091553583547238,
+    "all": 3.562457078992556
+   },
+   "ste_heldout_pct_S0": {
+    "WM": 3.989831577741408,
+    "GM": 3.016715741362029,
+    "CSF": 2.3428558088882934,
+    "all": 3.4276739817376183
+   }
+  },
+  "QTI+ (SDPdc)": {
+   "heldout_pct_S0": {
+    "WM": 4.243073461759493,
+    "GM": 3.009705163497788,
+    "CSF": 2.0546341433850284,
+    "all": 3.480977027995427
+   },
+   "ste_heldout_pct_S0": {
+    "WM": 3.9999233284818,
+    "GM": 3.018841641684309,
+    "CSF": 2.347126666588061,
+    "all": 3.4236837192953553
+   }
+  },
+  "shape-blind baseline": {
+   "lte2pte_pct_S0": {
+    "WM": 7.056990249923027,
+    "GM": 2.1922573617499594,
+    "CSF": 0.8152814530672857,
+    "all": 3.103015471429932
+   }
+  }
+ },
+ "fraction_of_gain_retained_frozen_vs_own": {
+  "heldout|all": 0.644,
+  "heldout|WM": 0.591,
+  "heldout|GM": 0.444,
+  "heldout|CSF": 1.539,
+  "lte2pte|all": 0.467,
+  "lte2pte|WM": 0.362,
+  "lte2pte|GM": 0.648,
+  "lte2pte|CSF": 1.564,
+  "ste|all": -1.056,
+  "ste|WM": 0.28,
+  "ste|GM": -0.145,
+  "ste|CSF": 2.656
+ },
+ "qti_provenance": "No existing DIB2019 QTI+/held-out fits on identical folds: the only prior fit is FPE/btensor_encoding/v2_qti (DIPY QTI-WLS maps, all vols, no SDPdc, no CV). QTI-WLS and SDPdc were therefore newly fitted on the single test slice only (maps: 0.9 s / 7.4 s on 8 cores; CV + STE fits: 4.7 s WLS, 36 s SDPdc on 8 cores). Subject-1 QTI/QTI+ numbers are reused, not refitted."
+}

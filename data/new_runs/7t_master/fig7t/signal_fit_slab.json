@@ -1,0 +1,26 @@
+{
+ "voxels": 274643,
+ "slab": [
+  45,
+  61
+ ],
+ "FORCE posterior mean": {
+  "rmse_pctS0_median": 3.3529434204101562,
+  "rmse_pctS0_p90": 5.934004306793213,
+  "nrmse_median": 0.10617471486330032,
+  "nrmse_p90": 0.21632637083530426
+ },
+ "DTI WLS": {
+  "rmse_pctS0_median": 5.728985105244647,
+  "rmse_pctS0_p90": 8.605085868690505,
+  "nrmse_median": 0.17719477724680105,
+  "nrmse_p90": 0.4823612238080565
+ },
+ "DKI WLS": {
+  "rmse_pctS0_median": 2.419981344719475,
+  "rmse_pctS0_p90": 4.330490724652617,
+  "nrmse_median": 0.07711814372979678,
+  "nrmse_p90": 0.14298313771342996
+ },
+ "noise_sigma_over_S0_median_pct": 5.107517719268799
+}

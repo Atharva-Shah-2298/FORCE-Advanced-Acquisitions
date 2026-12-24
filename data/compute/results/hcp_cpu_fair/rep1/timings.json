@@ -1,0 +1,251 @@
+{
+ "meta": {
+  "rep": 1,
+  "atoms": 500000,
+  "cpus": 12,
+  "dipy": "1.13.0.dev0+git20261213.a960304",
+  "dipy_file": "site-packages/dipy/__init__.py",
+  "dipy_force_py_sha1": "72672428b96684cff56e595795e0f48c3663a686",
+  "worktree_head": "a960304473877811a0daa9cd869c89d3c4718d0c",
+  "numpy": "2.4.3",
+  "python": "3.12.12",
+  "host": "grg1",
+  "cpu_model": "13th Gen Intel(R) Core(TM) i7-13700",
+  "logical_cpus": 24,
+  "governor": "powersave",
+  "env": {
+   "OPENBLAS_NUM_THREADS": "8",
+   "OMP_NUM_THREADS": "8",
+   "MKL_NUM_THREADS": "8"
+  },
+  "args": {
+   "rep": "1",
+   "out_root": "results/hcp_cpu_fair",
+   "atoms": "500000",
+   "voxels": "None",
+   "cpus": "12",
+   "variants": "cpu",
+   "batch": "1000",
+   "match_chunk": "5000",
+   "gpu_chunk": "10000",
+   "table_threads": "8",
+   "label_threads": "8",
+   "cleaned_dwi": "False",
+   "keep_library": "False",
+   "worktree": "dipy-pr-prune-combined",
+   "max_load": "3.0"
+  },
+  "start_time": "2026-12-21 12:25:51",
+  "load_at_start": [
+   2.96,
+   2.37,
+   1.29
+  ],
+  "gpu_at_start": {
+   "util_pct": 0.0,
+   "mem_used_mib": 307.0,
+   "mem_total_mib": 49140.0,
+   "compute_apps": [
+    "7386, 266, /usr/libexec/gnome-remote-desktop-daemon"
+   ]
+  },
+  "waited_for_quiet_s": 5.6743621826171875e-05,
+  "fit_voxels": 896708,
+  "mask_voxels_total": 896708,
+  "library_bytes": 682310883,
+  "end_time": "2026-12-21 12:34:31",
+  "load_at_end": [
+   7.32,
+   7.5,
+   4.33
+  ]
+ },
+ "stages": {
+  "io_read_hcp": {
+   "seconds": 13.461654876999091,
+   "load_before": [
+    2.96,
+    2.37,
+    1.29
+   ],
+   "load_after": [
+    2.97,
+    2.39,
+    1.31
+   ],
+   "load_summary": {
+    "n": 2,
+    "sys_cpu_pct_mean": 4.3,
+    "external_cores_mean": 0.037000000000000005,
+    "external_cores_max": 0.038000000000000006,
+    "worst_external_proc": "root:plymouthd:626",
+    "worst_external_proc_cores": 0.006
+   }
+  },
+  "io_extract_voxels": {
+   "seconds": 11.122756419994403,
+   "load_before": [
+    2.97,
+    2.39,
+    1.31
+   ],
+   "load_after": [
+    2.97,
+    2.42,
+    1.34
+   ],
+   "load_summary": {
+    "n": 2,
+    "sys_cpu_pct_mean": 4.35,
+    "external_cores_mean": 0.038000000000000006,
+    "external_cores_max": 0.046000000000000006,
+    "worst_external_proc": "root:plymouthd:626",
+    "worst_external_proc_cores": 0.008
+   }
+  },
+  "generate_total": {
+   "seconds": 37.78860139998142,
+   "load_before": [
+    2.97,
+    2.42,
+    1.34
+   ],
+   "load_after": [
+    5.04,
+    3.01,
+    1.58
+   ],
+   "load_summary": {
+    "n": 8,
+    "sys_cpu_pct_mean": 19.925,
+    "external_cores_mean": 0.06125000000000002,
+    "external_cores_max": 0.07400000000000002,
+    "worst_external_proc": "root:jbd2/nvme0n1p2-8:478",
+    "worst_external_proc_cores": 0.013999999999999999
+   }
+  },
+  "io_write_library": {
+   "seconds": 20.531017357017845,
+   "load_before": [
+    5.04,
+    3.01,
+    1.58
+   ],
+   "load_after": [
+    4.46,
+    3.0,
+    1.61
+   ],
+   "load_summary": {
+    "n": 4,
+    "sys_cpu_pct_mean": 4.575,
+    "external_cores_mean": 0.034,
+    "external_cores_max": 0.042,
+    "worst_external_proc": "root:plymouthd:626",
+    "worst_external_proc_cores": 0.008
+   }
+  },
+  "io_read_library": {
+   "seconds": 3.350279344012961,
+   "load_before": [
+    4.46,
+    3.0,
+    1.61
+   ],
+   "load_after": [
+    4.34,
+    3.0,
+    1.62
+   ],
+   "load_summary": {
+    "n": 1,
+    "sys_cpu_pct_mean": 4.3,
+    "external_cores_mean": 0.05200000000000001,
+    "external_cores_max": 0.05200000000000001,
+    "worst_external_proc": "root:kworker/u48:0-events_power_efficient:339919",
+    "worst_external_proc_cores": 0.008
+   }
+  },
+  "match_cpu_total": {
+   "seconds": 370.39415743900463,
+   "load_before": [
+    2.78,
+    2.8,
+    1.64
+   ],
+   "load_after": [
+    7.87,
+    7.61,
+    4.35
+   ],
+   "load_summary": {
+    "n": 70,
+    "sys_cpu_pct_mean": 41.93142857142857,
+    "external_cores_mean": 0.06521428571428572,
+    "external_cores_max": 0.16799999999999998,
+    "worst_external_proc": "reddysai:firefox:8055",
+    "worst_external_proc_cores": 0.094
+   }
+  },
+  "io_write_maps_cpu": {
+   "seconds": 1.0725083220168017,
+   "load_before": [
+    7.87,
+    7.61,
+    4.35
+   ],
+   "load_after": [
+    7.32,
+    7.5,
+    4.33
+   ],
+   "load_summary": {
+    "n": 0
+   }
+  }
+ },
+ "derived": {
+  "generation_s": 9.314129071950447,
+  "generation_table_build_s": 0.23642434104112908,
+  "generation_simulating_bar_s": 8.567740058002528,
+  "dti_labels_s": 7.759695100015961,
+  "dki_labels_s": 20.71477722801501,
+  "dti_dki_s": 28.47447232803097,
+  "table": {
+   "seconds": 0.23642434104112908,
+   "shape": [
+    362,
+    10,
+    288,
+    17
+   ],
+   "mb": 141.78816
+  },
+  "match_cpu_index_build_s": 1.7092035840032622,
+  "match_cpu_ray_init_s": 2.123294827004429,
+  "match_cpu_fit_s": 361.11811088002287,
+  "match_cpu_gather_maps_s": 5.443488774995785,
+  "match_cpu_ray_shutdown_s": 1.2030646440107375
+ },
+ "map_means": {
+  "cpu": {
+   "fa": 0.20357194542884827,
+   "md": 0.0009869064670056105,
+   "rd": 0.0008931722259148955,
+   "ak": 0.7221039533615112,
+   "rk": 1.0829834938049316,
+   "mk": 0.9195971488952637,
+   "kfa": 0.20729002356529236,
+   "wm_fraction": 0.5747685432434082,
+   "gm_fraction": 0.2403891682624817,
+   "csf_fraction": 0.1848423033952713,
+   "num_fibers": 2.5724661350250244,
+   "dispersion": 0.5304521918296814,
+   "nd": 0.44501763582229614,
+   "ufa_wm": 0.9809209108352661,
+   "ufa_voxel": 0.564475953578949,
+   "uncertainty": 0.00046649330761283636,
+   "ambiguity": 0.18915949761867523
+  }
+ }
+}

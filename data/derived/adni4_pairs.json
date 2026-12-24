@@ -1,0 +1,299 @@
+{
+ "n_boot": 2000,
+ "pairs": [
+  {
+   "dx": "MCI",
+   "property": "Mean diffusivity",
+   "method": "DTI",
+   "force_map": "force_md",
+   "other_map": "dti_md",
+   "drawn": true,
+   "n_patients": 214,
+   "n_cn": 433,
+   "bundles": 40,
+   "force": 0.26296429918714487,
+   "other": 0.19182969107403475,
+   "diff": 0.07113460811311015,
+   "ci95": [
+    0.020650828327237716,
+    0.12594520754839997
+   ],
+   "p_boot_two_sided": 0.0,
+   "signed_diff": 0.07113460811311015,
+   "bundles_force_larger": 39
+  },
+  {
+   "dx": "MCI",
+   "property": "Fractional anisotropy",
+   "method": "DTI",
+   "force_map": "force_fa",
+   "other_map": "dti_fa",
+   "drawn": true,
+   "n_patients": 214,
+   "n_cn": 433,
+   "bundles": 40,
+   "force": 0.12142705792145714,
+   "other": 0.08447722432870756,
+   "diff": 0.03694983359274959,
+   "ci95": [
+    -0.044917937936281196,
+    0.09254075711587331
+   ],
+   "p_boot_two_sided": 0.5,
+   "signed_diff": 0.10330809729387061,
+   "bundles_force_larger": 32
+  },
+  {
+   "dx": "MCI",
+   "property": "Neurite density",
+   "method": "NODDI",
+   "force_map": "force_nd",
+   "other_map": "noddi_NDI",
+   "drawn": true,
+   "n_patients": 214,
+   "n_cn": 433,
+   "bundles": 40,
+   "force": 0.15407861188519562,
+   "other": 0.09335482961898141,
+   "diff": 0.060723782266214166,
+   "ci95": [
+    -0.009905019805028548,
+    0.11184985320950182
+   ],
+   "p_boot_two_sided": 0.092,
+   "signed_diff": 0.07547999175968359,
+   "bundles_force_larger": 37
+  },
+  {
+   "dx": "MCI",
+   "property": "Dispersion",
+   "method": "NODDI",
+   "force_map": "force_dispersion",
+   "other_map": "noddi_ODI",
+   "drawn": true,
+   "n_patients": 214,
+   "n_cn": 433,
+   "bundles": 40,
+   "force": 0.14917280107493003,
+   "other": 0.13038560369097,
+   "diff": 0.018787197383960064,
+   "ci95": [
+    -0.06702007998698802,
+    0.12993389445025333
+   ],
+   "p_boot_two_sided": 0.689,
+   "signed_diff": 0.02934810116191791,
+   "bundles_force_larger": 22
+  },
+  {
+   "dx": "MCI",
+   "property": "Free water",
+   "method": "NODDI",
+   "force_map": "force_csf_fraction",
+   "other_map": "noddi_FWF",
+   "drawn": true,
+   "n_patients": 214,
+   "n_cn": 433,
+   "bundles": 40,
+   "force": 0.23652305163006293,
+   "other": 0.1524778753657407,
+   "diff": 0.0840451762643222,
+   "ci95": [
+    -0.022421984815952492,
+    0.2018100480567602
+   ],
+   "p_boot_two_sided": 0.141,
+   "signed_diff": 0.08460378709938901,
+   "bundles_force_larger": 33
+  },
+  {
+   "dx": "MCI",
+   "property": "Free water",
+   "method": "MSMT-CSD",
+   "force_map": "force_csf_fraction",
+   "other_map": "msmt_csf",
+   "drawn": true,
+   "n_patients": 204,
+   "n_cn": 420,
+   "bundles": 40,
+   "force": 0.21312468507277843,
+   "other": 0.20633064054244174,
+   "diff": 0.006794044530336579,
+   "ci95": [
+    -0.02414123803404503,
+    0.031172831006610707
+   ],
+   "p_boot_two_sided": 0.797,
+   "signed_diff": 0.006794044530336579,
+   "bundles_force_larger": 22
+  },
+  {
+   "dx": "MCI",
+   "property": "Mean vs axial diffusivity",
+   "method": "DTI",
+   "force_map": "force_md",
+   "other_map": "dti_ad",
+   "drawn": false,
+   "n_patients": 214,
+   "n_cn": 433,
+   "bundles": 40,
+   "force": 0.26296429918714487,
+   "other": 0.18179546215292253,
+   "diff": 0.0811688370342224,
+   "ci95": [
+    0.01806402036023383,
+    0.14013643416253255
+   ],
+   "p_boot_two_sided": 0.005,
+   "signed_diff": 0.08203928040491593,
+   "bundles_force_larger": 38
+  },
+  {
+   "dx": "AD",
+   "property": "Mean diffusivity",
+   "method": "DTI",
+   "force_map": "force_md",
+   "other_map": "dti_md",
+   "drawn": true,
+   "n_patients": 63,
+   "n_cn": 433,
+   "bundles": 40,
+   "force": 0.7927843642159322,
+   "other": 0.785584121188431,
+   "diff": 0.0072002430275009965,
+   "ci95": [
+    -0.06396545224169323,
+    0.08160714262963421
+   ],
+   "p_boot_two_sided": 0.918,
+   "signed_diff": 0.0072002430275009965,
+   "bundles_force_larger": 18
+  },
+  {
+   "dx": "AD",
+   "property": "Fractional anisotropy",
+   "method": "DTI",
+   "force_map": "force_fa",
+   "other_map": "dti_fa",
+   "drawn": true,
+   "n_patients": 63,
+   "n_cn": 433,
+   "bundles": 40,
+   "force": 0.23425242496001047,
+   "other": 0.29503033272969403,
+   "diff": -0.060777907769683615,
+   "ci95": [
+    -0.159580262217662,
+    0.048778399364158294
+   ],
+   "p_boot_two_sided": 0.609,
+   "signed_diff": -0.030815846726025095,
+   "bundles_force_larger": 21
+  },
+  {
+   "dx": "AD",
+   "property": "Neurite density",
+   "method": "NODDI",
+   "force_map": "force_nd",
+   "other_map": "noddi_NDI",
+   "drawn": true,
+   "n_patients": 63,
+   "n_cn": 433,
+   "bundles": 40,
+   "force": 0.7207449257931776,
+   "other": 0.5435437036396268,
+   "diff": 0.17720122215355094,
+   "ci95": [
+    0.10569215285589117,
+    0.28729435028038947
+   ],
+   "p_boot_two_sided": 0.0,
+   "signed_diff": 0.22078716386179403,
+   "bundles_force_larger": 39
+  },
+  {
+   "dx": "AD",
+   "property": "Dispersion",
+   "method": "NODDI",
+   "force_map": "force_dispersion",
+   "other_map": "noddi_ODI",
+   "drawn": true,
+   "n_patients": 63,
+   "n_cn": 433,
+   "bundles": 40,
+   "force": 0.6859308672263442,
+   "other": 0.6654226121113996,
+   "diff": 0.020508255114944474,
+   "ci95": [
+    -0.13721861461898563,
+    0.2099245773794608
+   ],
+   "p_boot_two_sided": 0.678,
+   "signed_diff": 0.024004303363729163,
+   "bundles_force_larger": 21
+  },
+  {
+   "dx": "AD",
+   "property": "Free water",
+   "method": "NODDI",
+   "force_map": "force_csf_fraction",
+   "other_map": "noddi_FWF",
+   "drawn": true,
+   "n_patients": 63,
+   "n_cn": 433,
+   "bundles": 40,
+   "force": 0.7362290517409402,
+   "other": 0.15318605311948902,
+   "diff": 0.5830429986214511,
+   "ci95": [
+    0.3199069648935482,
+    0.8076079664548508
+   ],
+   "p_boot_two_sided": 0.0,
+   "signed_diff": 0.6566694048226496,
+   "bundles_force_larger": 39
+  },
+  {
+   "dx": "AD",
+   "property": "Free water",
+   "method": "MSMT-CSD",
+   "force_map": "force_csf_fraction",
+   "other_map": "msmt_csf",
+   "drawn": true,
+   "n_patients": 58,
+   "n_cn": 420,
+   "bundles": 40,
+   "force": 0.7660133559736698,
+   "other": 0.843855588189508,
+   "diff": -0.07784223221583808,
+   "ci95": [
+    -0.16175455733962363,
+    -0.006927890492862719
+   ],
+   "p_boot_two_sided": 0.028,
+   "signed_diff": -0.07784223221583808,
+   "bundles_force_larger": 7
+  },
+  {
+   "dx": "AD",
+   "property": "Mean vs axial diffusivity",
+   "method": "DTI",
+   "force_map": "force_md",
+   "other_map": "dti_ad",
+   "drawn": false,
+   "n_patients": 63,
+   "n_cn": 433,
+   "bundles": 40,
+   "force": 0.7927843642159322,
+   "other": 0.8174432141266508,
+   "diff": -0.024658849910718317,
+   "ci95": [
+    -0.11827693865952105,
+    0.06941944830498546
+   ],
+   "p_boot_two_sided": 0.588,
+   "signed_diff": -0.024658849910718317,
+   "bundles_force_larger": 17
+  }
+ ]
+}

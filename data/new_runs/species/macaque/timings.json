@@ -1,0 +1,55 @@
+{
+ "dti_comparator_fit": {
+  "seconds": 2.4784790510311723,
+  "cores": 14,
+  "gpu": false,
+  "voxels": 100404
+ },
+ "library_generation": {
+  "seconds": 336.99210576701444,
+  "cores": 14,
+  "gpu": false,
+  "atoms": 500000,
+  "volumes": 585,
+  "note": "dipy 1.13.0.dev0+git20261105 (pre-PR#4362, no Chebyshev tabulation), incl. DTI labels"
+ },
+ "force_matching": {
+  "seconds": 83.50504305004142,
+  "cores": 12,
+  "gpu": false,
+  "voxels": 100404,
+  "vox_per_s": 1202.3704956337988,
+  "note": "FORCEModel.fit engine=ray, 12 workers x 1 BLAS thread, posterior mode k=50 beta=2000, incl. per-parameter IQR/KDE uncertainty"
+ },
+ "force_peaks": {
+  "seconds": 0.48092511494178325,
+  "cores": 1,
+  "gpu": false
+ },
+ "tracking": {
+  "seconds": 5.074998621945269,
+  "cores": 2,
+  "gpu": false,
+  "streamlines_raw": 246076,
+  "streamlines_kept": 93132,
+  "seeds": 300000
+ },
+ "render": {
+  "seconds": 8.487738581956364,
+  "cores": 1,
+  "gpu": "RTX 2000 Ada (wgpu/Vulkan offscreen)",
+  "streamlines_rendered": 93132
+ },
+ "split_half": {
+  "seconds": 519.5969090870349,
+  "cores": 14,
+  "gpu": false,
+  "parts": {
+   "half0_generation_s": 205.82043999503367,
+   "half0_fit_s": 58.238064493983984,
+   "half1_generation_s": 204.37309824302793,
+   "half1_fit_s": 51.1653063549893
+  }
+ },
+ "host": "neuron (24-core, RTX 2000 Ada 16 GB, 62 GB RAM); budget 14 cores"
+}

@@ -1,0 +1,332 @@
+{
+ "info": {
+  "species": "pig",
+  "shape": [
+   128,
+   160,
+   100,
+   35
+  ],
+  "voxel_mm": [
+   0.5,
+   0.5,
+   0.5
+  ],
+  "shells_bval_count": {
+   "8": 5,
+   "2004": 30
+  },
+  "n_volumes": 35,
+  "mask_voxels": 607790,
+  "dti_shell": 2004.206536102282,
+  "prep_notes": "mask = median_otsu(mean b0, r=2, 2 passes) + opening + hole fill + largest component",
+  "gradient_check": {
+   "identity_score": 0.6885,
+   "best_score": 0.7762,
+   "best_transform": [
+    [
+     0,
+     1,
+     0
+    ],
+    [
+     1,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     -1
+    ]
+   ],
+   "applied": true,
+   "wm_fa_threshold": 0.382,
+   "top5": [
+    [
+     0.7762,
+     [
+      [
+       0,
+       1,
+       0
+      ],
+      [
+       1,
+       0,
+       0
+      ],
+      [
+       0,
+       0,
+       -1
+      ]
+     ]
+    ],
+    [
+     0.7128,
+     [
+      [
+       0,
+       1,
+       0
+      ],
+      [
+       -1,
+       0,
+       0
+      ],
+      [
+       0,
+       0,
+       -1
+      ]
+     ]
+    ],
+    [
+     0.7127,
+     [
+      [
+       0,
+       1,
+       0
+      ],
+      [
+       -1,
+       0,
+       0
+      ],
+      [
+       0,
+       0,
+       1
+      ]
+     ]
+    ],
+    [
+     0.7091,
+     [
+      [
+       0,
+       1,
+       0
+      ],
+      [
+       1,
+       0,
+       0
+      ],
+      [
+       0,
+       0,
+       1
+      ]
+     ]
+    ],
+    [
+     0.6998,
+     [
+      [
+       0,
+       1,
+       0
+      ],
+      [
+       0,
+       0,
+       1
+      ],
+      [
+       -1,
+       0,
+       0
+      ]
+     ]
+    ]
+   ]
+  },
+  "dti_measured": {
+   "AD_wm_p5_50_95": [
+    0.00024148824698693054,
+    0.0003398047692974273,
+    0.0004622806532276589
+   ],
+   "RD_wm_p5_50_95": [
+    7.703433501421577e-05,
+    0.00013662200498219926,
+    0.00018170363752941643
+   ],
+   "MD_gm_p5_50_95": [
+    0.00022461347453157812,
+    0.0003270781342262728,
+    0.0004877186321443675
+   ],
+   "FA_mask_p50_p90_p99": [
+    0.18414005637168884,
+    0.4590822756290436,
+    0.7303886413574219
+   ],
+   "n_wm": 83251,
+   "n_gm": 325789,
+   "wm_definition": "FA>=0.4"
+  },
+  "priors_derived_recipe": {
+   "wm_d_par_range": [
+    0.0002,
+    0.0005
+   ],
+   "wm_d_perp_range": [
+    5e-05,
+    0.0002
+   ],
+   "gm_d_iso_range": [
+    0.0002,
+    0.0005
+   ],
+   "csf_d": 0.002
+  },
+  "priors_used": {
+   "wm_d_par_range": [
+    0.0002,
+    0.0005
+   ],
+   "wm_d_perp_range": [
+    5e-05,
+    0.0002
+   ],
+   "gm_d_iso_range": [
+    0.0002,
+    0.0005
+   ],
+   "csf_d": 0.002
+  },
+  "priors_source": "derived from this specimen's DTI: 5-95% AD/RD in WM, MD in GM, rounded outward to 0.05e-3; csf_d room-temperature water 2.0e-3"
+ },
+ "metrics": {
+  "species": "pig",
+  "mask_voxels": 607790,
+  "wm_voxels_dti": 83250,
+  "gm_voxels_dti": 327608,
+  "force_vs_dti_fa": {
+   "spearman_rho": 0.9925237232827813,
+   "pearson_r": 0.9896788597106934,
+   "mae": 0.0242319256067276,
+   "median_force": 0.16337615251541138,
+   "median_dti": 0.1842140257358551
+  },
+  "force_vs_dti_md": {
+   "spearman_rho": 0.9996329438359632,
+   "pearson_r": 0.9993506073951721,
+   "mae": 1.5758120071041049e-06,
+   "median_force": 0.00028928392566740513,
+   "median_dti": 0.00028998340712860227
+  },
+  "force_vs_dti_rd": {
+   "spearman_rho": 0.9997572491446717,
+   "pearson_r": 0.9992166757583618,
+   "mae": 2.9751342935924185e-06,
+   "median_force": 0.0002651498361956328,
+   "median_dti": 0.0002635364362504333
+  },
+  "medians_wm": {
+   "force_nd": 0.5807210803031921,
+   "force_odi": 0.2917989492416382,
+   "force_fw": 0.07791249454021454,
+   "force_wm_fraction": 0.7711945176124573,
+   "force_fa": 0.4788462519645691,
+   "force_unc_iqr_nd": 0.12818995118141174,
+   "force_unc_iqr_odi": 0.1069488599896431,
+   "force_entropy": 3.868101119995117,
+   "force_num_fibers": 1.464468240737915
+  },
+  "medians_gm": {
+   "force_nd": 0.379858136177063,
+   "force_odi": 0.5657224655151367,
+   "force_fw": 0.23201695084571838,
+   "force_wm_fraction": 0.5073046684265137,
+   "force_fa": 0.11736273765563965,
+   "force_unc_iqr_nd": 0.1336774230003357,
+   "force_unc_iqr_odi": 0.12773942947387695,
+   "force_entropy": 3.9107213020324707
+  },
+  "n_eff_median_wm_gm": [
+   47.85143280029297,
+   49.93495178222656
+  ],
+  "wm_peak_count_fraction_1_2_3": [
+   0.44715915915915916,
+   0.4995315315315315,
+   0.053309309309309307
+  ],
+  "frac_mask_nd_at_0_or_1": 0.0,
+  "wm_definition": "DTI FA>=0.4 & DTI MD<1e-3 (P90 fallback if <1% of mask)",
+  "gm_definition": "0.05<DTI FA<0.2 & DTI MD<1e-3",
+  "fluid_fraction_mask_dti_md_ge_1e-3": 0.002602872702742724,
+  "dti_comparator": "WLS DTI on b0 + smallest shell (b=2004), same subset FORCE uses for its DTI labels",
+  "tracking": {
+   "n_seeds": 300000,
+   "seed_voxels": 121558,
+   "stop": "continue while FORCE FA >= P50 (0.163) and FORCE wm_fraction >= 0.4",
+   "seed_rule": "FORCE FA >= P80 (0.290) & >=1 peak",
+   "step_mm": 0.2500000013208658,
+   "max_angle_deg": 45,
+   "min_length_mm": 5.000000026417316,
+   "n_streamlines_raw": 456625,
+   "n_streamlines": 388499,
+   "median_length_mm": 19.750000102595102
+  }
+ },
+ "prior_swap": {
+  "priors_invivo_default": "DIPY defaults: wm_d_par 2-3e-3, wm_d_perp 0.3-1.5e-3, gm 0.7-1.2e-3, csf 3e-3",
+  "voxels": 607790,
+  "generation_s": 38.16182970802765,
+  "fit_s": 162.12762721593026,
+  "exvivo_priors": {
+   "md_vs_dti_spearman": 0.999631992811943,
+   "md_median_ratio_force_over_dti": 0.9984398658923148,
+   "fa_vs_dti_spearman": 0.9925517455108925,
+   "median_wm": {
+    "nd": 0.5807210803031921,
+    "dispersion": 0.2917989492416382,
+    "csf_fraction": 0.07791249454021454,
+    "wm_fraction": 0.7711945176124573,
+    "fa": 0.4788462519645691
+   },
+   "median_gm": {
+    "nd": 0.379858136177063,
+    "dispersion": 0.5657224655151367,
+    "csf_fraction": 0.23201695084571838,
+    "wm_fraction": 0.5073046684265137,
+    "fa": 0.11736273765563965
+   },
+   "median_score_iqr_uncertainty": 5.4955482482910156e-05,
+   "median_entropy": 3.908508539199829
+  },
+  "invivo_default_priors": {
+   "md_vs_dti_spearman": 0.5095109063273644,
+   "md_median_ratio_force_over_dti": 1.6169539546689415,
+   "fa_vs_dti_spearman": 0.6454330746163784,
+   "median_wm": {
+    "nd": 0.8009112477302551,
+    "dispersion": 0.24418121576309204,
+    "csf_fraction": 0.008054442703723907,
+    "wm_fraction": 0.9713808298110962,
+    "fa": 0.22364941239356995
+   },
+   "median_gm": {
+    "nd": 0.7932873964309692,
+    "dispersion": 0.26178544759750366,
+    "csf_fraction": 0.006974688731133938,
+    "wm_fraction": 0.9764501452445984,
+    "fa": 0.17216938734054565
+   },
+   "median_score_iqr_uncertainty": 0.001978635787963867,
+   "median_entropy": 1.1577873229980469
+  }
+ },
+ "source": {
+  "source": "Japanese wild boar (Sus scrofa leucomystax), sub-51JBoar, OpenNeuro ds005431 'Animal Brain Collection Project' v1.3.0",
+  "license": "CC0",
+  "vivo": "ex vivo (PFA-fixed, Gd-PBS soaked, Fluorinert)"
+ }
+}

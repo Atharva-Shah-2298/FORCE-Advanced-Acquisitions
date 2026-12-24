@@ -1,0 +1,393 @@
+{
+ "info": {
+  "species": "macaque",
+  "shape": [
+   64,
+   128,
+   46,
+   585
+  ],
+  "voxel_mm": [
+   1.0,
+   1.0,
+   1.0
+  ],
+  "shells_bval_count": {
+   "0": 45,
+   "1610": 180,
+   "4100": 180,
+   "7700": 180
+  },
+  "n_volumes": 585,
+  "mask_voxels": 100404,
+  "dti_shell": 1610.0,
+  "prep_notes": "per-shell S0 normalisation (each DWI shell divided by its own mean b0), 3 shells concatenated",
+  "gradient_check": {
+   "identity_score": 0.7405,
+   "best_score": 0.7405,
+   "best_transform": [
+    [
+     1,
+     0,
+     0
+    ],
+    [
+     0,
+     1,
+     0
+    ],
+    [
+     0,
+     0,
+     1
+    ]
+   ],
+   "applied": false,
+   "wm_fa_threshold": 0.346,
+   "top5": [
+    [
+     0.7405,
+     [
+      [
+       1,
+       0,
+       0
+      ],
+      [
+       0,
+       1,
+       0
+      ],
+      [
+       0,
+       0,
+       1
+      ]
+     ]
+    ],
+    [
+     0.6541,
+     [
+      [
+       1,
+       0,
+       0
+      ],
+      [
+       0,
+       -1,
+       0
+      ],
+      [
+       0,
+       0,
+       -1
+      ]
+     ]
+    ],
+    [
+     0.642,
+     [
+      [
+       1,
+       0,
+       0
+      ],
+      [
+       0,
+       1,
+       0
+      ],
+      [
+       0,
+       0,
+       -1
+      ]
+     ]
+    ],
+    [
+     0.6382,
+     [
+      [
+       1,
+       0,
+       0
+      ],
+      [
+       0,
+       -1,
+       0
+      ],
+      [
+       0,
+       0,
+       1
+      ]
+     ]
+    ],
+    [
+     0.6194,
+     [
+      [
+       1,
+       0,
+       0
+      ],
+      [
+       0,
+       0,
+       1
+      ],
+      [
+       0,
+       1,
+       0
+      ]
+     ]
+    ]
+   ]
+  },
+  "dti_measured": {
+   "AD_wm_p5_50_95": [
+    0.00032670439972409826,
+    0.00040780158817947887,
+    0.0005655921589570913
+   ],
+   "RD_wm_p5_50_95": [
+    9.88982349571691e-05,
+    0.00016887851369763165,
+    0.0002201887176570135
+   ],
+   "MD_gm_p5_50_95": [
+    0.0002589138554780552,
+    0.0003058282718691624,
+    0.0005456232686162019
+   ],
+   "FA_mask_p50_p90_p99": [
+    0.15736018121242523,
+    0.41687068343162537,
+    0.7228668928146362
+   ],
+   "n_wm": 11137,
+   "n_gm": 58417,
+   "wm_definition": "FA>=0.4"
+  },
+  "priors_derived_recipe": {
+   "wm_d_par_range": [
+    0.00030000000000000003,
+    0.0006000000000000001
+   ],
+   "wm_d_perp_range": [
+    5e-05,
+    0.00025
+   ],
+   "gm_d_iso_range": [
+    0.00025,
+    0.00055
+   ],
+   "csf_d": 0.002
+  },
+  "priors_used": {
+   "wm_d_par_range": [
+    0.00030000000000000003,
+    0.0006000000000000001
+   ],
+   "wm_d_perp_range": [
+    5e-05,
+    0.00025
+   ],
+   "gm_d_iso_range": [
+    0.00025,
+    0.00055
+   ],
+   "csf_d": 0.002
+  },
+  "priors_source": "derived from this specimen's DTI: 5-95% AD/RD in WM, MD in GM, rounded outward to 0.05e-3; csf_d room-temperature water 2.0e-3"
+ },
+ "metrics": {
+  "species": "macaque",
+  "mask_voxels": 100404,
+  "wm_voxels_dti": 11137,
+  "gm_voxels_dti": 58335,
+  "force_vs_dti_fa": {
+   "spearman_rho": 0.8593049029624688,
+   "pearson_r": 0.9519070982933044,
+   "mae": 0.11916488409042358,
+   "median_force": 0.03009411320090294,
+   "median_dti": 0.15736018121242523
+  },
+  "force_vs_dti_md": {
+   "spearman_rho": 0.9812188365751815,
+   "pearson_r": 0.9973382353782654,
+   "mae": 2.2261523554334417e-05,
+   "median_force": 0.0003242605598643422,
+   "median_dti": 0.00029626087052747607
+  },
+  "force_vs_dti_rd": {
+   "spearman_rho": 0.9663392761559697,
+   "pearson_r": 0.994663417339325,
+   "mae": 4.0467111830366775e-05,
+   "median_force": 0.00031783300801180303,
+   "median_dti": 0.0002709914115257561
+  },
+  "medians_wm": {
+   "force_nd": 0.43672895431518555,
+   "force_odi": 0.46218734979629517,
+   "force_fw": 0.04487862437963486,
+   "force_wm_fraction": 0.6042182445526123,
+   "force_fa": 0.317318320274353,
+   "force_unc_iqr_nd": 0.10269197821617126,
+   "force_unc_iqr_odi": 0.10858465731143951,
+   "force_entropy": 3.4046690464019775,
+   "force_num_fibers": 1.6081761121749878
+  },
+  "medians_gm": {
+   "force_nd": 0.06432022899389267,
+   "force_odi": 0.9277440905570984,
+   "force_fw": 0.01829363778233528,
+   "force_wm_fraction": 0.08695308119058609,
+   "force_fa": 0.019659925252199173,
+   "force_unc_iqr_nd": 0.0432334840297699,
+   "force_unc_iqr_odi": 0.04407928138971329,
+   "force_entropy": 3.894059419631958
+  },
+  "n_eff_median_wm_gm": [
+   30.10433006286621,
+   49.10983657836914
+  ],
+  "wm_peak_count_fraction_1_2_3": [
+   0.3993894226452366,
+   0.534614348567837,
+   0.06599622878692646
+  ],
+  "frac_mask_nd_at_0_or_1": 0.0,
+  "wm_definition": "DTI FA>=0.4 & DTI MD<1e-3 (P90 fallback if <1% of mask)",
+  "gm_definition": "0.05<DTI FA<0.2 & DTI MD<1e-3",
+  "fluid_fraction_mask_dti_md_ge_1e-3": 0.011603123381538584,
+  "dti_comparator": "WLS DTI on b0 + smallest shell (b=1610), same subset FORCE uses for its DTI labels",
+  "tracking": {
+   "n_seeds": 300000,
+   "seed_voxels": 20081,
+   "stop": "continue while FORCE FA >= P50 (0.030) and FORCE wm_fraction >= 0.4",
+   "seed_rule": "FORCE FA >= P80 (0.136) & >=1 peak",
+   "step_mm": 0.5,
+   "max_angle_deg": 45,
+   "min_length_mm": 10.0,
+   "n_streamlines_raw": 246076,
+   "n_streamlines": 93132,
+   "median_length_mm": 15.499999999999986
+  }
+ },
+ "split_half": {
+  "n_vols_half": [
+   293,
+   292
+  ],
+  "voxels": 100404,
+  "split": "alternate volumes within each shell (b0 included)",
+  "fa": {
+   "spearman_rho": 0.970072274508938,
+   "icc_like_ccc": 0.9944494779314929,
+   "median_abs_diff": 0.004546379204839468
+  },
+  "md": {
+   "spearman_rho": 0.9976639158332034,
+   "icc_like_ccc": 0.9994517409359124,
+   "median_abs_diff": 3.079941961914301e-06
+  },
+  "nd": {
+   "spearman_rho": 0.9866135880328961,
+   "icc_like_ccc": 0.9967026780351268,
+   "median_abs_diff": 0.005502887070178986
+  },
+  "dispersion": {
+   "spearman_rho": 0.9844440916837559,
+   "icc_like_ccc": 0.9957922427047914,
+   "median_abs_diff": 0.007244542241096497
+  },
+  "wm_fraction": {
+   "spearman_rho": 0.9861220388296629,
+   "icc_like_ccc": 0.9966105868299387,
+   "median_abs_diff": 0.007573418319225311
+  },
+  "csf_fraction": {
+   "spearman_rho": 0.9665012394009012,
+   "icc_like_ccc": 0.999306914494172,
+   "median_abs_diff": 0.0016351230442523956
+  },
+  "num_fibers": {
+   "spearman_rho": 0.9108064394820621,
+   "icc_like_ccc": 0.9592856167938836,
+   "median_abs_diff": 0.061405181884765625
+  },
+  "dti_fa": {
+   "spearman_rho": 0.9533096641798597,
+   "icc_like_ccc": 0.9833274733652168,
+   "median_abs_diff": 0.018970370292663574
+  },
+  "dti_md": {
+   "spearman_rho": 0.9977561554818224,
+   "icc_like_ccc": 0.9994921590526263,
+   "median_abs_diff": 3.3896503737196326e-06
+  },
+  "timings": {
+   "half0_generation_s": 205.82043999503367,
+   "half0_fit_s": 58.238064493983984,
+   "half1_generation_s": 204.37309824302793,
+   "half1_fit_s": 51.1653063549893
+  }
+ },
+ "prior_swap": {
+  "priors_invivo_default": "DIPY defaults: wm_d_par 2-3e-3, wm_d_perp 0.3-1.5e-3, gm 0.7-1.2e-3, csf 3e-3",
+  "voxels": 100404,
+  "generation_s": 374.2632597570773,
+  "fit_s": 75.59714449790772,
+  "exvivo_priors": {
+   "md_vs_dti_spearman": 0.9812188365751815,
+   "md_median_ratio_force_over_dti": 1.0848721344281476,
+   "fa_vs_dti_spearman": 0.8593049029624688,
+   "median_wm": {
+    "nd": 0.43672895431518555,
+    "dispersion": 0.46218734979629517,
+    "csf_fraction": 0.04487862437963486,
+    "wm_fraction": 0.6042182445526123,
+    "fa": 0.317318320274353
+   },
+   "median_gm": {
+    "nd": 0.06432022899389267,
+    "dispersion": 0.9277440905570984,
+    "csf_fraction": 0.01829363778233528,
+    "wm_fraction": 0.08695308119058609,
+    "fa": 0.019659925252199173
+   },
+   "median_score_iqr_uncertainty": 0.00014835596084594727,
+   "median_entropy": 3.8839287757873535
+  },
+  "invivo_default_priors": {
+   "md_vs_dti_spearman": 0.7547908841949363,
+   "md_median_ratio_force_over_dti": 1.7771116608299042,
+   "fa_vs_dti_spearman": 0.8166590644284097,
+   "median_wm": {
+    "nd": 0.805876612663269,
+    "dispersion": 0.24868689477443695,
+    "csf_fraction": 0.010918292216956615,
+    "wm_fraction": 0.9620051383972168,
+    "fa": 0.31534188985824585
+   },
+   "median_gm": {
+    "nd": 0.7156841158866882,
+    "dispersion": 0.32258906960487366,
+    "csf_fraction": 0.00999748520553112,
+    "wm_fraction": 0.9258177280426025,
+    "fa": 0.1397886723279953
+   },
+   "median_score_iqr_uncertainty": 0.0011765658855438232,
+   "median_entropy": 1.8761414289474487
+  }
+ },
+ "source": {
+  "source": "DRCMR E4520 rhesus ex vivo (Dyrby et al. 2011 pipeline), 1 mm version; Rhesus_macaque/dwi_DRCMR_E4520_Resolution_1mm.zip",
+  "license": "DRCMR MAP datasets (cite Dyrby et al. 2011, HBM); lab copy",
+  "vivo": "ex vivo"
+ }
+}

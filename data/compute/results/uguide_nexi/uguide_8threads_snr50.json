@@ -1,0 +1,112 @@
+{
+ "meta": {
+  "host": "grg1",
+  "release": "7415c96",
+  "torch": "2.4.1+cu121",
+  "threads": 8,
+  "affinity": [
+   0,
+   2,
+   4,
+   6,
+   8,
+   10,
+   12,
+   14,
+   16,
+   17,
+   18,
+   19
+  ],
+  "load": [
+   7.92138671875,
+   5.79296875,
+   2.69775390625
+  ],
+  "start": "2026-12-23 18:21:26"
+ },
+ "snr20": {
+  "train_s": 5867.613570952904,
+  "n_train": 1000000,
+  "val_loss": -7.790385576394888,
+  "config": {
+   "microstructure_model_name": "NEXI",
+   "folderpath": "full/net_snr20",
+   "x_normalizer_file": "x_normalizer.p",
+   "theta_normalizer_file": "theta_normalizer.p",
+   "embedder_state_dict_file": "torch_embedder.pt",
+   "nf_state_dict_file": "torch_nf.pt",
+   "size_theta": 4,
+   "size_x": 15,
+   "device": "cpu",
+   "use_MLP": true,
+   "nf_features": 8,
+   "hidden_layers": [
+    128,
+    64
+   ],
+   "n_flows": 5,
+   "learning_rate": 0.0001,
+   "scheduler_patience": 10,
+   "learning_rate_min": 1e-05,
+   "max_epochs": 500,
+   "n_epochs_no_change": 25,
+   "voxel_batch_size": 128,
+   "random_seed": 1234,
+   "nb_samples": 10000,
+   "num_threads": 8
+  },
+  "insilico": {
+   "voxels": 2000,
+   "s": 137.46092848095577,
+   "failed_any": 0.0,
+   "degenerate_any": 0.1255
+  },
+  "brain_12proc": {
+   "voxels": 164992,
+   "s": 1282.2259776080027,
+   "processes": 12,
+   "chunk": 1000,
+   "failed_any": 0.0,
+   "degenerate_any": 0.07183378588052754
+  }
+ },
+ "snr50": {
+  "train_s": 6012.375326256035,
+  "n_train": 1000000,
+  "val_loss": -10.279309419485239,
+  "config": {
+   "microstructure_model_name": "NEXI",
+   "folderpath": "full/net_snr50",
+   "x_normalizer_file": "x_normalizer.p",
+   "theta_normalizer_file": "theta_normalizer.p",
+   "embedder_state_dict_file": "torch_embedder.pt",
+   "nf_state_dict_file": "torch_nf.pt",
+   "size_theta": 4,
+   "size_x": 15,
+   "device": "cpu",
+   "use_MLP": true,
+   "nf_features": 8,
+   "hidden_layers": [
+    128,
+    64
+   ],
+   "n_flows": 5,
+   "learning_rate": 0.0001,
+   "scheduler_patience": 10,
+   "learning_rate_min": 1e-05,
+   "max_epochs": 500,
+   "n_epochs_no_change": 25,
+   "voxel_batch_size": 128,
+   "random_seed": 1234,
+   "nb_samples": 10000,
+   "num_threads": 8
+  },
+  "insilico": {
+   "voxels": 2000,
+   "s": 89.88232212502044,
+   "failed_any": 0.0,
+   "degenerate_any": 0.0775
+  }
+ }
+}

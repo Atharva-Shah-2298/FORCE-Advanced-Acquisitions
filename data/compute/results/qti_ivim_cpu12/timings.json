@@ -1,0 +1,50 @@
+{
+ "meta": {
+  "host": "grg1",
+  "cores": 12,
+  "cpu_model": "13th Gen Intel(R) Core(TM) i7-13700",
+  "dipy": "1.13.0.dev0+git20261213.a960304",
+  "dipy_file": "site-packages/dipy/__init__.py",
+  "numpy": "2.4.3",
+  "rule": "BLAS/OMP threads = 1; parallelism from N worker processes for every method",
+  "ray_vox_per_chunk": 5000,
+  "ray_inflight_cap": 24,
+  "start": "2026-12-21 13:28:06",
+  "load_at_start": [
+   2.23974609375,
+   0.8798828125,
+   3.865234375
+  ],
+  "end": "2026-12-21 14:02:06"
+ },
+ "qti": {
+  "voxels": 235990,
+  "volumes": 121,
+  "wls_s": 4.134026898012962,
+  "sdpdc_s": 288.69460685696686,
+  "rho_wls_vs_sdpdc_ufa": 0.9962106401297065,
+  "library_generation_wall_s": 781.5654909919831,
+  "library_generation_s": 779.3407473564148,
+  "library_generation_detail": {
+   "generator_s": 761.4688496589661,
+   "post_s": 17.87189269065857,
+   "total_s": 779.3407473564148
+  },
+  "library_generation_dipy": "1.13.0.dev0+git20261105.631bda8",
+  "atoms": 2000000,
+  "library_labels_s": 30.649422777001746,
+  "library_s": 809.9901701334165,
+  "force_fit": {
+   "index_build_s": 4.355789155990351,
+   "ray_init_s": 2.121379199961666,
+   "fit_s": 64.60421284503536,
+   "gather_maps_s": 0.2402960630133748,
+   "total_s": 71.32167726400075
+  },
+  "rho_force_vs_sdpdc": {
+   "ufa": 0.9757874841763555,
+   "md": 0.9770940676073201,
+   "fa": 0.9548044198576209
+  }
+ }
+}

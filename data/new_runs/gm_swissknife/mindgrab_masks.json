@@ -1,0 +1,18 @@
+{
+ "ds008771": {
+  "n_b0": 13,
+  "mask_voxels": 164992,
+  "seconds": 22.012745236046612,
+  "roi_voxels_outside_mask": 3489,
+  "roi_voxels": 109341,
+  "seg_voxels_outside_mask": 3506
+ },
+ "cdmd": {
+  "n_b0": 50,
+  "mask_voxels": 160095,
+  "seconds": 22.040037081984337,
+  "roi_voxels_outside_mask": 701,
+  "roi_voxels": 97076,
+  "seg_voxels_outside_mask": 805
+ }
+}

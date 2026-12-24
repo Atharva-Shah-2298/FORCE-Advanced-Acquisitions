@@ -1,0 +1,384 @@
+{
+ "nexi_ds008771_noiseless": {
+  "z": 35,
+  "n_brain_mask_slice": 3908,
+  "n_input": 3908,
+  "n_compared": 3908,
+  "n_force_fitted": 3908,
+  "n_swissknife_fitted": 3908,
+  "brain": {
+   "n": 3908,
+   "tex": {
+    "rho_force_vs_swissknife": 0.9384079040808397,
+    "force_median": 89.33003234863281,
+    "swissknife_median": 99.4471664428711,
+    "force_bound": 0.0,
+    "swissknife_bound": 0.4518935516888434
+   },
+   "Di": {
+    "rho_force_vs_swissknife": 0.7743550547659939,
+    "force_median": 2.966145634651184,
+    "swissknife_median": 3.3955172300338745,
+    "force_bound": 0.0,
+    "swissknife_bound": 0.4872057318321392
+   },
+   "De": {
+    "rho_force_vs_swissknife": 0.9809012226509207,
+    "force_median": 0.9850251376628876,
+    "swissknife_median": 0.9532724022865295,
+    "force_bound": 0.0,
+    "swissknife_bound": 0.036335721596724664
+   },
+   "f": {
+    "rho_force_vs_swissknife": 0.9255666302847596,
+    "force_median": 0.4568519741296768,
+    "swissknife_median": 0.4329769015312195,
+    "force_bound": 0.0,
+    "swissknife_bound": 0.03096212896622313
+   },
+   "any_bound_force": 0.0,
+   "any_bound_swissknife": 0.823439099283521
+  },
+  "gm_wm_roi": {
+   "n": 3117,
+   "tex": {
+    "rho_force_vs_swissknife": 0.9356031219596957,
+    "force_median": 92.45634460449219,
+    "swissknife_median": 111.66287994384766,
+    "force_bound": 0.0,
+    "swissknife_bound": 0.4687199230028874
+   },
+   "Di": {
+    "rho_force_vs_swissknife": 0.8378250001194076,
+    "force_median": 2.932433843612671,
+    "swissknife_median": 3.227126359939575,
+    "force_bound": 0.0,
+    "swissknife_bound": 0.43631697144690407
+   },
+   "De": {
+    "rho_force_vs_swissknife": 0.9780688636790901,
+    "force_median": 0.9483804702758789,
+    "swissknife_median": 0.9114375710487366,
+    "force_bound": 0.0,
+    "swissknife_bound": 0.008341353865896696
+   },
+   "f": {
+    "rho_force_vs_swissknife": 0.9220540549749807,
+    "force_median": 0.4991857409477234,
+    "swissknife_median": 0.47171342372894287,
+    "force_bound": 0.0,
+    "swissknife_bound": 0.013474494706448507
+   },
+   "any_bound_force": 0.0,
+   "any_bound_swissknife": 0.8129611806223933
+  }
+ },
+ "smex_ds008771_noiseless": {
+  "z": 35,
+  "n_brain_mask_slice": 3908,
+  "n_input": 3908,
+  "n_compared": 3908,
+  "n_force_fitted": 3908,
+  "n_swissknife_fitted": 3908,
+  "brain": {
+   "n": 3908,
+   "tex": {
+    "rho_force_vs_swissknife": 0.8595142390656249,
+    "force_median": 88.86851501464844,
+    "swissknife_median": 65.01724243164062,
+    "force_bound": 0.0,
+    "swissknife_bound": 0.05194472876151484
+   },
+   "Di": {
+    "rho_force_vs_swissknife": 0.3476930767175804,
+    "force_median": 2.9609718322753906,
+    "swissknife_median": 2.6824581623077393,
+    "force_bound": 0.0,
+    "swissknife_bound": 0.03224155578300921
+   },
+   "De": {
+    "rho_force_vs_swissknife": 0.8065202492702966,
+    "force_median": 0.9902897477149963,
+    "swissknife_median": 1.0777564644813538,
+    "force_bound": 0.0,
+    "swissknife_bound": 0.0020470829068577278
+   },
+   "f": {
+    "rho_force_vs_swissknife": 0.8110893064413851,
+    "force_median": 0.46224671602249146,
+    "swissknife_median": 0.44637128710746765,
+    "force_bound": 0.0,
+    "swissknife_bound": 0.0017911975435005118
+   },
+   "any_bound_force": 0.0,
+   "any_bound_swissknife": 0.08469805527123848
+  },
+  "gm_wm_roi": {
+   "n": 3117,
+   "tex": {
+    "rho_force_vs_swissknife": 0.8590465077266016,
+    "force_median": 92.01657104492188,
+    "swissknife_median": 73.71753692626953,
+    "force_bound": 0.0,
+    "swissknife_bound": 0.05614372794353545
+   },
+   "Di": {
+    "rho_force_vs_swissknife": 0.3214476625275556,
+    "force_median": 2.926893472671509,
+    "swissknife_median": 2.675227403640747,
+    "force_bound": 0.0,
+    "swissknife_bound": 0.03529034327879371
+   },
+   "De": {
+    "rho_force_vs_swissknife": 0.7264698448899752,
+    "force_median": 0.9519153237342834,
+    "swissknife_median": 0.9892480969429016,
+    "force_bound": 0.0,
+    "swissknife_bound": 0.0003208213025344883
+   },
+   "f": {
+    "rho_force_vs_swissknife": 0.811379488154373,
+    "force_median": 0.5038019418716431,
+    "swissknife_median": 0.4759323298931122,
+    "force_bound": 0.0,
+    "swissknife_bound": 0.0003208213025344883
+   },
+   "any_bound_force": 0.0,
+   "any_bound_swissknife": 0.08950914340712224
+  }
+ },
+ "sandix_ds008771_noiseless": {
+  "z": 35,
+  "n_brain_mask_slice": 3908,
+  "n_input": 3908,
+  "n_compared": 3908,
+  "n_force_fitted": 3908,
+  "n_swissknife_fitted": 3908,
+  "brain": {
+   "n": 3908,
+   "tex": {
+    "rho_force_vs_swissknife": 0.6529713709475283,
+    "force_median": 46.96031951904297,
+    "swissknife_median": 56.123945236206055,
+    "force_bound": 0.0,
+    "swissknife_bound": 0.02430910951893552
+   },
+   "Di": {
+    "rho_force_vs_swissknife": 0.0343403167332388,
+    "force_median": 2.5288666486740112,
+    "swissknife_median": 2.290196418762207,
+    "force_bound": 0.0,
+    "swissknife_bound": 0.0465711361310133
+   },
+   "De": {
+    "rho_force_vs_swissknife": 0.6717237884533256,
+    "force_median": 1.0347676873207092,
+    "swissknife_median": 1.1198312640190125,
+    "force_bound": 0.0,
+    "swissknife_bound": 0.02226202661207779
+   },
+   "f": {
+    "rho_force_vs_swissknife": 0.5144084746913274,
+    "force_median": 0.5294841527938843,
+    "swissknife_median": 0.4996103495359421,
+    "force_bound": 0.0,
+    "swissknife_bound": 0.030706243602865915
+   },
+   "rs": {
+    "rho_force_vs_swissknife": 0.023525574408389757,
+    "force_median": 15.546615600585938,
+    "swissknife_median": 20.413881301879883,
+    "force_bound": 0.0,
+    "swissknife_bound": 0.008700102354145343
+   },
+   "fs": {
+    "rho_force_vs_swissknife": 0.4081389221242766,
+    "force_median": 0.15684405714273453,
+    "swissknife_median": 0.19842350482940674,
+    "force_bound": 0.0,
+    "swissknife_bound": 0.1281985670419652
+   },
+   "fsoma": {
+    "rho_force_vs_swissknife": 0.42049456506221056,
+    "force_median": 0.08284563571214676,
+    "swissknife_median": 0.09257368808954691
+   },
+   "fneur": {
+    "rho_force_vs_swissknife": 0.5534831503205028,
+    "force_median": 0.42777183651924133,
+    "swissknife_median": 0.3853051528624287
+   },
+   "any_bound_force": 0.0,
+   "any_bound_swissknife": 0.18679631525076765
+  },
+  "gm_wm_roi": {
+   "n": 3117,
+   "tex": {
+    "rho_force_vs_swissknife": 0.6631327334818912,
+    "force_median": 55.47804260253906,
+    "swissknife_median": 62.666839599609375,
+    "force_bound": 0.0,
+    "swissknife_bound": 0.02406159769008662
+   },
+   "Di": {
+    "rho_force_vs_swissknife": 0.022030458271624052,
+    "force_median": 2.466935396194458,
+    "swissknife_median": 2.2827043533325195,
+    "force_bound": 0.0,
+    "swissknife_bound": 0.05165222970805262
+   },
+   "De": {
+    "rho_force_vs_swissknife": 0.557237023973619,
+    "force_median": 0.9942141771316528,
+    "swissknife_median": 1.0497561693191528,
+    "force_bound": 0.0,
+    "swissknife_bound": 0.0247032402951556
+   },
+   "f": {
+    "rho_force_vs_swissknife": 0.46377372914313514,
+    "force_median": 0.5577206611633301,
+    "swissknife_median": 0.5405901670455933,
+    "force_bound": 0.0,
+    "swissknife_bound": 0.03464870067372473
+   },
+   "rs": {
+    "rho_force_vs_swissknife": 0.05190359229406881,
+    "force_median": 16.183683395385742,
+    "swissknife_median": 20.41496467590332,
+    "force_bound": 0.0,
+    "swissknife_bound": 0.00930381777350016
+   },
+   "fs": {
+    "rho_force_vs_swissknife": 0.41063356457390615,
+    "force_median": 0.15189500153064728,
+    "swissknife_median": 0.19122500717639923,
+    "force_bound": 0.0,
+    "swissknife_bound": 0.1347449470644851
+   },
+   "fsoma": {
+    "rho_force_vs_swissknife": 0.4228612453057494,
+    "force_median": 0.08803814649581909,
+    "swissknife_median": 0.10031712390228531
+   },
+   "fneur": {
+    "rho_force_vs_swissknife": 0.5272320461535499,
+    "force_median": 0.450238972902298,
+    "swissknife_median": 0.4188727499757601
+   },
+   "any_bound_force": 0.0,
+   "any_bound_swissknife": 0.19666345845364133
+  }
+ },
+ "sandic_cdmd_rm": {
+  "z": 69,
+  "n_brain_mask_slice": 3870,
+  "n_input": 3870,
+  "n_compared": 3870,
+  "n_force_fitted": 3870,
+  "n_swissknife_fitted": 3870,
+  "brain": {
+   "n": 3870,
+   "Di": {
+    "rho_force_vs_swissknife": 0.3823418870624403,
+    "force_median": 2.9204342365264893,
+    "swissknife_median": 2.477471709251404,
+    "force_bound": 0.0,
+    "swissknife_bound": 0.4599483204134367
+   },
+   "De": {
+    "rho_force_vs_swissknife": 0.7552775411715047,
+    "force_median": 1.0959416031837463,
+    "swissknife_median": 1.5097264051437378,
+    "force_bound": 0.0007751937984496124,
+    "swissknife_bound": 0.21266149870801035
+   },
+   "f": {
+    "rho_force_vs_swissknife": 0.8205410787051913,
+    "force_median": 0.4605894833803177,
+    "swissknife_median": 0.4318469315767288,
+    "force_bound": 0.0,
+    "swissknife_bound": 0.08113695090439277
+   },
+   "rs": {
+    "rho_force_vs_swissknife": 0.4276866858733048,
+    "force_median": 13.94584608078003,
+    "swissknife_median": 9.79910659790039,
+    "force_bound": 0.0,
+    "swissknife_bound": 0.18656330749354005
+   },
+   "fs": {
+    "rho_force_vs_swissknife": 0.5325041945852331,
+    "force_median": 0.3141189366579056,
+    "swissknife_median": 0.5,
+    "force_bound": 0.0,
+    "swissknife_bound": 0.7294573643410853
+   },
+   "fsoma": {
+    "rho_force_vs_swissknife": 0.7076144642638903,
+    "force_median": 0.16172096133232117,
+    "swissknife_median": 0.18850072271580842
+   },
+   "fneur": {
+    "rho_force_vs_swissknife": 0.8066524614691992,
+    "force_median": 0.2713862359523773,
+    "swissknife_median": 0.23040387779474258
+   },
+   "any_bound_force": 0.0007751937984496124,
+   "any_bound_swissknife": 0.9090439276485788,
+   "f_or_fs_bound_swissknife": 0.7625322997416021,
+   "f_or_fs_bound_force": 0.0
+  },
+  "gm_wm_roi": {
+   "n": 2909,
+   "Di": {
+    "rho_force_vs_swissknife": 0.6113075017653284,
+    "force_median": 2.778447151184082,
+    "swissknife_median": 2.3332767486572266,
+    "force_bound": 0.0,
+    "swissknife_bound": 0.41560673771055345
+   },
+   "De": {
+    "rho_force_vs_swissknife": 0.6949141254035808,
+    "force_median": 0.9672996997833252,
+    "swissknife_median": 1.1676021814346313,
+    "force_bound": 0.0,
+    "swissknife_bound": 0.17291165348917154
+   },
+   "f": {
+    "rho_force_vs_swissknife": 0.7495381221268921,
+    "force_median": 0.5194342136383057,
+    "swissknife_median": 0.47600075602531433,
+    "force_bound": 0.0,
+    "swissknife_bound": 0.023375730491577863
+   },
+   "rs": {
+    "rho_force_vs_swissknife": 0.46375655022888185,
+    "force_median": 14.517230987548828,
+    "swissknife_median": 9.623223304748535,
+    "force_bound": 0.0,
+    "swissknife_bound": 0.1347542110690959
+   },
+   "fs": {
+    "rho_force_vs_swissknife": 0.536415691862067,
+    "force_median": 0.318086713552475,
+    "swissknife_median": 0.5,
+    "force_bound": 0.0,
+    "swissknife_bound": 0.713303540735648
+   },
+   "fsoma": {
+    "rho_force_vs_swissknife": 0.598097848944768,
+    "force_median": 0.17717695236206055,
+    "swissknife_median": 0.20999863743782043
+   },
+   "fneur": {
+    "rho_force_vs_swissknife": 0.738206976781735,
+    "force_median": 0.3148995041847229,
+    "swissknife_median": 0.2575847804546356
+   },
+   "any_bound_force": 0.0,
+   "any_bound_swissknife": 0.8879339979374355,
+   "f_or_fs_bound_swissknife": 0.7236163630113441,
+   "f_or_fs_bound_force": 0.0
+  }
+ }
+}

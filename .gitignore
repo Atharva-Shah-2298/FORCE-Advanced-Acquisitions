@@ -1,0 +1,8 @@
+__pycache__/
+*.pyc
+.venv/
+*.nii.gz
+*.npz
+*.trx
+figures/out/
+figures/panels/

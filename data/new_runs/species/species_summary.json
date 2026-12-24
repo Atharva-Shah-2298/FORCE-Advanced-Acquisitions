@@ -1,0 +1,704 @@
+{
+ "mouse": {
+  "source": "Duke CIVM N54900 (Badea et al.), ex vivo C57BL/6 mouse, Fomblin; copy on grg1:mice_data (Patch2Self-denoised)",
+  "license": "lab-internal copy (CIVM); confirm sharing terms before redistribution",
+  "vivo": "ex vivo",
+  "voxel_mm": [
+   0.055,
+   0.055,
+   0.055
+  ],
+  "shape": [
+   200,
+   400,
+   200
+  ],
+  "shells_bval_count": {
+   "0": 5,
+   "4000": 46
+  },
+  "n_volumes": 51,
+  "mask_voxels": 3247274,
+  "priors_used": {
+   "wm_d_par_range": [
+    0.0003,
+    0.0009
+   ],
+   "wm_d_perp_range": [
+    5e-05,
+    0.0003
+   ],
+   "gm_d_iso_range": [
+    0.00025,
+    0.0004
+   ],
+   "csf_d": 0.002
+  },
+  "priors_source": "fixed (grg1:mice_force_fit_api.py:28-38)",
+  "gradient_check": {
+   "identity_score": 0.8148,
+   "best_score": 0.8667,
+   "best_transform": [
+    [
+     1,
+     0,
+     0
+    ],
+    [
+     0,
+     1,
+     0
+    ],
+    [
+     0,
+     0,
+     -1
+    ]
+   ],
+   "applied": true,
+   "wm_fa_threshold": 0.318,
+   "top5": [
+    [
+     0.8667,
+     [
+      [
+       1,
+       0,
+       0
+      ],
+      [
+       0,
+       1,
+       0
+      ],
+      [
+       0,
+       0,
+       -1
+      ]
+     ]
+    ],
+    [
+     0.818,
+     [
+      [
+       1,
+       0,
+       0
+      ],
+      [
+       0,
+       -1,
+       0
+      ],
+      [
+       0,
+       0,
+       1
+      ]
+     ]
+    ],
+    [
+     0.8148,
+     [
+      [
+       1,
+       0,
+       0
+      ],
+      [
+       0,
+       1,
+       0
+      ],
+      [
+       0,
+       0,
+       1
+      ]
+     ]
+    ],
+    [
+     0.8125,
+     [
+      [
+       1,
+       0,
+       0
+      ],
+      [
+       0,
+       -1,
+       0
+      ],
+      [
+       0,
+       0,
+       -1
+      ]
+     ]
+    ],
+    [
+     0.7935,
+     [
+      [
+       1,
+       0,
+       0
+      ],
+      [
+       0,
+       0,
+       -1
+      ],
+      [
+       0,
+       1,
+       0
+      ]
+     ]
+    ]
+   ]
+  },
+  "library_generation_s": 56.44739305402618,
+  "force_fit_s": 834.3316260939464,
+  "force_vox_per_s": 3892.06629407376,
+  "tracking_s": 4.009294703020714,
+  "streamlines": 112075,
+  "tracking_rule": {
+   "seed_rule": "FORCE FA >= P80 (0.253) & >=1 peak",
+   "stop": "continue while FORCE FA >= P50 (0.152) and FORCE wm_fraction >= 0.4",
+   "step_mm": 0.027499999850988388,
+   "max_angle_deg": 45,
+   "min_length_mm": 0.5499999970197678
+  }
+ },
+ "rat": {
+  "source": "Utrecht post-mortem rat connectome, RCR01 (Sinke et al. 2018, BSF), Zenodo 10.5281/zenodo.11119038",
+  "license": "CC-BY-4.0",
+  "vivo": "ex vivo (perfusion-fixed, in skull, Fomblin)",
+  "voxel_mm": [
+   0.15,
+   0.15,
+   0.15
+  ],
+  "shape": [
+   220,
+   128,
+   108
+  ],
+  "shells_bval_count": {
+   "0": 25,
+   "1032": 60,
+   "2078": 60,
+   "3994": 60,
+   "6038": 60,
+   "7756": 60
+  },
+  "n_volumes": 325,
+  "mask_voxels": 842552,
+  "priors_used": {
+   "wm_d_par_range": [
+    0.00030000000000000003,
+    0.00125
+   ],
+   "wm_d_perp_range": [
+    5e-05,
+    0.00045000000000000004
+   ],
+   "gm_d_iso_range": [
+    0.00025,
+    0.0008500000000000001
+   ],
+   "csf_d": 0.002
+  },
+  "priors_source": "derived from this specimen's DTI: 5-95% AD/RD in WM, MD in GM, rounded outward to 0.05e-3; csf_d room-temperature water 2.0e-3",
+  "gradient_check": {
+   "identity_score": 0.5997,
+   "best_score": 0.6437,
+   "best_transform": [
+    [
+     1,
+     0,
+     0
+    ],
+    [
+     0,
+     -1,
+     0
+    ],
+    [
+     0,
+     0,
+     1
+    ]
+   ],
+   "applied": true,
+   "wm_fa_threshold": 0.438,
+   "top5": [
+    [
+     0.6437,
+     [
+      [
+       1,
+       0,
+       0
+      ],
+      [
+       0,
+       -1,
+       0
+      ],
+      [
+       0,
+       0,
+       1
+      ]
+     ]
+    ],
+    [
+     0.5997,
+     [
+      [
+       1,
+       0,
+       0
+      ],
+      [
+       0,
+       1,
+       0
+      ],
+      [
+       0,
+       0,
+       1
+      ]
+     ]
+    ],
+    [
+     0.5875,
+     [
+      [
+       1,
+       0,
+       0
+      ],
+      [
+       0,
+       1,
+       0
+      ],
+      [
+       0,
+       0,
+       -1
+      ]
+     ]
+    ],
+    [
+     0.581,
+     [
+      [
+       1,
+       0,
+       0
+      ],
+      [
+       0,
+       -1,
+       0
+      ],
+      [
+       0,
+       0,
+       -1
+      ]
+     ]
+    ],
+    [
+     0.5721,
+     [
+      [
+       1,
+       0,
+       0
+      ],
+      [
+       0,
+       0,
+       -1
+      ],
+      [
+       0,
+       1,
+       0
+      ]
+     ]
+    ]
+   ]
+  },
+  "library_generation_s": 220.78615093894769,
+  "force_fit_s": 485.3778528489638,
+  "force_vox_per_s": 1735.8682417307964,
+  "tracking_s": 5.354645512998104,
+  "streamlines": 303143,
+  "tracking_rule": {
+   "seed_rule": "FORCE FA >= P80 (0.223) & >=1 peak",
+   "stop": "continue while FORCE FA >= P50 (0.132) and FORCE wm_fraction >= 0.4",
+   "step_mm": 0.07500000298023224,
+   "max_angle_deg": 45,
+   "min_length_mm": 1.5000000596046448
+  }
+ },
+ "pig": {
+  "source": "Japanese wild boar (Sus scrofa leucomystax), sub-51JBoar, OpenNeuro ds005431 'Animal Brain Collection Project' v1.3.0",
+  "license": "CC0",
+  "vivo": "ex vivo (PFA-fixed, Gd-PBS soaked, Fluorinert)",
+  "voxel_mm": [
+   0.5,
+   0.5,
+   0.5
+  ],
+  "shape": [
+   128,
+   160,
+   100
+  ],
+  "shells_bval_count": {
+   "8": 5,
+   "2004": 30
+  },
+  "n_volumes": 35,
+  "mask_voxels": 607790,
+  "priors_used": {
+   "wm_d_par_range": [
+    0.0002,
+    0.0005
+   ],
+   "wm_d_perp_range": [
+    5e-05,
+    0.0002
+   ],
+   "gm_d_iso_range": [
+    0.0002,
+    0.0005
+   ],
+   "csf_d": 0.002
+  },
+  "priors_source": "derived from this specimen's DTI: 5-95% AD/RD in WM, MD in GM, rounded outward to 0.05e-3; csf_d room-temperature water 2.0e-3",
+  "gradient_check": {
+   "identity_score": 0.6885,
+   "best_score": 0.7762,
+   "best_transform": [
+    [
+     0,
+     1,
+     0
+    ],
+    [
+     1,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     -1
+    ]
+   ],
+   "applied": true,
+   "wm_fa_threshold": 0.382,
+   "top5": [
+    [
+     0.7762,
+     [
+      [
+       0,
+       1,
+       0
+      ],
+      [
+       1,
+       0,
+       0
+      ],
+      [
+       0,
+       0,
+       -1
+      ]
+     ]
+    ],
+    [
+     0.7128,
+     [
+      [
+       0,
+       1,
+       0
+      ],
+      [
+       -1,
+       0,
+       0
+      ],
+      [
+       0,
+       0,
+       -1
+      ]
+     ]
+    ],
+    [
+     0.7127,
+     [
+      [
+       0,
+       1,
+       0
+      ],
+      [
+       -1,
+       0,
+       0
+      ],
+      [
+       0,
+       0,
+       1
+      ]
+     ]
+    ],
+    [
+     0.7091,
+     [
+      [
+       0,
+       1,
+       0
+      ],
+      [
+       1,
+       0,
+       0
+      ],
+      [
+       0,
+       0,
+       1
+      ]
+     ]
+    ],
+    [
+     0.6998,
+     [
+      [
+       0,
+       1,
+       0
+      ],
+      [
+       0,
+       0,
+       1
+      ],
+      [
+       -1,
+       0,
+       0
+      ]
+     ]
+    ]
+   ]
+  },
+  "library_generation_s": 26.972909957985394,
+  "force_fit_s": 155.4955071840668,
+  "force_vox_per_s": 3908.7302971431354,
+  "tracking_s": 18.971789545961656,
+  "streamlines": 388499,
+  "tracking_rule": {
+   "seed_rule": "FORCE FA >= P80 (0.290) & >=1 peak",
+   "stop": "continue while FORCE FA >= P50 (0.163) and FORCE wm_fraction >= 0.4",
+   "step_mm": 0.2500000013208658,
+   "max_angle_deg": 45,
+   "min_length_mm": 5.000000026417316
+  }
+ },
+ "macaque": {
+  "source": "DRCMR E4520 rhesus ex vivo (Dyrby et al. 2011 pipeline), 1 mm version; Rhesus_macaque/dwi_DRCMR_E4520_Resolution_1mm.zip",
+  "license": "DRCMR MAP datasets (cite Dyrby et al. 2011, HBM); lab copy",
+  "vivo": "ex vivo",
+  "voxel_mm": [
+   1.0,
+   1.0,
+   1.0
+  ],
+  "shape": [
+   64,
+   128,
+   46
+  ],
+  "shells_bval_count": {
+   "0": 45,
+   "1610": 180,
+   "4100": 180,
+   "7700": 180
+  },
+  "n_volumes": 585,
+  "mask_voxels": 100404,
+  "priors_used": {
+   "wm_d_par_range": [
+    0.00030000000000000003,
+    0.0006000000000000001
+   ],
+   "wm_d_perp_range": [
+    5e-05,
+    0.00025
+   ],
+   "gm_d_iso_range": [
+    0.00025,
+    0.00055
+   ],
+   "csf_d": 0.002
+  },
+  "priors_source": "derived from this specimen's DTI: 5-95% AD/RD in WM, MD in GM, rounded outward to 0.05e-3; csf_d room-temperature water 2.0e-3",
+  "gradient_check": {
+   "identity_score": 0.7405,
+   "best_score": 0.7405,
+   "best_transform": [
+    [
+     1,
+     0,
+     0
+    ],
+    [
+     0,
+     1,
+     0
+    ],
+    [
+     0,
+     0,
+     1
+    ]
+   ],
+   "applied": false,
+   "wm_fa_threshold": 0.346,
+   "top5": [
+    [
+     0.7405,
+     [
+      [
+       1,
+       0,
+       0
+      ],
+      [
+       0,
+       1,
+       0
+      ],
+      [
+       0,
+       0,
+       1
+      ]
+     ]
+    ],
+    [
+     0.6541,
+     [
+      [
+       1,
+       0,
+       0
+      ],
+      [
+       0,
+       -1,
+       0
+      ],
+      [
+       0,
+       0,
+       -1
+      ]
+     ]
+    ],
+    [
+     0.642,
+     [
+      [
+       1,
+       0,
+       0
+      ],
+      [
+       0,
+       1,
+       0
+      ],
+      [
+       0,
+       0,
+       -1
+      ]
+     ]
+    ],
+    [
+     0.6382,
+     [
+      [
+       1,
+       0,
+       0
+      ],
+      [
+       0,
+       -1,
+       0
+      ],
+      [
+       0,
+       0,
+       1
+      ]
+     ]
+    ],
+    [
+     0.6194,
+     [
+      [
+       1,
+       0,
+       0
+      ],
+      [
+       0,
+       0,
+       1
+      ],
+      [
+       0,
+       1,
+       0
+      ]
+     ]
+    ]
+   ]
+  },
+  "library_generation_s": 336.99210576701444,
+  "force_fit_s": 83.50504305004142,
+  "force_vox_per_s": 1202.3704956337988,
+  "tracking_s": 5.074998621945269,
+  "streamlines": 93132,
+  "tracking_rule": {
+   "seed_rule": "FORCE FA >= P80 (0.136) & >=1 peak",
+   "stop": "continue while FORCE FA >= P50 (0.030) and FORCE wm_fraction >= 0.4",
+   "step_mm": 0.5,
+   "max_angle_deg": 45,
+   "min_length_mm": 10.0
+  }
+ }
+}

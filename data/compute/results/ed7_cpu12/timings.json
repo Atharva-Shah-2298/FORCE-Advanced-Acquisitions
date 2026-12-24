@@ -1,0 +1,33 @@
+{
+ "meta": {
+  "host": "grg1",
+  "cores": 12,
+  "dipy": "1.13.0.dev0+git20261213.a960304",
+  "cpu_model": "13th Gen Intel(R) Core(TM) i7-13700",
+  "rule": "BLAS/OMP threads = 1; parallelism from N worker processes for every method",
+  "start": "2026-12-21 14:06:56",
+  "load_at_start": [
+   0.5009765625,
+   3.7939453125,
+   7.25634765625
+  ],
+  "voxels": 1331636,
+  "volumes": 55,
+  "end": "2026-12-21 14:13:01"
+ },
+ "dti_wls_maps_s": 2.8756240619695745,
+ "dki_wls_maps_s": 28.145476453995798,
+ "csd_response_s": 0.5179018049966544,
+ "csd_fit_s": 27.390425737015903,
+ "csd_s": 27.908327542012557,
+ "force_library_s": 45.70594146399526,
+ "force_fit": {
+  "index_build_s": 0.2893850469845347,
+  "ray_init_s": 2.0651873199967667,
+  "fit_s": 239.14984744001413,
+  "gather_maps_s": 7.322079678007867,
+  "total_s": 248.8264994850033
+ },
+ "force_s": 294.53244094899856,
+ "force_fa_median": 0.12360238283872604
+}

@@ -1,0 +1,8 @@
+{
+ "dataset": "DIPY ivim (256x256x54, 21 b-values)",
+ "mask": "DIPY MindGrab, default weights, CPU, mean b=0 volume",
+ "n_b0": 1,
+ "whole_brain_voxels": 704523,
+ "slice": 33,
+ "slice_voxels": 20182
+}

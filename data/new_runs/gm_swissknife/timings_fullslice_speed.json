@@ -1,0 +1,87 @@
+{
+ "nexi_ds008771": {
+  "z": 35,
+  "voxels": 3581,
+  "cores": 12,
+  "swissknife": {
+   "variant": "noiseless",
+   "wall_s": 210.20592097495683,
+   "cores": 12,
+   "voxels_fitted": 3581,
+   "measured": true
+  },
+  "force": {
+   "variant": "floor-free library",
+   "n_voxels": 3581,
+   "setup_s": 0.35126754199154675,
+   "fit_s": 1.4470771929481998,
+   "ms_per_voxel": 0.40409862969790555,
+   "blas_threads": 12,
+   "cores": 12
+  }
+ },
+ "smex_ds008771": {
+  "z": 35,
+  "voxels": 3581,
+  "cores": 12,
+  "swissknife": {
+   "variant": "noiseless",
+   "wall_s": 1029.534495211963,
+   "cores": 12,
+   "voxels_fitted": 3581,
+   "measured": true
+  },
+  "force": {
+   "variant": "floor-free library",
+   "n_voxels": 3581,
+   "setup_s": 0.07103446900146082,
+   "fit_s": 1.5273139429627918,
+   "ms_per_voxel": 0.4265048709753677,
+   "blas_threads": 12,
+   "cores": 12
+  }
+ },
+ "sandix_ds008771": {
+  "z": 35,
+  "voxels": 3581,
+  "cores": 12,
+  "swissknife": {
+   "variant": "noiseless",
+   "wall_s": 936.0080125169479,
+   "cores": 12,
+   "voxels_fitted": 3581,
+   "measured": true
+  },
+  "force": {
+   "variant": "floor-free library",
+   "n_voxels": 3581,
+   "setup_s": 0.07701029401505366,
+   "fit_s": 1.4304800449754111,
+   "ms_per_voxel": 0.3994638494765181,
+   "blas_threads": 12,
+   "cores": 12
+  }
+ },
+ "sandic_cdmd": {
+  "z": 69,
+  "voxels": 4229,
+  "cores": 12,
+  "swissknife": {
+   "variant": "rm",
+   "wall_s": 74.25747338298243,
+   "cores": 12,
+   "voxels_fitted": 4229,
+   "measured": true
+  },
+  "force": {
+   "variant": "fixed-sigma Rician-mean libraries (32 bins)",
+   "n_voxels": 4229,
+   "n_sigma_nan_unfitted": 0,
+   "lib_floor_s": 4.077494259050582,
+   "fit_s": 2.1891373539692722,
+   "ms_per_voxel": 0.517648936857241,
+   "blas_threads": 12,
+   "cores": 12
+  }
+ }
+}

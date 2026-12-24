@@ -1,0 +1,46 @@
+{
+ "voxels": 1331636,
+ "axial_z": 53,
+ "coronal_y": 108,
+ "dti_negative_eigenvalue_pct": 0.0,
+ "dki_nonphysical_pct": 11.79886996146094,
+ "dki_mk_outside_0_3_pct": 11.79886996146094,
+ "force_mk_outside_0_3_pct": 0.0,
+ "force_fa_outside_0_1_pct": 0.0,
+ "rho_force_dti_fa": 0.942331185795741,
+ "rho_force_dti_md": 0.9489401929777846,
+ "rho_force_dki_mk_physical": 0.726932759591966,
+ "median": {
+  "force_fa": 0.12360238283872604,
+  "dti_fa": 0.153971865773201,
+  "dki_fa": 0.2569354176521301,
+  "force_md": 0.0008067452581599355,
+  "dti_md": 0.0006413470255210996,
+  "force_mk": 0.9893108606338501,
+  "dki_mk_physical": 0.8237719535827637
+ },
+ "peaks": {
+  "voxels": 50000,
+  "wm_rule": "DTI FA >= 0.3, MindGrab mask eroded 2 voxels",
+  "force_ge2_pct": 22.352,
+  "csd_ge2_pct": 46.538000000000004,
+  "force_npeaks_hist": [
+   326,
+   38498,
+   9043,
+   2133
+  ],
+  "csd_npeaks_hist": [
+   0,
+   26731,
+   15944,
+   7325
+  ],
+  "angle_force_vs_dti_v1_median": 6.299189888873142,
+  "angle_csd_vs_dti_v1_median": 8.541013401292364,
+  "csd_extraction": "ODF clipped at 0 (FORCE: ODF minus its minimum)",
+  "csd_sh6_clip_ge2_pct": 42.687999999999995,
+  "csd_sh6_clip_angle_median": 7.498523426563817,
+  "csd_sh8_minsub_ge2_pct": 48.196
+ }
+}

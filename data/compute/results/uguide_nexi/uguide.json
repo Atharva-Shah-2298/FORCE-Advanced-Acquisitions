@@ -1,0 +1,85 @@
+{
+ "meta": {
+  "host": "grg1",
+  "release": "7415c96",
+  "torch": "2.4.1+cu121",
+  "threads": 12,
+  "affinity": [
+   0,
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11,
+   12,
+   13,
+   14,
+   15,
+   16,
+   17,
+   18,
+   19,
+   20,
+   21,
+   22,
+   23
+  ],
+  "load": [
+   11.05615234375,
+   7.56591796875,
+   5.2548828125
+  ],
+  "start": "2026-12-23 22:41:36",
+  "end": "2026-12-24 02:55:29"
+ },
+ "snr20": {
+  "train_s": 6457.376271595014,
+  "n_train": 1000000,
+  "val_loss": -7.782788350031926,
+  "config": {
+   "microstructure_model_name": "NEXI",
+   "folderpath": "full_t12/net_snr20",
+   "x_normalizer_file": "x_normalizer.p",
+   "theta_normalizer_file": "theta_normalizer.p",
+   "embedder_state_dict_file": "torch_embedder.pt",
+   "nf_state_dict_file": "torch_nf.pt",
+   "size_theta": 4,
+   "size_x": 15,
+   "device": "cpu",
+   "use_MLP": true,
+   "nf_features": 8,
+   "hidden_layers": [
+    128,
+    64
+   ],
+   "n_flows": 5,
+   "learning_rate": 0.0001,
+   "scheduler_patience": 10,
+   "learning_rate_min": 1e-05,
+   "max_epochs": 500,
+   "n_epochs_no_change": 25,
+   "voxel_batch_size": 128,
+   "random_seed": 1234,
+   "nb_samples": 10000,
+   "num_threads": 12
+  },
+  "insilico": {
+   "voxels": 2000,
+   "s": 107.86767789092846,
+   "failed_any": 0.0,
+   "degenerate_any": 0.1155
+  },
+  "brain_asis": {
+   "voxels": 164992,
+   "s": 8667.721281403094,
+   "failed_any": 0.0,
+   "degenerate_any": 0.05748157486423584
+  }
+ }
+}
