@@ -17,6 +17,5 @@ if __name__ == "__main__":
     rows = []
     for m, paper in PAPER.items():
         ok = np.isfinite(ref[m]) & np.isfinite(est[m])
-        # the library is a random draw and DIPY's simulator has changed since: small differences are expected
-        rows.append((f"ED Fig. 1a  {m}: rho with QTI+", spearmanr(est[m][ok], ref[m][ok])[0], paper, 0.05))
+        rows.append((f"ED Fig. 1a  {m}: rho with QTI+", spearmanr(est[m][ok], ref[m][ok])[0], paper, 0.02))
     raise SystemExit(0 if report(rows) else 1)

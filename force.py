@@ -1,7 +1,7 @@
 """FORCE matching for any simulated library. Used by every match.py in this repository.
 
-For each voxel, DIPY finds the k library signals most similar to the measured signal (cosine similarity) and turns the
-similarities into weights (softmax, sharpness beta). An estimate is the weighted mean of the parameter over those k
+For each voxel, DIPY finds the k library signals most similar to the measured signal (cosine similarity; exact top-k
+search, pruned with a low-rank bound) and turns the similarities into weights (softmax, sharpness beta). An estimate is the weighted mean of the parameter over those k
 atoms; its uncertainty is the weighted interquartile range (IQR).
 
 `dipy` here is the installed DIPY package (https://dipy.org), not a folder of this repository.

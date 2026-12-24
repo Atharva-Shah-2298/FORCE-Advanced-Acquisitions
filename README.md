@@ -8,7 +8,8 @@ Manuscript in preparation: A. J. Shah, A. Ramirez-Manzanares, R. Neto Henriques,
 
 ## Install
 
-Python 3.11 to 3.13. Nothing to compile.
+Python 3.12 or later, git and a C compiler (Linux: gcc; macOS: Xcode command line tools; Windows: Visual Studio Build
+Tools).
 
 ```bash
 git clone https://github.com/Atharva-Shah-2298/FORCE-Advanced-Acquisitions.git
@@ -16,7 +17,9 @@ cd FORCE-Advanced-Acquisitions
 pip install -r requirements.txt
 ```
 
-`dipy` in the scripts is the [DIPY](https://dipy.org) package installed here; it contains the FORCE matching engine.
+This installs [DIPY](https://dipy.org) 1.13 (development version), which has the FORCE engine: fast library generation with
+Chebyshev series, and exact top-k matching with pruned search. The pinned commit adds b-tensor encoding for QTI. The
+release on PyPI (1.12.1) has none of these three. `dipy` in the scripts always means this installed package.
 
 ## Reproduce the results
 
@@ -45,8 +48,8 @@ Fig. 1d  NEXI t_ex: rho with toolbox               0.94    0.94  OK
 Fig. 1e  NEXI t_ex: error ratio, SNR 20            0.69    0.69  OK
 ```
 
-The libraries have the size, parameter ranges and random seeds of the paper. QTI and ex vivo libraries are new random
-draws, so their last digit can change.
+The libraries have the size, parameter ranges and random seeds of the paper. The ex vivo library is a new random
+draw, so its last digit can change.
 
 ## What each script does
 

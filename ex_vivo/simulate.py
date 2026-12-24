@@ -12,7 +12,10 @@ from dipy.core.gradients import gradient_table
 from dipy.sims.force import generate_force_simulations  # from the installed DIPY package
 
 HERE = Path(__file__).resolve().parent
-RANGES = {  # mm^2/s; taken from each specimen's own tensor fit (mouse: fixed values)
+# Limits of the simulated library, mm^2/s: along fibres, across fibres, grey matter, free water. They are one broad range
+# per specimen, not values of single voxels. Rat, pig, macaque: 5th to 95th percentile of the diffusivities found in the
+# whole specimen with DTI, widened to the next 0.05e-3. Mouse: fixed beforehand. Free water: 2.0e-3 at room temperature.
+RANGES = {
     "mouse": dict(wm_d_par_range=(0.30e-3, 0.90e-3), wm_d_perp_range=(0.05e-3, 0.30e-3), gm_d_iso_range=(0.25e-3, 0.40e-3), csf_d=2.0e-3),
     "rat": dict(wm_d_par_range=(0.30e-3, 1.25e-3), wm_d_perp_range=(0.05e-3, 0.45e-3), gm_d_iso_range=(0.25e-3, 0.85e-3), csf_d=2.0e-3),
     "pig": dict(wm_d_par_range=(0.20e-3, 0.50e-3), wm_d_perp_range=(0.05e-3, 0.20e-3), gm_d_iso_range=(0.20e-3, 0.50e-3), csf_d=2.0e-3),

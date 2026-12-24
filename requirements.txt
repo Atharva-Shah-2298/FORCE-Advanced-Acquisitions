@@ -1,4 +1,5 @@
-dipy==1.12.1
+# DIPY 1.13 (development version) with fast Chebyshev library generation, pruned top-k search and b-tensor encoding
+dipy @ git+https://github.com/Atharva-Shah-2298/dipy.git@adc5ac266e99f5a4144669ad693c051ac796d5ef
 graymatter_swissknife==1.4.3
 joblib
 matplotlib
