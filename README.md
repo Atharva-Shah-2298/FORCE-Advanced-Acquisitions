@@ -28,7 +28,7 @@ python ivim/match.py        # 2. match test voxels and a brain slice            
 python ivim/compare.py      # 3. print each result next to the value in the paper
 ```
 
-or everything at once with `python run_all.py` (about 15 minutes and 6 GB of memory on 24 threads).
+or everything at once with `python run_all.py` (about 15 minutes on 24 threads).
 
 | Folder | Models | Brain data | Results reproduced | Time |
 | --- | --- | --- | --- | --- |
@@ -58,7 +58,8 @@ draws, so their last digit can change.
 - **`reference.py`** (optional) recomputes the fits of the reference methods, which are otherwise read from the `data`
   folders: DIPY VarPro, graymatter_swissknife (about 1 hour) and DIPY QTI+.
 
-`--atoms 50000` after `simulate.py` gives a quick run with a smaller library.
+`--atoms 50000` after `simulate.py` gives a quick trial. Its results are less accurate, so `compare.py` marks some of them
+`DIFFERENT`; the values of the paper need the full 500,000.
 
 ## Use your own model
 
