@@ -1,7 +1,7 @@
 # Scripts and results of the paper
 
-These are the scripts as used for the paper. To try the methods, use `examples/` instead: these need the full datasets
-and hours of computing.
+These are the scripts as used for the paper: whole brains, timings, 7 T, tractography, ADNI4. They need the full datasets
+and hours of computing. To simulate, match and check the results, use the folders at the top of the repository.
 
 | Folder | Content | Figures |
 | --- | --- | --- |

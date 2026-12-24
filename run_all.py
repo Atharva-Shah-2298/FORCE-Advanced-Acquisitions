@@ -1,23 +1,24 @@
-"""Run every example and redraw the graphs of Fig. 2 from the stored results.   python run_all.py"""
+"""Simulate, match and compare every model at the settings of the paper.   python run_all.py"""
 import subprocess
 import sys
 import time
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
-STEPS = [("IVIM", "examples/ivim.py"), ("NEXI, SMEX, SANDIX, SANDI", "examples/exchange_soma.py"),
-         ("QTI", "examples/qti.py"), ("Ex vivo", "examples/ex_vivo.py"),
-         ("Fig. 2 graphs", "paper/figures/panels_fig2.py")]
+
+
+def run(script, **kwargs):
+    print(f"\n=== {script}", flush=True)
+    t = time.time()
+    code = subprocess.run([sys.executable, Path(script).name], cwd=(ROOT / script).parent, **kwargs).returncode
+    results.append(f"{'OK    ' if code == 0 else 'FAILED'} {script} ({time.time() - t:.0f} s)")
+    return code == 0
+
 
 if __name__ == "__main__":
     results = []
-    for name, script in STEPS:
-        print(f"\n=== {name} ({script})", flush=True)
-        t = time.time()
-        code = subprocess.run([sys.executable, Path(script).name], cwd=(ROOT / script).parent).returncode
-        results.append((name, code, time.time() - t))
-    print("\n=== Summary")
-    for name, code, s in results:
-        print(f"{'OK    ' if code == 0 else 'FAILED'} {name} ({s:.0f} s)")
-    print("Images: examples/output/ and paper/figures/panels/")
-    raise SystemExit(any(code for _, code, _ in results))
+    for model in ("ivim", "exchange_soma", "qti", "ex_vivo"):
+        all(run(f"{model}/{step}.py") for step in ("simulate", "match", "compare"))  # stops a model at its first failure
+    run("paper/figures/panels_fig2.py", stdout=subprocess.DEVNULL)
+    print("\n=== Summary", *results, sep="\n")
+    raise SystemExit(any(r.startswith("FAILED") for r in results))

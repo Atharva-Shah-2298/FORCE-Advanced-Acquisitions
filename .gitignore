@@ -1,9 +1,6 @@
 __pycache__/
 *.pyc
 .venv/
-*.nii.gz
-*.npz
-*.trx
-examples/output/
+/*/output/
 paper/figures/out/
 paper/figures/panels/

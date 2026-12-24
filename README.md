@@ -1,46 +1,80 @@
 # FORCE for advanced diffusion MRI acquisitions
 
-[FORCE](https://github.com/Atharva-Shah-2298/FORCE) simulates a library of signals and matches each voxel to it. To use
-a new model or acquisition, only the simulated library changes. This repository shows it for QTI, NEXI, SMEX, SANDI,
-SANDIX, IVIM and ex vivo brains.
+[FORCE](https://github.com/Atharva-Shah-2298/FORCE) estimates tissue properties in two steps: **simulate** a library of
+signals from a tissue model, then **match** each voxel to it. This repository has the full scripts for both steps, for
+every model of the paper, and a third script that compares the result with the paper.
 
 Manuscript in preparation: A. J. Shah, A. Ramirez-Manzanares, R. Neto Henriques, C. Rorden, E. Garyfallidis.
 
-## Run everything
+## Install
 
-Python 3.11 to 3.13. Nothing to compile, no data to prepare.
+Python 3.11 to 3.13. Nothing to compile.
 
 ```bash
 git clone https://github.com/Atharva-Shah-2298/FORCE-Advanced-Acquisitions.git
 cd FORCE-Advanced-Acquisitions
 pip install -r requirements.txt
-python run_all.py
 ```
 
-This takes about 5 minutes on a 16-thread computer, downloads two small public datasets, and prints `OK` for each step.
-All `dipy` imports come from the [DIPY](https://dipy.org) package installed by `requirements.txt`.
+`dipy` in the scripts is the [DIPY](https://dipy.org) package installed here; it contains the FORCE matching engine.
 
-| Step | Script | What it shows |
-| --- | --- | --- |
-| IVIM | `examples/ivim.py` | Known truth, then f, D and D* maps of a brain slice |
-| NEXI, SMEX, SANDIX, SANDI | `examples/exchange_soma.py` | Exchange time and soma fraction against known truth |
-| QTI | `examples/qti.py` | MD, FA and µFA maps of a brain slice next to DIPY's QTI |
-| Ex vivo | `examples/ex_vivo.py` | Fixed tissue with the right and the wrong diffusivity ranges |
-| Fig. 2 graphs | `paper/figures/panels_fig2.py` | Graphs of Fig. 2 from the stored results |
+## Reproduce the results
 
-Each script also runs on its own, for example `python examples/ivim.py`. Images are saved in `examples/output/`. The
-examples use smaller libraries than the paper (IVIM: the same size), so their numbers differ slightly from it.
+Run the three scripts of a model in order:
+
+```bash
+python ivim/simulate.py     # 1. simulate 500,000 signals with known parameters  -> ivim/output/library.npz
+python ivim/match.py        # 2. match test voxels and a brain slice             -> ivim/output/maps.png
+python ivim/compare.py      # 3. print each result next to the value in the paper
+```
+
+or everything at once with `python run_all.py` (about 15 minutes and 6 GB of memory on 24 threads).
+
+| Folder | Models | Brain data | Results reproduced | Time |
+| --- | --- | --- | --- | --- |
+| `ivim/` | IVIM | DIPY `ivim`, downloaded | Fig. 1b,d,e | 20 s |
+| `exchange_soma/` | NEXI, SMEX, SANDIX, SANDI | included (one slice each) | Fig. 1b,d,e | 11 min |
+| `qti/` | QTI, tensor-valued encoding | DIPY `qte_lte_pte`, downloaded | Extended Data Fig. 1a | 2.5 min |
+| `ex_vivo/` | Fixed tissue | included (one pig slice) | Extended Data Fig. 5, pig | 1 min |
+
+`compare.py` prints, for example:
+
+```
+                                             reproduced   paper
+Fig. 1d  NEXI t_ex: rho with toolbox               0.94    0.94  OK
+Fig. 1e  NEXI t_ex: error ratio, SNR 20            0.69    0.69  OK
+```
+
+The libraries have the size, parameter ranges and random seeds of the paper. QTI and ex vivo libraries are new random
+draws, so their last digit can change.
+
+## What each script does
+
+- **`simulate.py`** has the signal equation and the parameter ranges. It writes the library and, where the paper has
+  one, the test set with known truth and noise.
+- **`match.py`** calls `match()` in [`force.py`](force.py), 70 lines shared by all models: find the 50 most similar
+  library signals with DIPY, weight them, and return the weighted mean and its uncertainty.
+- **`compare.py`** compares with the reference method and the known truth.
+- **`reference.py`** (optional) recomputes the fits of the reference methods, which are otherwise read from the `data`
+  folders: DIPY VarPro, graymatter_swissknife (about 1 hour) and DIPY QTI+.
+
+`--atoms 50000` after `simulate.py` gives a quick run with a smaller library.
 
 ## Use your own model
 
-Simulate signals, name the parameters, and match:
-
 ```python
-from force_library import match          # examples/force_library.py
-estimates = match(library_signals, {"f": f, "D": D}, data)   # estimates["f"], estimates["f_iqr"], ...
+from force import match
+library = {"signals": signals, "f": f, "D": D}   # simulated: atoms x measurements, and the parameters of each atom
+estimates = match(library, data)                 # data: voxels x measurements -> estimates["f"], estimates["f_iqr"], ...
 ```
 
-## The paper's analyses
+## Results not covered here
 
-`paper/` holds the scripts that produced the paper and their summary results. They need the full datasets; see
-[paper/README.md](paper/README.md).
+Whole-brain timings, 7 T, tractography and ADNI4 need large or restricted data. Their scripts and summary results are in
+[paper/](paper/README.md), and `python paper/figures/panels_fig2.py` redraws the graphs of Fig. 2 from them.
+
+## Included data
+
+One slice each, all CC0: [ds008771](https://openneuro.org/datasets/ds008771) and
+[CDMD](https://doi.org/10.6084/m9.figshare.16624765) as direction averages (made by `exchange_soma/prepare_slice.py`),
+and the pig brain of [ds005431](https://openneuro.org/datasets/ds005431).

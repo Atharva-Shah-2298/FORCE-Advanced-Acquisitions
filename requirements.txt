@@ -1,5 +1,6 @@
 dipy==1.12.1
 graymatter_swissknife==1.4.3
+cvxpy
 joblib
 matplotlib
 nibabel
