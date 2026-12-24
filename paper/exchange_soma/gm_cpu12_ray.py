@@ -37,7 +37,6 @@ save = lambda: open(args.out, "w").write(json.dumps(T, indent=1))
 
 def ray_init():
     ray.init(num_cpus=N, include_dashboard=False, logging_level="ERROR",
-             _temp_dir=os.path.expandvars("$FORCE_AA_WORK/ray"),
              runtime_env={"env_vars": {"OPENBLAS_NUM_THREADS": "1", "OMP_NUM_THREADS": "1", "MKL_NUM_THREADS": "1"}})
 
 

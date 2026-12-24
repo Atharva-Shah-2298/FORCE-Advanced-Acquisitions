@@ -29,7 +29,7 @@ from dipy.data import get_fnames
 from dipy.io.gradients import read_bvals_bvecs
 from dipy.reconst.qti import QtiFit
 
-OUT = os.path.expandvars("$FORCE_AA_WORK/qti_stock")
+OUT = ""  # PUT PATH HERE: the same folder as ROOT in qs.py
 B_ORACLE = 1.0e6  # kills exp(-b d) balls on moment columns
 B_PROBE = 1000.0  # GM-ball probe column
 N_M1, N_M2 = 6, 21

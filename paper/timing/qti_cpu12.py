@@ -32,7 +32,7 @@ ap.add_argument("--out", type=Path, required=True)
 ap.add_argument("--chunk", type=int, default=5000, help="Ray vox_per_chunk (as the HCP row)")
 ap.add_argument("--only", default="qti")
 ap.add_argument("--smoke", action="store_true", help="2,000 voxels and 20k atoms, wiring check only")
-ap.add_argument("--dipy-gen", type=Path, default=Path(os.path.expandvars("$FORCE_AA_WORK/runtime/dipy113_pkg")),
+ap.add_argument("--dipy-gen", type=Path, required=True,
                 help="DIPY build with the per-atom multi_tensor kernel the v3 generator patches")
 args = ap.parse_args()
 N = args.cores
@@ -80,7 +80,6 @@ def ray_fit(model, data, names):
     t_idx = time.perf_counter() - t0
     t1 = time.perf_counter()
     ray.init(num_cpus=N, include_dashboard=False, logging_level="ERROR",
-             _temp_dir=os.path.expandvars("$FORCE_AA_WORK/ray"),
              runtime_env={"env_vars": {"PYTHONPATH": os.environ["PYTHONPATH"],
                                        "OPENBLAS_NUM_THREADS": "1", "OMP_NUM_THREADS": "1",
                                        "MKL_NUM_THREADS": "1"}})

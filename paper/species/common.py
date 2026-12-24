@@ -1,11 +1,11 @@
-"""Shared config for the cross-species FORCE runs ($FORCE_AA_WORK/species)."""
+"""Shared config for the cross-species FORCE runs."""
 import json
 import os
 import time
 
-ROOT = os.path.expandvars("$FORCE_AA_WORK/species")
+ROOT = ""  # PUT PATH HERE: folder with one subfolder per species (file names below)
 
-# Corrected ex vivo config of $FORCE_AA_WORK/mice_force_fit_api.py:28-38 (N54900).
+# Ex vivo diffusivity ranges of the mouse (mm^2/s).
 MOUSE_PRIORS = {
     "wm_d_par_range": (0.3e-3, 0.9e-3),
     "wm_d_perp_range": (0.05e-3, 0.30e-3),

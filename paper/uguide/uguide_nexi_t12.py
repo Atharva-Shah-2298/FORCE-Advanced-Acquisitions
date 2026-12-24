@@ -16,7 +16,7 @@ from uGUIDE.training import run_training
 
 out, thr, smoke = Path(sys.argv[1]), 12, "--smoke" in sys.argv
 assert "uGUIDE_7415c96" in uGUIDE.__file__, uGUIDE.__file__
-WS = Path(os.path.expandvars("$FORCE_AA_WORK/gm_swissknife"))
+WS = Path("")  # PUT PATH HERE: the same folder as WS in exchange_soma/common.py
 PRIOR = {"tex": [1.0, 150.0], "Di": [0.1, 3.5], "De": [0.1, 3.5], "f": [0.1, 0.9]}
 T = {"meta": {"host": platform.node(), "release": "7415c96", "torch": torch.__version__, "threads": thr,
               "affinity": sorted(os.sched_getaffinity(0)), "load": os.getloadavg(), "start": time.strftime("%F %T")}}

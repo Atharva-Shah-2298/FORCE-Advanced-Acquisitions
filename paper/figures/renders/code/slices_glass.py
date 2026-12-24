@@ -2,7 +2,7 @@
 
 Data: Kerkela 2021 LTE/PTE in-vivo brain (DIPY qte_lte_pte, audited 121 vols, 110x110x66),
 whole-brain FORCE v4 library (2M atoms, stock matching k=50, beta=2000), QTI-apparent labels:
-$FORCE_AA_WORK/qti_stock/results/apparent_vectors.npz['force_new_app__<p>'] scattered into
+results/apparent_vectors.npz['force_new_app__<p>'] scattered into
 orig/prep.npz['mask'] (see notes/12_qti_stock.md section 8). Glass = smoothed brain mask.
 Planes are unlit (true colormap colours) so the parent's colourbar matches exactly.
 """
@@ -16,8 +16,8 @@ from scipy import ndimage as ndi
 
 from rcommon import Glass, Renderer, merge, mesh, srgb2lin, surface_from_mask, tube
 
-OUT = os.path.expandvars("$FORCE_AA_WORK/renders/out/slices_glass")
-QS = os.path.expandvars("$FORCE_AA_WORK/qti_stock")
+OUT = ""  # PUT PATH HERE: folder for the images and arrays written by this script
+QS = ""  # PUT PATH HERE: folder with orig/prep.npz (data as voxels x volumes, masks, b-tensors), libs/ and results/
 UP_F = 8  # in-plane upsampling of the slice grids
 MAPS = {"ufa": (0.0, 1.0, "FORCE uFA (QTI-apparent labels, v4 library)"),
         "md": (0.0, 3.0e-3, "FORCE MD (mm^2/s, QTI-apparent labels, v4 library)")}

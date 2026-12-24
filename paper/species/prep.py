@@ -193,7 +193,7 @@ def main(sp):
         "prep_notes": notes, "gradient_check": grad, "dti_measured": meas,
         "priors_derived_recipe": {k: list(v) if isinstance(v, tuple) else v for k, v in derived.items()},
         "priors_used": {k: list(v) if isinstance(v, tuple) else v for k, v in priors.items()},
-        "priors_source": "fixed ($FORCE_AA_WORK/mice_force_fit_api.py:28-38)" if fixed
+        "priors_source": "fixed" if fixed
         else "derived from this specimen's DTI: 5-95% AD/RD in WM, MD in GM, rounded outward to 0.05e-3; csf_d room-temperature water 2.0e-3",
     }
     with open(f"{out}/prep_info.json", "w") as f:

@@ -2,7 +2,7 @@
 
 Adds the v1 (EuDX) diagnosis, the posterior-ODF refit record (fit_odf.py) and a
 compressed copy of the cleaned tractogram (dipy compress_streamlines, max deviation
-0.1 voxel) used for the local delivery; the uncompressed .trx stays on neuron.
+0.1 voxel) used for the local delivery; the uncompressed .trx is kept separately.
 """
 import json
 import os
@@ -41,7 +41,7 @@ def main(sp):
         "method": f"dipy.tracking.streamlinespeed.compress_streamlines, tol_error={tol:.4g} mm (0.1 voxel)",
         "points_full": int(len(sft.streamlines.get_data())), "points_compressed": int(len(comp.get_data())),
         "n_streamlines": int(len(comp)), "time_s": time.perf_counter() - t,
-        "full_resolution_file_on_neuron": f"neuron:{d}/force_odf_det_clean.trx",
+        "full_resolution_file": f"{d}/force_odf_det_clean.trx",
     }
     tt = info["timings_s"]
     info["timings_s_summary"] = {

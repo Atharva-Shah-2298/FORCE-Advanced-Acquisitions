@@ -13,7 +13,7 @@ import numpy as np
 
 from rcommon import PAL, Renderer, icosphere, merge, mesh, rgb, tube
 
-OUT = os.path.expandvars("$FORCE_AA_WORK/renders/out/library_cloud")
+OUT = ""  # PUT PATH HERE: folder for the images and arrays written by this script
 COLOR_BY, VMIN, VMAX = "wm_fraction", 0.0, 1.0
 N_SHOW = 120_000
 N_ZOOM = 3500  # local library atoms drawn around the query in the zoom

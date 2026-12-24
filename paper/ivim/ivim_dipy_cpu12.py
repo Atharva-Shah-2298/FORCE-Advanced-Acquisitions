@@ -29,7 +29,7 @@ for k in ("OPENBLAS_NUM_THREADS", "OMP_NUM_THREADS", "MKL_NUM_THREADS", "NUMEXPR
 
 import numpy as np  # noqa: E402
 
-RT = Path(os.path.expandvars("$FORCE_AA_WORK/runtime"))
+RT = Path("")  # PUT PATH HERE: folder with ivim12/mindgrab_brainmask.nii.gz (brain mask); results are written here
 SLICE = 33
 WIDE = dict(f_bounds=(0.0, 1.0), x_bounds=((3e-3, 0.5), (1e-4, 3e-2)))
 LIBS = {"wide": WIDE, "matched": dict(WIDE, f_bounds=(0.0, 0.2)),

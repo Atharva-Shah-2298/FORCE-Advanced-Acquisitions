@@ -12,7 +12,7 @@ import time
 
 import numpy as np
 
-WS = os.path.expandvars("$FORCE_AA_WORK/gm_swissknife")
+WS = ""  # PUT PATH HERE: folder with data/ds008771, data/cdmd (raw datasets), libs/ and results/ (written here)
 sys.path.insert(0, WS + '/gmsk')
 from graymatter_swissknife.models.find_model import find_model  # noqa: E402
 from graymatter_swissknife.models.parameters.acq_parameters import AcquisitionParameters  # noqa: E402

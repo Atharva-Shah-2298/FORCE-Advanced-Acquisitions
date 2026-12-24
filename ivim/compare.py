@@ -12,8 +12,7 @@ from force import report  # noqa: E402
 OUT = HERE / "output"
 
 if __name__ == "__main__":
-    recomputed = OUT / "reference.npz"
-    ref = np.load(recomputed if recomputed.exists() else HERE / "data" / "reference.npz")  # columns S0, f, D*, D
+    ref = np.load(HERE / "data" / "reference.npz")  # DIPY VarPro (IvimModelVP) fits; columns S0, f, D*, D
     test, est = np.load(OUT / "test_voxels.npz"), np.load(OUT / "force_slice.npz")
     column = {"f": 1, "D_star": 2, "D": 3}
     rows = []

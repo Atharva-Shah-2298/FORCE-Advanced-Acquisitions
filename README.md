@@ -54,9 +54,8 @@ draws, so their last digit can change.
   one, the test set with known truth and noise.
 - **`match.py`** calls `match()` in [`force.py`](force.py), 70 lines shared by all models: find the 50 most similar
   library signals with DIPY, weight them, and return the weighted mean and its uncertainty.
-- **`compare.py`** compares with the reference method and the known truth.
-- **`reference.py`** (optional) recomputes the fits of the reference methods, which are otherwise read from the `data`
-  folders: DIPY VarPro, graymatter_swissknife (about 1 hour) and DIPY QTI+.
+- **`compare.py`** compares with the known truth and with the reference fits, which are stored in the `data` folders: DIPY
+  VarPro for IVIM, graymatter_swissknife for the grey-matter models and DIPY QTI+ for QTI.
 
 `--atoms 50000` after `simulate.py` gives a quick trial. Its results are less accurate, so `compare.py` marks some of them
 `DIFFERENT`; the values of the paper need the full 500,000.

@@ -21,7 +21,7 @@ np.savetxt(f'{D}/delta.txt', np.full(len(b), 21.8), fmt='%.1f')
 
 low = b <= 1.0
 nib.save(nib.Nifti1Image(X[..., low], img.affine), f'{D}/lowb.nii.gz')
-dn = os.path.expandvars('$FORCE_AA_WORK/miniconda3/envs/mrtrix/bin/dwidenoise')
+dn = "dwidenoise"  # MRtrix3 command
 subprocess.run([dn, f'{D}/lowb.nii.gz', f'{D}/lowb_den.nii.gz', '-noise', f'{D}/noisemap.nii.gz',
                 '-nthreads', str(C.NCORES), '-force'], check=True)
 

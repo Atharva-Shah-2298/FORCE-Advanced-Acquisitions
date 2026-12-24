@@ -19,7 +19,8 @@ import numpy as np
 # QS_ROOT selects the dataset workspace: default = subject 1 (Kerkela LTE/PTE);
 # .../qti_stock/transfer = subject 2 (Szczepankiewicz DIB2019, LTE/PTE/STE).
 # Each workspace holds orig/prep.npz (+ orig/qti_maps.npz), libs/, results/.
-ROOT = os.environ.get("QS_ROOT", os.path.expandvars("$FORCE_AA_WORK/qti_stock"))
+ROOT = os.environ.get("QS_ROOT", "")  # PUT PATH HERE: folder with orig/prep.npz (data as voxels x volumes, masks,
+# b-tensors), libs/ and results/
 P = np.load(f"{ROOT}/orig/prep.npz", allow_pickle=True)
 VOX = P["vox"]
 MASK = P["mask"]

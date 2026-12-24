@@ -9,7 +9,7 @@ import numpy as np
 import qs
 from dipy.reconst.force import softmax_stable
 
-OUT = os.path.expandvars("$FORCE_AA_WORK/renders/out/library_cloud_z33")
+OUT = ""  # PUT PATH HERE: folder for the images and arrays written by this script
 os.makedirs(OUT, exist_ok=True)
 LIB = "default_500k_s1"
 L = qs.load_lib(LIB)

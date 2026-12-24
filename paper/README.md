@@ -18,8 +18,7 @@ and hours of computing. To simulate, match and check the results, use the folder
 
 ## Setup
 
-- `FORCE_AA_WORK`: environment variable, working folder for inputs, libraries and results
-- `FORCE_AA_DATA`: environment variable, folder with the downloaded datasets
+- Paths are left empty. Search for `PUT PATH HERE`: the comment on that line says which data go there
 - Extra packages: `ray`, `psutil`, `threadpoolctl`, `tqdm`, `svgutils`, `fury`, `h5py`, `scikit-image`, `cvxpy`
 
 DIPY version:

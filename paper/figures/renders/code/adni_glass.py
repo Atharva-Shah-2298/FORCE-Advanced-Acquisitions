@@ -20,7 +20,7 @@ from scipy import ndimage as ndi
 
 from rcommon import Glass, Renderer, merge, mesh, rgb, surface_from_mask, tube
 
-OUT = os.path.expandvars("$FORCE_AA_WORK/renders/out/adni_glass")
+OUT = ""  # PUT PATH HERE: folder for the images and arrays written by this script
 ATLAS = os.path.expanduser("~/.dipy/bundle_atlas_hcp842/Atlas_80_Bundles/bundles")
 MNI = os.path.expanduser("~/.dipy/mni_template")
 VMIN, VMAX = 0.15, 0.45

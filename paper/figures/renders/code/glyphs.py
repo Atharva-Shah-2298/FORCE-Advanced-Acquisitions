@@ -10,7 +10,7 @@ import numpy as np
 
 from rcommon import PAL, Renderer, icosphere, merge, mesh, rgb, shade, spheres, tube
 
-OUT = os.path.expandvars("$FORCE_AA_WORK/renders/out/glyphs")
+OUT = ""  # PUT PATH HERE: folder for the images and arrays written by this script
 os.makedirs(OUT, exist_ok=True)
 SIZE = 2800
 VIEW = np.array([-1.0, 1.55, -0.85])  # camera looks from front-right-above (z up)

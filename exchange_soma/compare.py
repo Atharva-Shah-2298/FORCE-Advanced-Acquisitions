@@ -34,8 +34,7 @@ if __name__ == "__main__":
     ap.add_argument("models", nargs="*", default=list(MODELS), help=" ".join(MODELS))
     rows = []
     for name in ap.parse_args().models:
-        recomputed = OUT / f"{name}_reference.npz"
-        ref = np.load(recomputed if recomputed.exists() else HERE / "data" / f"{name}_reference.npz")
+        ref = np.load(HERE / "data" / f"{name}_reference.npz")  # graymatter_swissknife fits, default settings
         truth = parameters(name, np.load(OUT / f"{name}_test_voxels.npz")["x"])
         p, rho, *ratios = PAPER[name]
         force, toolbox = np.load(OUT / f"{name}_force_slice.npz"), parameters(name, ref["slice"])

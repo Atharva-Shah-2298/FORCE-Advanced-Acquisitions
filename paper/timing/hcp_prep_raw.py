@@ -14,7 +14,7 @@ from dipy.io.gradients import read_bvals_bvecs
 from dipy.nn.mindgrab import MindGrab
 
 ap = argparse.ArgumentParser()
-ap.add_argument("--src", type=Path, default=Path(os.path.expandvars("$FORCE_AA_DATA/HCP_3T/100206/unprocessed/3T/Diffusion")))
+ap.add_argument("--src", type=Path, required=True, help="HCP 100206, folder unprocessed/3T/Diffusion")
 ap.add_argument("--out", type=Path, required=True)
 args = ap.parse_args()
 args.out.mkdir(parents=True, exist_ok=True)

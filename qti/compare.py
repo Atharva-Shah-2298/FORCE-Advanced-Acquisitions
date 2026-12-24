@@ -12,8 +12,7 @@ from force import report  # noqa: E402
 PAPER = {"md": 0.96, "fa": 0.96, "ufa": 0.97, "c_md": 0.83, "c_c": 0.78, "mk": 0.96}
 
 if __name__ == "__main__":
-    recomputed = HERE / "output" / "reference.npz"
-    ref = np.load(recomputed if recomputed.exists() else HERE / "data" / "reference.npz")
+    ref = np.load(HERE / "data" / "reference.npz")  # DIPY QTI+ (SDPdc) fits
     est = np.load(HERE / "output" / "force_slice.npz")
     rows = []
     for m, paper in PAPER.items():

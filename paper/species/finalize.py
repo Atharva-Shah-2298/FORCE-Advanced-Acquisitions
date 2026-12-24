@@ -6,9 +6,9 @@ import sys
 from common import p, ROOT
 
 SOURCES = {
-    "mouse": {"source": "Duke CIVM N54900 (Badea et al.), ex vivo C57BL/6 mouse, Fomblin; copy on $FORCE_AA_WORK/mice_data (Patch2Self-denoised)",
+    "mouse": {"source": "Duke CIVM N54900 (Badea et al.), ex vivo C57BL/6 mouse, Fomblin, Patch2Self-denoised",
               "license": "lab-internal copy (CIVM); confirm sharing terms before redistribution", "vivo": "ex vivo"},
-    "macaque": {"source": "DRCMR E4520 rhesus ex vivo (Dyrby et al. 2011 pipeline), 1 mm version; $FORCE_AA_DATA/Rhesus_macaque/dwi_DRCMR_E4520_Resolution_1mm.zip",
+    "macaque": {"source": "DRCMR E4520 rhesus ex vivo (Dyrby et al. 2011 pipeline), 1 mm version",
                 "license": "DRCMR MAP datasets (cite Dyrby et al. 2011, HBM); lab copy", "vivo": "ex vivo"},
     "rat": {"source": "Utrecht post-mortem rat connectome, RCR01 (Sinke et al. 2018, BSF), Zenodo 10.5281/zenodo.11119038",
             "license": "CC-BY-4.0", "vivo": "ex vivo (perfusion-fixed, in skull, Fomblin)"},

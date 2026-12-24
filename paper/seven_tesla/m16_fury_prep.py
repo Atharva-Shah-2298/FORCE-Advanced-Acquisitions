@@ -19,7 +19,7 @@ from dipy.reconst.shm import sh_to_sf
 
 name, src, order, y, i0, i1, k0, k1, out, norm = sys.argv[1:11]
 order, y, i0, i1, k0, k1 = map(int, (order, y, i0, i1, k0, k1))
-D = os.path.expandvars("$FORCE_AA_WORK/seven_tesla")
+D = ""  # PUT PATH HERE: folder with the 7 T data and fits (data on request, see paper/README.md)
 if src.endswith(".pam5"):
     with h5py.File(src, "r") as f:
         sh = f["pam/shm_coeff"][i0:i1, y, k0:k1, :]

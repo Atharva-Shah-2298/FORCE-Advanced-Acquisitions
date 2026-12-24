@@ -38,7 +38,7 @@ ap.add_argument('--label-threads', type=int, default=int(os.environ.get('OPENBLA
 ap.add_argument('--cleaned-dwi', action='store_true',
                 help='supplementary timing: also write the 4D predicted signal (cleaned DWI)')
 ap.add_argument('--keep-library', action='store_true')
-ap.add_argument('--worktree', default=os.path.expandvars("$FORCE_AA_WORK/runtime/dipy-pr"), help='source worktree recorded in timings.json')
+ap.add_argument('--worktree', default="", help='source worktree recorded in timings.json')
 ap.add_argument('--max-load', type=float, default=3.0)
 args = ap.parse_args()
 
@@ -55,7 +55,7 @@ from dipy.sims.force import load_force_simulations, save_force_simulations  # no
 from dipy.reconst.force import FORCEModel, compute_uncertainty_ambiguity  # noqa: E402
 from rt_common import Recorder, gpu_snapshot, read_loadavg  # noqa: E402
 
-DATA = Path(os.environ.get('FORCE_HCP_DIR', os.path.expandvars("$FORCE_AA_WORK/165840")))
+DATA = Path("")  # PUT PATH HERE: folder with the HCP subject (DWI, bvals, bvecs, brain mask)
 DWI = os.environ.get('FORCE_HCP_DWI', 'denoised_arr_p2s.nii.gz')
 OUT = args.out_root / f'rep{args.rep}'
 OUT.mkdir(parents=True, exist_ok=True)
@@ -215,8 +215,7 @@ def run_cpu():
         for k in saved:
             os.environ[k] = '1'            # one BLAS/OMP thread inside each Ray worker
         t1 = time.perf_counter()
-        ray.init(num_cpus=args.cpus, include_dashboard=False, logging_level='ERROR',
-                 _temp_dir=os.path.expandvars("$FORCE_AA_WORK/ray"))
+        ray.init(num_cpus=args.cpus, include_dashboard=False, logging_level='ERROR')
         for k, v in saved.items():
             if v is None:
                 os.environ.pop(k, None)

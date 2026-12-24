@@ -6,7 +6,7 @@ for v in ("OMP_NUM_THREADS", "OPENBLAS_NUM_THREADS", "MKL_NUM_THREADS"):
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), *['..', '..', '..'], 'qti'))
 import numpy as np
 import qs
-OUT = os.path.expandvars("$FORCE_AA_WORK/renders/out/library_cloud_z33")
+OUT = ""  # PUT PATH HERE: folder for the images and arrays written by this script
 t = json.load(open(f"{OUT}/topk_neighbours.json"))
 L = qs.load_lib("default_500k_s1")
 F = qs.Force(L, np.ones(qs.N_COL, bool))

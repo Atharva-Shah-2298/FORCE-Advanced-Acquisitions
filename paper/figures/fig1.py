@@ -488,7 +488,7 @@ ae.set_xlabel("Error ratio, FORCE / reference", fontsize=T_TEXT)
 
 # ================================================================== f: uncertainty calibration
 # Per-sample in-silico arrays (graymatter_swissknife protocols, held-out prior draws, SNR 50),
-# copied from $FORCE_AA_WORK/gm_swissknife/results/insilico_*.npz. Same selection as
+# written by exchange_soma/insilico.py. Same selection as
 # gm_swissknife/code/assemble.py: Rician datasets (MGH, CDMD) use the fixed-sigma library (Ffix_).
 INS = GMS / "insilico_npz"
 PARAMS = {"nexi": ["tex", "Di", "De", "f"], "smex": ["tex", "Di", "De", "f"],

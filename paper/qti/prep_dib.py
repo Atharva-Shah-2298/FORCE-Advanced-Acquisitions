@@ -26,7 +26,7 @@ from dipy.core.gradients import gradient_table  # noqa: E402
 from dipy.reconst.dti import TensorModel  # noqa: E402
 from dipy.reconst.qti import QtiFit, QtiModel  # noqa: E402
 
-T = os.path.expandvars("$FORCE_AA_WORK/qti_stock/transfer")
+T = ""  # PUT PATH HERE: folder for the second subject (Szczepankiewicz et al. 2019 data)
 z_eval, ncpu = int(sys.argv[1]), int(sys.argv[2])
 xps = sio.loadmat(f"{T}/data/BRAIN_FWF_MERGED_mc_xps.mat")["xps"][0, 0]
 bt6 = xps["bt"]

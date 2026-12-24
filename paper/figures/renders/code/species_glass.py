@@ -1,7 +1,7 @@
 """B6. glyphs/species: four glass brains (mouse, rat, pig, macaque), sizes normalised.
 
 Surfaces: marching cubes on the Gaussian-smoothed brain masks of the species runs
-($FORCE_AA_WORK/species/<sp>/prep/mask.nii.gz), reoriented to a common anatomical
+(<sp>/prep/mask.nii.gz), reoriented to a common anatomical
 frame (x L->R, y P->A, z I->S) with the per-species signed permutations of species/code/render.py.
 """
 import os
@@ -12,8 +12,8 @@ from scipy import ndimage as ndi
 
 from rcommon import PAL, Glass, Renderer, mesh, surface_from_mask
 
-OUT = os.path.expandvars("$FORCE_AA_WORK/renders/out/glyphs")
-SP = os.path.expandvars("$FORCE_AA_WORK/species")
+OUT = ""  # PUT PATH HERE: folder for the images and arrays written by this script
+SP = ""  # PUT PATH HERE: folder with one subfolder per species
 ORIENT = {  # copied from species/code/render.py
     "macaque": [[-1, 0, 0], [0, 1, 0], [0, 0, 1]],
     "mouse": [[1, 0, 0], [0, 1, 0], [0, 0, 1]],

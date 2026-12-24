@@ -105,7 +105,6 @@ for prior in args.priors.split(","):
     del L
     t1 = time.perf_counter()
     ray.init(num_cpus=N, include_dashboard=False, logging_level="ERROR",
-             _temp_dir=os.path.expandvars("$FORCE_AA_WORK/ray"),
              runtime_env={"env_vars": {"PYTHONPATH": os.environ["PYTHONPATH"],
                                        "OPENBLAS_NUM_THREADS": "1", "OMP_NUM_THREADS": "1",
                                        "MKL_NUM_THREADS": "1"}})

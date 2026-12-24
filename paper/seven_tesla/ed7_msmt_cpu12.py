@@ -67,7 +67,7 @@ T["response"] = {k: np.asarray(v).tolist() for k, v in (("wm", r_wm), ("gm", r_g
 print("response", round(T["response_s"], 1), json.dumps(T["response"]), flush=True)
 save()
 t = time.perf_counter()
-ray.init(num_cpus=N, include_dashboard=False, logging_level="ERROR", _temp_dir=os.path.expandvars("$FORCE_AA_WORK/ray"),
+ray.init(num_cpus=N, include_dashboard=False, logging_level="ERROR",
          runtime_env={"env_vars": {k: "1" for k in ("OPENBLAS_NUM_THREADS", "OMP_NUM_THREADS", "MKL_NUM_THREADS")}})
 T["ray_init_s"] = time.perf_counter() - t
 t = time.perf_counter()
