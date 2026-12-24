@@ -1,9 +1,8 @@
-numpy
-scipy
-pandas
+dipy==1.12.1
+graymatter_swissknife==1.4.3
+joblib
 matplotlib
 nibabel
-joblib
-ray
-svgutils
-graymatter_swissknife==1.4.3
+numpy
+pandas
+scipy

@@ -4,5 +4,6 @@ __pycache__/
 *.nii.gz
 *.npz
 *.trx
-figures/out/
-figures/panels/
+examples/output/
+paper/figures/out/
+paper/figures/panels/
