@@ -81,3 +81,8 @@ Whole-brain timings, 7 T, tractography and ADNI4 need large or restricted data. 
 One slice each, all CC0: [ds008771](https://openneuro.org/datasets/ds008771) and
 [CDMD](https://doi.org/10.6084/m9.figshare.16624765) as direction averages (made by `exchange_soma/prepare_slice.py`),
 and the pig brain of [ds005431](https://openneuro.org/datasets/ds005431).
+
+## Licence
+
+All rights reserved until the paper is published: you may view the code, and editors and reviewers may run it for peer
+review. An open-source licence will follow on publication. See [LICENSE](LICENSE).

@@ -1,0 +1,16 @@
+Copyright (c) 2026 The authors of FORCE. All rights reserved.
+
+This repository accompanies a manuscript that is not yet published.
+
+You may view the code. Editors and reviewers of the manuscript may also
+download and run it, for the purpose of peer review.
+
+Until the paper is published, any other use, copying, modification or
+distribution requires written permission from the authors. An open-source
+licence will replace this notice on publication.
+
+This notice does not cover the packages installed from requirements.txt, which
+have their own licences (DIPY: BSD 3-Clause), or the included brain data, which
+are CC0.
+
+The code is provided "as is", without warranty of any kind.
