@@ -1,6 +1,6 @@
 """Grey-matter models, step 1: simulate the libraries and test voxels with known truth.
 
-    python exchange_soma/simulate.py            all four models (about 10 minutes on 12 cores)
+    python exchange_soma/simulate.py            all four models (about 10 minutes on 24 threads)
     python exchange_soma/simulate.py nexi       one model
 """
 import argparse

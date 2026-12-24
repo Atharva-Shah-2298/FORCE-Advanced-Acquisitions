@@ -31,14 +31,14 @@ python ivim/match.py        # 2. match test voxels and a brain slice            
 python ivim/compare.py      # 3. print each result next to the value in the paper
 ```
 
-or everything at once with `python run_all.py` (about 15 minutes on 24 threads).
+or everything at once with `python run_all.py` (about 13 minutes on 24 threads).
 
 | Folder | Models | Brain data | Results reproduced | Time |
 | --- | --- | --- | --- | --- |
 | `ivim/` | IVIM | DIPY `ivim`, downloaded | Fig. 1b,d,e | 20 s |
 | `exchange_soma/` | NEXI, SMEX, SANDIX, SANDI | included (one slice each) | Fig. 1b,d,e | 11 min |
-| `qti/` | QTI, tensor-valued encoding | DIPY `qte_lte_pte`, downloaded | Extended Data Fig. 1a | 2.5 min |
-| `ex_vivo/` | Fixed tissue | included (one pig slice) | Extended Data Fig. 5, pig | 1 min |
+| `qti/` | QTI, tensor-valued encoding | DIPY `qte_lte_pte`, downloaded | Extended Data Fig. 1a | 30 s |
+| `ex_vivo/` | Fixed tissue | included (one pig slice) | Extended Data Fig. 5, pig | 30 s |
 
 `compare.py` prints, for example:
 
