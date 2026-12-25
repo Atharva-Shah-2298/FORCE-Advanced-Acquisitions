@@ -1,6 +1,6 @@
 """NEXI, SMEX, SANDIX and SANDI: protocols, parameter ranges and signal equations.
 
-The signal equations are those of graymatter_swissknife (pip package of the models' authors); every one gives the
+The signal equations are those of graymatter_swissknife (public pip package); every one gives the
 direction-averaged signal of each shell. Units: ms, um^2/ms, um.
   t_ex exchange time, Di / De diffusivity inside / outside neurites, f fraction inside cells,
   rs soma radius, fs share of f that is soma (f_soma = f fs)
