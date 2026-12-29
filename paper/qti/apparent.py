@@ -1,5 +1,5 @@
 """QTI-apparent labels: the same libraries, the same stock matching, but each
-atom labelled with what DIPY QTI (WLS) reports for its noise-free signal on
+simulation labelled with what DIPY QTI (WLS) reports for its noise-free signal on
 this protocol (instead of the exact DTD moments). Exact labels include
 cumulants that b <= 2000 cannot see (free-water variance), so exact C_MD / MK
 / FA sit at different levels than QTI; apparent labels are the
@@ -38,8 +38,8 @@ def apparent(name, L):
                           for k in qf.METRICS})
     A = dict(np.load(path))
     bad = {k: float(np.mean(~np.isfinite(v))) for k, v in A.items()}
-    # QTI-WLS on a noise-free atom can be non-physical (negative variances ->
-    # non-finite uFA, |C_c| >> 1 when the b=2000 signal is ~0). Such atoms get
+    # QTI-WLS on a noise-free simulation can be non-physical (negative variances ->
+    # non-finite uFA, |C_c| >> 1 when the b=2000 signal is ~0). Such simulations get
     # their exact label where QTI fails, and the QTI+ physical range otherwise
     # (uFA, FA, C_c in [0, 1]; C_MD, C_mu >= 0).
     n = len(L["signals"])  # a library subset uses the first n cached labels

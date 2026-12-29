@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
 """QTI on DIPY master with the b-tensor Chebyshev fiber table (branch force-btensor-table):
-500,000-atom library, QTI-apparent labels, stock matching (k = 50, beta = 2,000), whole brain.
+500,000-simulation library, QTI-apparent labels, stock matching (k = 50, beta = 2,000), whole brain.
 
 Same footing as qti_ivim_cpu12.py (grg1, BLAS at one thread, N worker processes):
   library: FORCEModel.generate(num_simulations=500k, num_cpus=N) on the measured LTE/PTE b-tensors
-           + QTI-apparent labels (DIPY QtiModel WLS on every atom, chunks over N joblib workers)
+           + QTI-apparent labels (DIPY QtiModel WLS on every simulation, chunks over N joblib workers)
   fit    : index build + ray.init(N) + FORCEModel.fit(engine='ray', n_jobs=N) + maps
 Two diffusivity priors, both public generate() arguments: DIPY defaults and the broadened in vivo
 ranges of the QTI tuning (gen_lib.WIDE). Agreement: Spearman rho against QTI+ (SDPdc) over all
@@ -24,7 +24,7 @@ for k in ("OPENBLAS_NUM_THREADS", "OMP_NUM_THREADS", "MKL_NUM_THREADS", "NUMEXPR
 
 ap = argparse.ArgumentParser()
 ap.add_argument("--cores", type=int, default=12)
-ap.add_argument("--atoms", type=int, default=500_000)
+ap.add_argument("--simulations", type=int, default=500_000)
 ap.add_argument("--chunk", type=int, default=5000)
 ap.add_argument("--priors", default="default,wide")
 ap.add_argument("--out", type=Path, required=True)
@@ -50,7 +50,7 @@ PRIORS = {"default": None,
                    "gm_d_iso_range": (0.4e-3, 2.0e-3), "csf_d": 3.0e-3}}
 V = qs.VOX.astype(np.float32)
 QP = np.load(f"{qs.ROOT}/orig/qti_maps.npz")
-T = {"meta": {"host": platform.node(), "cores": N, "dipy": dipy.__version__, "atoms": args.atoms,
+T = {"meta": {"host": platform.node(), "cores": N, "dipy": dipy.__version__, "simulations": args.simulations,
               "voxels": int(len(V)), "volumes": int(qs.N_COL),
               "rule": "BLAS/OMP threads = 1; parallelism from N worker processes",
               "start": time.strftime("%Y-%m-%d %H:%M:%S"), "load_at_start": os.getloadavg()}}
@@ -78,16 +78,16 @@ for prior in args.priors.split(","):
     R = T[prior] = {"diffusivity_config": PRIORS[prior] or "DIPY default"}
     t = time.perf_counter()
     gen = FORCEModel(qs.gtab())
-    gen.generate(num_simulations=args.atoms, num_cpus=N, seed=1, compute_dti=False,
+    gen.generate(num_simulations=args.simulations, num_cpus=N, seed=1, compute_dti=False,
                  use_cache=False, diffusivity_config=PRIORS[prior])
     R["library_generation_s"] = time.perf_counter() - t
     L = {k: np.asarray(v) for k, v in gen.simulations.items()
-         if hasattr(v, "__len__") and len(v) == args.atoms}
+         if hasattr(v, "__len__") and len(v) == args.simulations}
     del gen
     print(f"{prior}: generation {R['library_generation_s']:.1f} s; keys {sorted(L)}", flush=True)
     t = time.perf_counter()
     parts = Parallel(n_jobs=N)(delayed(_labels)(qs.BVALS, qs.BVECS, qs.BTENS, L["signals"][c])
-                               for c in np.array_split(np.arange(args.atoms), N * 16))
+                               for c in np.array_split(np.arange(args.simulations), N * 16))
     R["library_labels_s"] = time.perf_counter() - t
     R["library_s"] = R["library_generation_s"] + R["library_labels_s"]
     for k in parts[0]:

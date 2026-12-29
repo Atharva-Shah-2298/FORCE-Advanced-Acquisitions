@@ -8,8 +8,8 @@ parallelism from N worker processes (default 12) for every method.
 QTI (Kerkela LTE/PTE, 235,990 mask voxels, 121 volumes):
   QTI-WLS   DIPY QtiModel(WLS), voxel chunks over N joblib workers
   QTI+      DIPY QtiModel(SDPdc, CLARABEL), voxel chunks over N joblib workers
-  FORCE     library: v3 2M-atom generator (FORCEModel.generate, num_cpus=N) + QTI-apparent
-            labels (QtiModel WLS on every atom, chunks over N joblib workers);
+  FORCE     library: v3 2M-simulation generator (FORCEModel.generate, num_cpus=N) + QTI-apparent
+            labels (QtiModel WLS on every simulation, chunks over N joblib workers);
             fit: index build + ray.init(N) + FORCEModel.fit(engine='ray', n_jobs=N) + maps
 
 Usage: qti_cpu12.py --cores 12 --out results/qti_cpu12/timings.json
@@ -31,9 +31,9 @@ ap.add_argument("--cores", type=int, default=12)
 ap.add_argument("--out", type=Path, required=True)
 ap.add_argument("--chunk", type=int, default=5000, help="Ray vox_per_chunk (as the HCP row)")
 ap.add_argument("--only", default="qti")
-ap.add_argument("--smoke", action="store_true", help="2,000 voxels and 20k atoms, wiring check only")
+ap.add_argument("--smoke", action="store_true", help="2,000 voxels and 20k simulations, wiring check only")
 ap.add_argument("--dipy-gen", type=Path, required=True,
-                help="DIPY build with the per-atom multi_tensor kernel the v3 generator patches")
+                help="DIPY build with the per-simulation multi_tensor kernel the v3 generator patches")
 args = ap.parse_args()
 N = args.cores
 QTI_CODE = os.path.join(os.path.dirname(os.path.abspath(__file__)), *['..'], 'qti')
@@ -138,22 +138,22 @@ if "qti" in args.only:
     Q["rho_wls_vs_sdpdc_ufa"] = rho(wls["ufa"], sdp["ufa"])
     print(f"QTI+ {Q['sdpdc_s']:.1f} s", flush=True); save()
 
-    # The v3 b-tensor generator patches the per-atom multi_tensor kernel of the DIPY build that
+    # The v3 b-tensor generator patches the per-simulation multi_tensor kernel of the DIPY build that
     # made the paper's library (1.13.0.dev0+git20261105.631bda8); DIPY master replaced that kernel
     # with fibre tables, so generation runs on that build in a subprocess (same host, N processes).
-    n_atoms = 20_000 if args.smoke else 2_000_000
+    n_simulations = 20_000 if args.smoke else 2_000_000
     env = dict(os.environ, PYTHONPATH=os.pathsep.join([str(args.dipy_gen), QTI_CODE]))
     t = time.perf_counter()
-    subprocess.run([sys.executable, f"{QTI_CODE}/gen_lib.py", "v3", str(n_atoms), "1", str(N)],
+    subprocess.run([sys.executable, f"{QTI_CODE}/gen_lib.py", "v3", str(n_simulations), "1", str(N)],
                    env=env, check=True)
     Q["library_generation_wall_s"] = time.perf_counter() - t
     rec = json.loads(Path(f"{qs.ROOT}/results/gen_timings.jsonl").read_text().splitlines()[-1])
-    assert rec["n"] == n_atoms and rec["cores"] == N
+    assert rec["n"] == n_simulations and rec["cores"] == N
     Q["library_generation_s"] = rec["total_s"]
     Q["library_generation_detail"] = {k: rec[k] for k in ("generator_s", "post_s", "total_s")}
     Q["library_generation_dipy"] = "1.13.0.dev0+git20261105.631bda8"
     L = dict(np.load(f"{qs.ROOT}/libs/{rec['lib']}.npz"))
-    Q["atoms"] = int(len(L["signals"]))
+    Q["simulations"] = int(len(L["signals"]))
     print(f"FORCE library generation {Q['library_generation_s']:.1f} s", flush=True); save()
 
     t = time.perf_counter()

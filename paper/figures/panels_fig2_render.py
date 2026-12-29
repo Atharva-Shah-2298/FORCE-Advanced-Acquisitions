@@ -111,7 +111,7 @@ c = Canvas(62, 50)
 cmap = colors.ListedColormap(colormaps["magma_r"](np.linspace(0.10, 0.92, 256)))
 norm = colors.Normalize(0.15, 0.45)
 c.text(3.5, 3.6, "ADNI4 · MCI vs CN", 6.8)
-c.text(3.5, 6.8, "Bundles coloured by |d|; grey, q ≥ 0.05", 5.4, S.REF)
+c.text(3.5, 6.8, "Bundles colored by |d|; gray, q ≥ 0.05", 5.4, S.REF)
 for r, (metric, lab, col) in enumerate([("dti_md", "DTI MD", S.REF_DARK),
                                          ("force_md", "FORCE MD", S.FORCE)]):
     x0 = 3.0 + r * 29.0

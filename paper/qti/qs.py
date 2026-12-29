@@ -60,7 +60,7 @@ def gtab(cols=None):
 
 
 def load_lib(name, n=None):
-    """libs/<name>.npz (written by gen_lib.py); n keeps the first n atoms."""
+    """libs/<name>.npz (written by gen_lib.py); n keeps the first n simulations."""
     L = dict(np.load(f"{ROOT}/libs/{name}.npz"))
     if n is not None:
         L = {k: v[:n] for k, v in L.items()}
@@ -79,7 +79,7 @@ def dipy_sims(L, cols):
 class Force:
     """Stock DIPY FORCEModel on a column subset. ``fit`` returns posterior-mean
     QTI maps, stock uncertainties, entropy and the posterior-mean signal on
-    ALL 121 columns (library atoms' full signals averaged with the stock
+    ALL 121 columns (library simulations' full signals averaged with the stock
     weights; scaled to the data by least squares on the fitted columns)."""
 
     def __init__(self, L, cols, k=50, beta=2000.0):

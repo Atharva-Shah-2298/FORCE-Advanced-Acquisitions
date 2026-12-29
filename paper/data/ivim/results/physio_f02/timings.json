@@ -14,7 +14,7 @@
  "library": {
   "physio": {
    "s": 0.16862284194212407,
-   "atoms": 500000,
+   "simulations": 500000,
    "f_bounds": [
     0.0,
     0.2

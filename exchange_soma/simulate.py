@@ -34,17 +34,17 @@ def add_noise(clean, snr, protocol, rng):
 if __name__ == "__main__":
     ap = argparse.ArgumentParser()
     ap.add_argument("models", nargs="*", default=list(MODELS), help=" ".join(MODELS))
-    ap.add_argument("--atoms", type=int, default=500_000)
+    ap.add_argument("--simulations", type=int, default=500_000)
     args = ap.parse_args()
     OUT.mkdir(exist_ok=True)
     for name in args.models:
         protocol, _, voxels = MODELS[name]
         t = time.time()
-        x = sample_parameters(name, args.atoms, np.random.default_rng(2298))
+        x = sample_parameters(name, args.simulations, np.random.default_rng(2298))
         np.savez(OUT / f"{name}_library.npz", x=x, signals=simulate_signals(name, x).astype(np.float32))
         x = sample_parameters(name, voxels, np.random.default_rng(12345))
         clean = simulate_signals(name, x)
         noisy = {f"signals_snr{snr}": add_noise(clean, snr, PROTOCOLS[protocol], np.random.default_rng(1000 + snr))
                  for snr in (50, 20)}
         np.savez(OUT / f"{name}_test_voxels.npz", x=x, **noisy)
-        print(f"{name.upper()}: {args.atoms} atoms in {time.time() - t:.0f} s -> {OUT / (name + '_library.npz')}", flush=True)
+        print(f"{name.upper()}: {args.simulations} simulations in {time.time() - t:.0f} s -> {OUT / (name + '_library.npz')}", flush=True)

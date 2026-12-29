@@ -10,11 +10,11 @@ Reuses the FORCE engine unchanged (``FORCEModel.generate`` for the library,
    columns the kernel returns the fraction-weighted first and second moments
    of the compartment diffusion tensors instead of a signal. The generator
    combines kernel outputs linearly (fiber fractions, intra/extra fractions,
-   WM fraction, S0 = 100), so each atom carries its exact diffusion-tensor-
+   WM fraction, S0 = 100), so each simulation carries its exact diffusion-tensor-
    distribution (DTD) moments <D> and <D (x) D>. With a b-value of 1e6 on these
    columns the isotropic GM/CSF balls (exp(-b d)) vanish; one extra probe
    column (b = 1000, kernel output 0) recovers the GM ball diffusivity. This
-   gives every atom exact QTI-definition labels (uFA, C_MD, MK, ...), which
+   gives every simulation exact QTI-definition labels (uFA, C_MD, MK, ...), which
    the stock FORCE ``ufa_wm``/``ufa_voxel`` labels are not.
 """
 
@@ -176,8 +176,8 @@ def apply_gm_neurites(sims, btens_real, csf_d, rng, fn_range=(0.1, 0.6),
     linear in the GM signal, the ball part f_gm * 100 * exp(-b d) is known
     (d from the probe column), and the ball contributes nothing to the oracle
     columns (b = 1e6). The new GM moments are written into the oracle columns
-    and the probe is cleared; use atom_moments(..., gm_in_oracle=True).
-    Adds per-atom labels gm_fn, gm_da, gm_d_ec. Modifies sims in place."""
+    and the probe is cleared; use simulation_moments(..., gm_in_oracle=True).
+    Adds per-simulation labels gm_fn, gm_da, gm_d_ec. Modifies sims in place."""
     B = np.ascontiguousarray(btens_real, dtype=np.float64)
     n_real = B.shape[0]
     b = np.trace(B, axis1=1, axis2=2)
@@ -189,14 +189,14 @@ def apply_gm_neurites(sims, btens_real, csf_d, rng, fn_range=(0.1, 0.6),
     e6 = np.array([1, 1, 1, 0, 0, 0], dtype=np.float64)
     e21 = _sym21(np.outer(e6, e6)[None])[0]
 
-    _, _, d = atom_moments(sims, n_real, csf_d=csf_d)
+    _, _, d = simulation_moments(sims, n_real, csf_d=csf_d)
     gm = sims["gm_fraction"].astype(np.float64)
     n = len(gm)
     fn = rng.uniform(*fn_range, n)
     da = rng.uniform(*da_range, n)
     sig = sims["signals"].astype(np.float64)
     s_stick = np.empty((n, n_real))
-    for s in range(0, n, 20000):  # powder-averaged stick, one Da per atom
+    for s in range(0, n, 20000):  # powder-averaged stick, one Da per simulation
         s_stick[s:s + 20000] = np.exp(-da[s:s + 20000, None, None] * nBn[None]).mean(2)
     ball = np.exp(-d[:, None] * b[None])
     sig[:, :n_real] += 100.0 * gm[:, None] * fn[:, None] * (s_stick - ball)
@@ -210,8 +210,8 @@ def apply_gm_neurites(sims, btens_real, csf_d, rng, fn_range=(0.1, 0.6),
     return sims
 
 
-def atom_moments(sims, n_real, csf_d=3.0e-3, gm_in_oracle=False):
-    """Exact per-atom DTD moments from oracle columns + stored fractions.
+def simulation_moments(sims, n_real, csf_d=3.0e-3, gm_in_oracle=False):
+    """Exact per-simulation DTD moments from oracle columns + stored fractions.
 
     Returns D6 (N,6) and M2 (N,21) in mm^2/s units, raw (non-central) moments.
     gm_in_oracle: GM moments are already in the oracle columns (GM neurite
@@ -358,10 +358,10 @@ def _nnls_chunk(A, Y, sigma, n_iter, n_bag, seed):
 
 
 def nnls_weights(Y, lib, I, sigma=None, n_iter=4, n_jobs=24, chunk=2000, n_bag=1):
-    """Non-negative mixture of the k matched atoms that best explains each
+    """Non-negative mixture of the k matched simulations that best explains each
     voxel (signal-domain least squares, free S0). A non-negative mixture of
-    Gaussian-compartment atoms is itself a valid DTD, so its QTI moments are
-    the same mixture of the atom moments."""
+    Gaussian-compartment simulations is itself a valid DTD, so its QTI moments are
+    the same mixture of the simulation moments."""
     from joblib import Parallel, delayed
 
     jobs = (delayed(_nnls_chunk)(lib[I[s:s + chunk]], Y[s:s + chunk],
@@ -388,7 +388,7 @@ def fit_kwargs(c, sigma):
 
 
 def apparent_labels(name):
-    """QTI-apparent labels of a library: DIPY QTI (WLS) fitted to each atom's
+    """QTI-apparent labels of a library: DIPY QTI (WLS) fitted to each simulation's
     noise-free signal on the measured protocol, i.e. what QTI would report for
     that simulated tissue. Cached in libs/<name>_apparent.npz (sidecar; the
     library file itself is never modified)."""
@@ -410,8 +410,8 @@ def apparent_labels(name):
 
 def load_lib(name, labels="true"):
     """'default'/'broad' -> <name>_train.npz; '+'-joined names are concatenated
-    (e.g. 'default+broad': both priors in one 1M-atom library); 'name~N' keeps
-    the first N atoms (atoms are i.i.d., so this sets mixing proportions).
+    (e.g. 'default+broad': both priors in one 1M-simulation library); 'name~N' keeps
+    the first N simulations (simulations are i.i.d., so this sets mixing proportions).
     labels='apparent' swaps the exact q_* labels for QTI-apparent ones;
     labels='both' keeps the exact labels and adds the apparent ones as qa_*
     (estimated as extra maps 'app_<metric>')."""
@@ -435,10 +435,10 @@ def load_lib(name, labels="true"):
 UNC_K, UNC_BETA = 50, 2000.0  # stock FORCE posterior (dipy FORCEModel defaults)
 
 
-def atom_labels(lib, eps=0.05):
-    """Per-atom FORCE labels besides the QTI metrics.
+def simulation_labels(lib, eps=0.05):
+    """Per-simulation FORCE labels besides the QTI metrics.
 
-    always: defined for every atom (stock FORCE labels; tissue fractions, NDI,
+    always: defined for every simulation (stock FORCE labels; tissue fractions, NDI,
         ODI, stock uFA, fibre count; plus total neurite density WM+GM when the
         library has GM neurites).
     cond: compartment-conditional, NaN where the compartment is (almost)
@@ -479,15 +479,15 @@ class ForceQTI:
     and full-protocol signal predictions.
 
     mode='softmax': stock FORCE posterior (softmax(beta * cosine) over the k
-        matched atoms); maps = posterior mean of the exact atom QTI labels.
-    mode='mixture': non-negative mixture of the k matched atoms fitted to the
+        matched simulations); maps = posterior mean of the exact simulation QTI labels.
+    mode='mixture': non-negative mixture of the k matched simulations fitted to the
         voxel signal (optionally bootstrap-aggregated, n_bag); maps = QTI
         metrics of the mixture DTD (moments mix linearly), so every map is a
         physically realisable tissue that reproduces the predicted signal.
-    mode='mixture_avg': same NNLS weights, maps = weighted mean of atom labels.
+    mode='mixture_avg': same NNLS weights, maps = weighted mean of simulation labels.
     mode='regadj': softmax posterior + local-linear regression adjustment
         (ABC regression adjustment, Beaumont 2002): labels and signals of the
-        k atoms are regressed (weighted ridge) on their signal offset from the
+        k simulations are regressed (weighted ridge) on their signal offset from the
         voxel in a global r-dim PCA basis of the library; the intercept is the
         estimate at the voxel's exact signal. Removes library-discreteness bias
         without fitting noise; metrics are clipped to the neighbours' range.
@@ -509,11 +509,11 @@ class ForceQTI:
         self.sig = np.ascontiguousarray(lib["signals"], dtype=np.float32)
         self.matcher = Matcher(self.sig[:, self.cols], lib["num_fibers"], backend=backend)
         self.q = {k: np.asarray(lib[f"q_{k}"], dtype=np.float64) for k in METRICS}
-        always, self.cond = atom_labels(lib)
+        always, self.cond = simulation_labels(lib)
         self.q.update(always)
         self.q.update({f"app_{k}": np.asarray(lib[f"qa_{k}"], dtype=np.float64)
                        for k in METRICS if f"qa_{k}" in lib})
-        self.adj = list(self.q)  # regression-adjusted labels (defined for every atom)
+        self.adj = list(self.q)  # regression-adjusted labels (defined for every simulation)
         self.prior_range = {k: float(np.nanmax(v) - np.nanmin(v))
                             for k, v in {**self.q, **self.cond}.items()}
 
@@ -581,8 +581,8 @@ class ForceQTI:
             raise ValueError(mode)
         if sigma is not None:
             pred = rician_mean(pred, sigma)
-        # compartment-conditional labels: posterior mean over atoms that have the
-        # compartment (e.g. ICVF only over atoms with WM)
+        # compartment-conditional labels: posterior mean over simulations that have the
+        # compartment (e.g. ICVF only over simulations with WM)
         for m, v in self.cond.items():
             val = v[I]
             ok = np.isfinite(val)
@@ -608,13 +608,13 @@ class ForceQTI:
 
     def _regadj(self, Yc, W, I, r, lam):
         U = self._pca(r)
-        Xn = self.matcher.lib_norm[I].astype(np.float64)  # (v,k,c) unit-norm atoms
+        Xn = self.matcher.lib_norm[I].astype(np.float64)  # (v,k,c) unit-norm simulations
         yn = Yc / np.maximum(np.linalg.norm(Yc, axis=1, keepdims=True), 1e-12)
         Z = np.einsum("vkc,cr->vkr", Xn - yn[:, None, :], U)
         X = np.concatenate([np.ones(Z.shape[:2] + (1,)), Z], axis=2)  # (v,k,r+1)
         XW = X * W[:, :, None]
         A = np.einsum("vki,vkj->vij", XW, X)
-        # floor: with posterior mass on atoms with no spread in the PCA subspace
+        # floor: with posterior mass on simulations with no spread in the PCA subspace
         # the slope-block trace is 0; any reg > 0 keeps A positive definite
         reg = np.maximum(lam * np.trace(A[:, 1:, 1:], axis1=1, axis2=2) / r, 1e-10)
         A[:, 1:, 1:] += reg[:, None, None] * np.eye(r)[None]

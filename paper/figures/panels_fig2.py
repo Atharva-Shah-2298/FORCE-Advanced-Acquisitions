@@ -47,7 +47,7 @@ gt = json.load(open(NR / "gm_swissknife" / "timings.json"))
 # (qti_ivim_cpu12.py: QTI-WLS, QTI+ (SDPdc); ivim_dipy_cpu12.py: DIPY IvimModelVP and IvimModelTRR;
 # ivim_physio_f02.py: FORCE library with f 0-0.2, physiological D and D*, + fit, median of 3)
 qi = json.load(open(D / "compute" / "results" / "qti_ivim_cpu12" / "timings.json"))
-# QTI FORCE row: DIPY master with the b-tensor fibre table, 500,000 atoms, broadened diffusivities,
+# QTI FORCE row: DIPY master with the b-tensor fibre table, 500,000 simulations, broadened diffusivities,
 # QTI-apparent labels; same host, rule and 12 workers (qti_master_btens.py)
 qmb = json.load(open(NR / "qti_stock" / "master_btens" / "timings.json"))
 assert qmb["meta"]["host"] == qi["meta"]["host"] and qmb["meta"]["cores"] == qi["meta"]["cores"]
@@ -119,7 +119,7 @@ SPEED.append(dict(lab="IVIM", sub=f"{kvox(iv['voxels'])} · {qi['meta']['cores']
 SPEED.append(dict(lab="QTI", sub=f"{kvox(q['voxels'])} · {qi['meta']['cores']} cores",
                   refs=[("QTI+", q["sdpdc_s"]), ("WLS", q["wls_s"])],
                   force=qmb["wide"]["force_fit"]["total_s"],
-                  lib=qmb["wide"]["library_s"]))  # 500k-atom generation + QTI-apparent labels
+                  lib=qmb["wide"]["library_s"]))  # 500k-simulation generation + QTI-apparent labels
 SPEED.append(dict(lab="MSMT-CSD", sub=f"{kvox(N_HCP)} · {hcp_f['meta']['cpus']} cores",
                   refs=[("MSMT-CSD", hcp_m["msmt"]["total_s"])],
                   force=hcp_f["stages"]["match_cpu_total"]["seconds"],

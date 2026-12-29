@@ -3,7 +3,7 @@
 Forward models: the library signals are produced by graymatter_swissknife's own
 `model.get_signal` (v1.4.3), i.e. the exact functions its NLS minimises.
 Noise floor: Rician mean (toolbox `rice_mean`) of the powder-averaged signal with a
-per-atom nuisance sigma (normalised by S0) ~ logU(SIGMA_RANGE); marginalised by FORCE.
+per-simulation nuisance sigma (normalised by S0) ~ logU(SIGMA_RANGE); marginalised by FORCE.
 Matching: stock DIPY FORCEModel (k=50, beta=2000, posterior mode).
 """
 import os

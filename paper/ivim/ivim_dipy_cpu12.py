@@ -7,7 +7,7 @@ BLAS/OMP at one thread, parallelism from N worker processes for every method.
 sim    n = 3,000 voxels per SNR (10, 20, 50; Rician), truth inside IvimModelVP's final bounds:
        f ~ U(0.02, 0.2), D* ~ logU(5e-3, 0.1), D ~ U(3e-4, 2.5e-3) mm^2/s
 brain  every voxel of the MindGrab brain mask; slice 33 is cut from the same fits
-FORCE  three 1M-atom libraries, all reported:
+FORCE  three 1M-simulation libraries, all reported:
        wide     the library already used in the paper (f 0-1, D* 3e-3-0.5, D 1e-4-3e-2)
        matched  the paper's prior rule applied to IvimModelVP: its f bound (0-0.2), D* and D as wide
        physio   the library behind the earlier simulation (f 0-0.3, D* 5e-3-0.1, D 1e-4-3e-3)
@@ -114,12 +114,12 @@ def main():
     def save():
         (a.out / "timings.json").write_text(json.dumps(T, indent=1))
 
-    n_atoms = 20_000 if a.smoke else 1_000_000
+    n_simulations = 20_000 if a.smoke else 1_000_000
     libs, T["library"] = {}, {}
     for k, box in LIBS.items():
         t = time.perf_counter()
-        libs[k] = generate_ivim_library(bvals, n_atoms, **box)
-        T["library"][k] = {"s": time.perf_counter() - t, "atoms": int(len(libs[k]["signals"])), **box}
+        libs[k] = generate_ivim_library(bvals, n_simulations, **box)
+        T["library"][k] = {"s": time.perf_counter() - t, "simulations": int(len(libs[k]["signals"])), **box}
 
     # ------------------------------------------------------------------ simulation
     rng = np.random.default_rng(42)

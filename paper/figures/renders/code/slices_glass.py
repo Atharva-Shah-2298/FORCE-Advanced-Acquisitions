@@ -1,7 +1,7 @@
 """D. slices_glass: whole-brain FORCE uFA (and MD) planes floating in a glass brain.
 
 Data: Kerkela 2021 LTE/PTE in-vivo brain (DIPY qte_lte_pte, audited 121 vols, 110x110x66),
-whole-brain FORCE v4 library (2M atoms, stock matching k=50, beta=2000), QTI-apparent labels:
+whole-brain FORCE v4 library (2M simulations, stock matching k=50, beta=2000), QTI-apparent labels:
 results/apparent_vectors.npz['force_new_app__<p>'] scattered into
 orig/prep.npz['mask'] (see notes/12_qti_stock.md section 8). Glass = smoothed brain mask.
 Planes are unlit (true colormap colours) so the parent's colourbar matches exactly.

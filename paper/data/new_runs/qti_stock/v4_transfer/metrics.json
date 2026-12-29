@@ -16,10 +16,10 @@
    "all": 3.189176321029663
   }
  },
- "protocol": "same stock matching (DIPY FORCEModel, k=50, beta=2000, posterior). Held-out: 5 folds of LTE/PTE directions per shell (b0 and STE always fitted). STE test: fit b0+LTE+PTE, predict all 200 STE. LTE->PTE: fit b0+LTE, predict all 82 PTE. rho: Spearman vs QTI+ (SDPdc, all 377 vols) with QTI-apparent atom labels.",
+ "protocol": "same stock matching (DIPY FORCEModel, k=50, beta=2000, posterior). Held-out: 5 folds of LTE/PTE directions per shell (b0 and STE always fitted). STE test: fit b0+LTE+PTE, predict all 200 STE. LTE->PTE: fit b0+LTE, predict all 82 PTE. rho: Spearman vs QTI+ (SDPdc, all 377 vols) with QTI-apparent simulation labels.",
  "libraries": {
   "broad (v3 prior, 2M)": "gen_lib v3 prior regenerated at the DIB protocol (DIPY generator + b-tensor kernel)",
-  "v4 frozen subject-1 prior (2M)": "subject-1 empirical-Bayes seeds (results/eb_params_sm3_9k.npz, 9000 Kerkela TUNE voxels) and KDE bandwidth 2, unchanged; 1.75M atoms simulated at the DIB protocol + the same CSF branch (free-water-dominant atoms of the first 1.5M v3 atoms)",
+  "v4 frozen subject-1 prior (2M)": "subject-1 empirical-Bayes seeds (results/eb_params_sm3_9k.npz, 9000 Kerkela TUNE voxels) and KDE bandwidth 2, unchanged; 1.75M signals simulated at the DIB protocol + the same CSF branch (free-water-dominant simulations of the first 1.5M v3 simulations)",
   "v4 prior learned on subject 2 (2M, ceiling)": "same recipe, seeds = NLLS fits on 4000 random voxels of subject 2 odd (TUNE) slices"
  },
  "table": {

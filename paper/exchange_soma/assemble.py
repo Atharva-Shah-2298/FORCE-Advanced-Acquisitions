@@ -195,7 +195,7 @@ metrics = {'kernel_validation': json.load(open(f'{R}/kernel_validation.json')),
                     if os.path.exists(f'{R}/prep_{d}.json')},
            'insilico': ins, 'real': real,
            'force_settings': {'n_neighbors': 50, 'posterior_beta': 2000, 'use_posterior': True,
-                              'library_atoms': 500000, 'seed': 2298,
+                              'library_simulations': 500000, 'seed': 2298,
                               'sigma_nuisance_prior': ['logU', *C.SIGMA_RANGE], 'priors': C.PRIORS}}
 json.dump(metrics, open(f'{DLV}/metrics.json', 'w'), indent=1)
 

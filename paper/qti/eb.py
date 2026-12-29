@@ -7,7 +7,7 @@ the TUNE split only (odd axial slices; TEST = even slices is never touched):
        stick+zeppelin fibres + GM ball + free-water ball, the stock generator
        family with continuous parameters) on a random subset of TUNE voxels,
        all 121 volumes  -> results/eb_params_<tag>.npz
-  lib  atoms = fitted TUNE parameter vectors resampled with a Gaussian kernel
+  lib  simulations = fitted TUNE parameter vectors resampled with a Gaussian kernel
        (KDE jitter: fibre axes rotated by N(0, 6 deg), log-diffusivities and
        log-kappa +-N(0, 0.08 / 0.3), logit fractions +-N(0, 0.3)), simulated
        with the same forward model; exact DTD-moment QTI labels from the
@@ -15,9 +15,9 @@ the TUNE split only (odd axial slices; TEST = even slices is never touched):
        count) -> libs/<name>.npz in the gen_lib.py format.
 
 Usage: eb.py fit TAG OPTS_JSON N_VOX NCPU [EXCLUDE_SLICES]
-       eb.py lib TAG N_ATOMS SEED NCPU NAME [BW]   (BW scales all KDE jitter sds)
+       eb.py lib TAG N_SIMULATIONS SEED NCPU NAME [BW]   (BW scales all KDE jitter sds)
        eb.py concat NAME LIB[~N][@csf] ...         (union library; @csf keeps only
-                                                    free-water-dominant atoms, f_csf > 0.5)
+                                                    free-water-dominant simulations, f_csf > 0.5)
 """
 
 import os
@@ -112,7 +112,7 @@ def jitter(p, names, rng, bw=1.0):
     return np.clip(np.array([out[n] for n in names]), lo, hi)
 
 
-def atom(p, names):
+def simulation(p, names):
     """signal (S0 = 1), exact DTD moments (D6, M2 in mm^2/s units), stock labels."""
     d = dict(zip(names, p))
     d["logS0"] = 0.0
@@ -158,7 +158,7 @@ def _lib_chunk(args):
     st = {}
     for _ in range(n):
         p = jitter(P[rng.integers(len(P))], names, rng, bw)
-        s, D6, M2, stock, fr = atom(p, names)
+        s, D6, M2, stock, fr = simulation(p, names)
         out["signals"].append(s)
         out["D6"].append(D6)
         out["M2"].append(M2)
@@ -190,15 +190,15 @@ def concat(name, parts):
     # interleave so that any first-N subset keeps the mixing proportions
     perm = np.random.default_rng(0).permutation(len(out["signals"]))
     np.savez(f"{qs.ROOT}/libs/{name}.npz", **{k: v[perm] for k, v in out.items()})
-    print(f"concat {name}: {len(perm)} atoms from {parts}", flush=True)
+    print(f"concat {name}: {len(perm)} simulations from {parts}", flush=True)
 
 
-def lib(tag, n_atoms, seed, ncpu, name, bw=1.0):
+def lib(tag, n_simulations, seed, ncpu, name, bw=1.0):
     E = np.load(f"{qs.ROOT}/results/eb_params_{tag}.npz")
     P, names = E["params"], [str(x) for x in E["names"]]
     t0 = time.time()
     nchunk = ncpu * 20
-    sizes = [n_atoms // nchunk + (1 if i < n_atoms % nchunk else 0) for i in range(nchunk)]
+    sizes = [n_simulations // nchunk + (1 if i < n_simulations % nchunk else 0) for i in range(nchunk)]
     with Pool(ncpu) as pool:
         parts = pool.map(_lib_chunk, [(P, names, seed * 100000 + i, s, bw)
                                       for i, s in enumerate(sizes)])
@@ -209,18 +209,18 @@ def lib(tag, n_atoms, seed, ncpu, name, bw=1.0):
     out = {"signals": (100.0 * L["signals"]).astype(np.float32),
            "D6": L["D6"].astype(np.float32), "M2": L["M2"].astype(np.float32),
            "fraction_array": L["fraction_array"].astype(np.float32),
-           "labels": np.zeros((n_atoms, 1), np.uint8)}
+           "labels": np.zeros((n_simulations, 1), np.uint8)}
     for k in ("wm_fraction", "gm_fraction", "csf_fraction", "nd", "dispersion", "num_fibers",
               "ufa_wm", "csf_d"):
         out[k] = L[k].astype(np.float32)
     out.update({f"q_{k}": v.astype(np.float32) for k, v in met.items()})
     np.savez(f"{qs.ROOT}/libs/{name}.npz", **out)
-    rec = {"lib": name, "model": f"empirical-Bayes ({tag})", "n": n_atoms, "n_pool": n_atoms,
+    rec = {"lib": name, "model": f"empirical-Bayes ({tag})", "n": n_simulations, "n_pool": n_simulations,
            "seed": seed, "cores": ncpu, "generator_s": t_sim, "post_s": time.time() - t0 - t_sim,
            "total_s": time.time() - t0, "config": {"eb_tag": tag, "seeds": int(len(P)), "bw": bw}}
     with open(f"{qs.ROOT}/results/gen_timings.jsonl", "a") as fh:
         fh.write(json.dumps(rec) + "\n")
-    print(f"lib {name}: {n_atoms} atoms from {len(P)} TUNE seeds in {time.time() - t0:.0f}s; "
+    print(f"lib {name}: {n_simulations} simulations from {len(P)} TUNE seeds in {time.time() - t0:.0f}s; "
           f"uFA median {np.nanmedian(met['ufa']):.3f}, nonfinite "
           f"{int(sum((~np.isfinite(v)).sum() for v in met.values()))}", flush=True)
 

@@ -84,7 +84,7 @@ if __name__ == "__main__":
         errs[name] = e
         print(f"  {name:28s} " + " ".join(f"{k}={v * 100:.3f}" for k, v in res[name].items()
                                           if k != "fit_s_per_fold")
-              + f"  ({t / qs.N_FOLDS:.0f}s/fold, {len(L['signals'])} atoms)", flush=True)
+              + f"  ({t / qs.N_FOLDS:.0f}s/fold, {len(L['signals'])} simulations)", flush=True)
         del L
     json.dump(res, open(f"{qs.ROOT}/results/cv_{stage}_{tag}.json", "w"), indent=1)
     np.savez(f"{qs.ROOT}/results/cv_{stage}_{tag}_errors.npz", sel=sel, **errs)

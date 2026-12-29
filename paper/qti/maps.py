@@ -84,7 +84,7 @@ if __name__ == "__main__":
         r = est.fit(V)
         timing[f"force_{tag}_match_full"] = {"seconds": time.time() - t0, "index_s": t_idx,
                                              "cores": ncpu, "gpu": False, "voxels": len(V),
-                                             "atoms": len(L["signals"]), "volumes": qs.N_COL}
+                                             "simulations": len(L["signals"]), "volumes": qs.N_COL}
         for k in list(qs.REPORT) + ["wm_fraction", "gm_fraction", "csf_fraction", "entropy"] + \
                 [f"unc_{k}" for k in qs.REPORT if f"unc_{k}" in r] + ["unc_csf_fraction"]:
             vec[f"force_{tag}__{k}"] = r[k]

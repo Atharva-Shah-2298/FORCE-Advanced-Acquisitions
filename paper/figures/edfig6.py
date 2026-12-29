@@ -152,7 +152,7 @@ for name, keys, bad_key, bad_pct in ROWS:
 for j, (t, norm, ticks, unit) in enumerate(COLS[:3]):
     cbar(X0 + j * PITCH + 2.0, y + 0.3, TW - 4.0, norm, INF, ticks, unit)
 text(X0 + 3 * PITCH + TW / 2, y + 1.0, "red: non-physical", ha="center", color=S.BOUND)
-text(X0 + 3 * PITCH + TW / 2, y + 3.8, "grey: FA", ha="center", color=GD)
+text(X0 + 3 * PITCH + TW / 2, y + 3.8, "gray: FA", ha="center", color=GD)
 print(f"a | bottom {y + 7.5:.1f} mm")
 
 # ================================================================== b  glyphs

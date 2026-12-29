@@ -99,39 +99,39 @@
  "libs_nexi_smex_sandix_sandi": {
   "nexi": {
    "seconds": 105.76022610199288,
-   "atoms": 500000,
+   "simulations": 500000,
    "cores": 12,
-   "us_per_atom_wall": 211.52045220398577,
+   "us_per_simulation_wall": 211.52045220398577,
    "n_features": 15
   },
   "smex": {
    "seconds": 332.4904435520002,
-   "atoms": 500000,
+   "simulations": 500000,
    "cores": 12,
-   "us_per_atom_wall": 664.9808871040004,
+   "us_per_simulation_wall": 664.9808871040004,
    "n_features": 15
   },
   "sandix": {
    "seconds": 335.6153455149906,
-   "atoms": 500000,
+   "simulations": 500000,
    "cores": 12,
-   "us_per_atom_wall": 671.2306910299812,
+   "us_per_simulation_wall": 671.2306910299812,
    "n_features": 15
   },
   "sandi": {
    "seconds": 4.589689921995159,
-   "atoms": 500000,
+   "simulations": 500000,
    "cores": 12,
-   "us_per_atom_wall": 9.179379843990318,
+   "us_per_simulation_wall": 9.179379843990318,
    "n_features": 4
   }
  },
  "libs_sandic": {
   "sandic": {
    "seconds": 4.414407546981238,
-   "atoms": 500000,
+   "simulations": 500000,
    "cores": 12,
-   "us_per_atom_wall": 8.828815093962476,
+   "us_per_simulation_wall": 8.828815093962476,
    "n_features": 8
   }
  },

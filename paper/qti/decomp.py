@@ -7,7 +7,7 @@ volumes) on a random subset of TEST voxels (even slices):
     (De_par = Da); +s_pte (free PTE/LTE signal scale); SM (free De_par);
     SM + s_pte.
  b) library density: for each FORCE library, the stock posterior, the top-1
-    atom (best cosine on the fit volumes) and the ORACLE atom (best scaled
+    simulation (best cosine on the fit volumes) and the ORACLE simulation (best scaled
     fit to all 121 volumes, i.e. the best this library could ever predict).
  c) reference: QTI-WLS on the same fit/held-out split.
 
@@ -140,7 +140,7 @@ def main():
         _, I2 = idx2.search(np.ascontiguousarray(qa, dtype=np.float32), k=1)
         A = sig[I2[:, 0]].astype(np.float64)
         sc = np.sum(A * V, 1) / np.sum(A**2, 1)  # oracle scale uses all volumes
-        rec(f"{name}|oracle_atom", A * sc[:, None])
+        rec(f"{name}|oracle_simulation", A * sc[:, None])
         print(name, f"{time.time() - t0:.0f}s", flush=True)
         del L, idx, idx2, sig
     t0 = time.time()

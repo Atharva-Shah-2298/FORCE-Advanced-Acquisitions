@@ -658,7 +658,7 @@
   "rho_QTI-WLS_vs_QTI+|mk|all": 0.9944716424091952
  },
  "apparent_labels": {
-  "description": "same libraries and stock matching; atoms labelled with DIPY QTI-WLS of their noise-free signal (QTI-apparent) instead of exact DTD moments",
+  "description": "same libraries and stock matching; simulations labelled with DIPY QTI-WLS of their noise-free signal (QTI-apparent) instead of exact DTD moments",
   "old|apparent_label_nonfinite_frac": {
    "md": 0.0,
    "fa": 0.0,
@@ -2712,12 +2712,12 @@
     ],
     "one_minus_cos|real|WM": 0.0021118521690368652,
     "one_minus_cos|synthetic_same_noise|WM": 0.0015334784984588623,
-    "one_minus_cos|synthetic_same_noise|WMlike_atoms": 0.0013148486614227295,
+    "one_minus_cos|synthetic_same_noise|WMlike_simulations": 0.0013148486614227295,
     "one_minus_cos|real|GM": 0.0006834268569946289,
     "one_minus_cos|synthetic_same_noise|GM": 0.0010639429092407227,
     "one_minus_cos|real|CSF": 0.005532681941986084,
     "one_minus_cos|synthetic_same_noise|CSF": 0.0007192790508270264,
-    "one_minus_cos|synthetic_noisefree|WMlike_atoms": 0.0006930232048034668
+    "one_minus_cos|synthetic_noisefree|WMlike_simulations": 0.0006930232048034668
    },
    "v3_2000k_s1": {
     "outside_support|md|WM": 0.0005349195480999657,
@@ -2757,12 +2757,12 @@
     ],
     "one_minus_cos|real|WM": 0.0017265081405639648,
     "one_minus_cos|synthetic_same_noise|WM": 0.0015133321285247803,
-    "one_minus_cos|synthetic_same_noise|WMlike_atoms": 0.0010599792003631592,
+    "one_minus_cos|synthetic_same_noise|WMlike_simulations": 0.0010599792003631592,
     "one_minus_cos|real|GM": 0.000581204891204834,
     "one_minus_cos|synthetic_same_noise|GM": 0.0010285675525665283,
     "one_minus_cos|real|CSF": 0.002517998218536377,
     "one_minus_cos|synthetic_same_noise|CSF": 0.0006376802921295166,
-    "one_minus_cos|synthetic_noisefree|WMlike_atoms": 0.000525742769241333
+    "one_minus_cos|synthetic_noisefree|WMlike_simulations": 0.000525742769241333
    }
   },
   "library_density_floor_pct_S0": {

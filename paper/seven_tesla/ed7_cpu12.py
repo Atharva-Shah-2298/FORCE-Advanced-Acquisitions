@@ -29,7 +29,7 @@ ap.add_argument("mask")
 ap.add_argument("--cores", type=int, default=12)
 ap.add_argument("--chunk", type=int, default=5000)
 ap.add_argument("--out", type=Path, required=True)
-ap.add_argument("--smoke", action="store_true", help="20,000 voxels and 20k atoms, wiring check only")
+ap.add_argument("--smoke", action="store_true", help="20,000 voxels and 20k simulations, wiring check only")
 args = ap.parse_args()
 N = args.cores
 

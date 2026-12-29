@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""FORCE IVIM library on physiological ranges: f 0-0.3, D* 5e-3-0.1, D 1e-4-3e-3 mm^2/s, 500,000 atoms.
+"""FORCE IVIM library on physiological ranges: f 0-0.3, D* 5e-3-0.1, D 1e-4-3e-3 mm^2/s, 500,000 simulations.
 
 The ranges contain every published healthy-brain mean tabulated by Chabert et al. 2020 (f 1.6-24.7 %,
 D* 6.2-85.7e-3, D 0.61-1.20e-3 mm^2/s); D extends to free water (3e-3) for CSF.
@@ -41,7 +41,7 @@ def main():
                   "load_at_start": os.getloadavg(), "start": time.strftime("%Y-%m-%d %H:%M:%S")}}
     t = time.perf_counter()
     lib = generate_ivim_library(bvals, 500_000, **BOX)
-    T["library"] = {"physio": {"s": time.perf_counter() - t, "atoms": len(lib["signals"]), **BOX}}
+    T["library"] = {"physio": {"s": time.perf_counter() - t, "simulations": len(lib["signals"]), **BOX}}
     print("lib", T["library"], flush=True)
 
     old = np.load(OLD / "sim.npz")
@@ -59,8 +59,8 @@ def main():
         g1, g2 = rng.standard_normal(clean.shape), rng.standard_normal(clean.shape)
         noisy = np.sqrt((clean + S0 / snr * g1) ** 2 + (S0 / snr * g2) ** 2)
         sim[f"{snr}|force_physio"], _ = R.force_fit(gtab, lib, noisy, N)
-        prev = old[f"{snr}|force_physio"]  # 1M-atom library, same box and noise
-        print("vs 1M atoms, median |diff|", snr,
+        prev = old[f"{snr}|force_physio"]  # 1M-simulation library, same box and noise
+        print("vs 1M simulations, median |diff|", snr,
               np.median(np.abs(sim[f"{snr}|force_physio"][:, 1:] - prev[:, 1:]), 0), flush=True)
         for k in ("vp", "trr", "force_physio"):
             e = sim[f"{snr}|{k}"]

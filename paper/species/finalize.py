@@ -27,7 +27,7 @@ def main(species):
         t = {
             "dti_comparator_fit": {"seconds": raw["dti_fit_s"], "cores": raw["dti_cores"], "gpu": False, "voxels": raw["dti_voxels"]},
             "library_generation": {"seconds": raw["library_generation_s"], "cores": raw["library_generation_cores"], "gpu": False,
-                                   "atoms": raw["library_atoms"], "volumes": raw["library_volumes"],
+                                   "simulations": raw["library_simulations"], "volumes": raw["library_volumes"],
                                    "note": "dipy 1.13.0.dev0+git20261105 (pre-PR#4362, no Chebyshev tabulation), incl. DTI labels"},
             "force_matching": {"seconds": raw["force_fit_s"], "cores": raw["force_fit_cores"], "gpu": False, "voxels": n,
                                "vox_per_s": raw["force_fit_vox_per_s"],

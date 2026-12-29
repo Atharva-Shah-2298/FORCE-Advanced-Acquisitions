@@ -3763,7 +3763,7 @@
   "n_neighbors": 50,
   "posterior_beta": 2000,
   "use_posterior": true,
-  "library_atoms": 500000,
+  "library_simulations": 500000,
   "seed": 2298,
   "sigma_nuisance_prior": [
    "logU",

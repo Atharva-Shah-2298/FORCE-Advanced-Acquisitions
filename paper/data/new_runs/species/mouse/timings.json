@@ -9,7 +9,7 @@
   "seconds": 56.44739305402618,
   "cores": 14,
   "gpu": false,
-  "atoms": 500000,
+  "simulations": 500000,
   "volumes": 51,
   "note": "dipy 1.13.0.dev0+git20261105 (pre-PR#4362, no Chebyshev tabulation), incl. DTI labels"
  },

@@ -111,8 +111,8 @@ rot = np.rot90  # voxel order -> radiological display
 text(0.0, A0 + TB, "a", size=8, fontweight="bold")
 STAGES = {  # left edge, title, second line
     "models": (3.5, "Forward model", "Only the simulator changes"),
-    "library": (47.0, "Simulated library", "500,000 atoms, simulated once"),
-    "match": (88.0, "Matching", "Softmax over the 50 nearest atoms"),
+    "library": (47.0, "Simulated library", "500,000 simulations, run once"),
+    "match": (88.0, "Matching", "50 nearest simulations, weighted"),
     "maps": (124.5, "Maps", "Estimate and uncertainty in every voxel"),
 }
 for x, title, sub in STAGES.values():
@@ -130,7 +130,7 @@ for k, (name, label) in enumerate(GLY):
 text(3.5 + CELL_W + 0.5, A_CAP, "Any kernel, any species", ha="center", color=GD)
 arrow(41.6, 45.6, A_MID)
 
-# --- simulated library: all atoms on the first two principal components of their signals
+# --- simulated library: all simulations on the first two principal components of their signals
 E = np.load(LIB / "embedding.npz")
 Y, UFA = E["Y"], E["q_ufa"]
 TOPK = json.load(open(LIB / "topk_neighbours.json"))
@@ -150,25 +150,25 @@ la.set_ylim(-PC2_HALF, PC2_HALF)
 la.set_axis_off()
 qx = LIB_X + (PC1_LIM[0] - yq[0]) * mm_per_unit
 qy = A_MID - yq[1] * mm_per_unit
-# the 500 most similar atoms fit inside this circle on the projection
-d500 = np.linalg.norm(Y[T5["atom"], :2] - yq[:2], axis=1)
+# the 500 most similar simulations fit inside this circle on the projection
+d500 = np.linalg.norm(Y[T5["simulation"], :2] - yq[:2], axis=1)
 rc = float(np.percentile(d500, 90)) * mm_per_unit
 la.add_patch(Circle((yq[0], yq[1]), rc / mm_per_unit, fill=False, lw=0.5, ec="black"))  # equal mm scale
-text(LIB_X + LIB_W / 2, A_CAP, "Atoms on two principal components", ha="center", color=GD)
+text(LIB_X + LIB_W / 2, A_CAP, "Simulations on two principal components", ha="center", color=GD)
 
-# --- matching: the query's 500 most similar atoms; radius = 1 - cosine, angle = direction on the
+# --- matching: the query's 500 most similar simulations; radius = 1 - cosine, angle = direction on the
 #     same two components (PC1 reversed as above); the stock top-50 sit inside the k = 50 circle
 MX, MR = 102.5, 14.5  # centre x, outer radius (rank 500)
 dist = 1.0 - T5["cos"]
 rad = dist / dist[-1] * MR
-dpc = Y[T5["atom"], :2] - yq[:2]
+dpc = Y[T5["simulation"], :2] - yq[:2]
 ang = np.arctan2(-dpc[:, 1], -dpc[:, 0])  # display y grows downwards; PC1 reversed
 px, py = MX + rad * np.cos(ang), A_MID + rad * np.sin(ang)
 w50 = np.array([n["weight"] for n in TOPK["neighbours"]])
-atoms50 = np.array([n["atom"] for n in TOPK["neighbours"]])
-assert set(T5["atom"][:50].tolist()) == set(atoms50.tolist())  # ranks 1-50 = stock k = 50 set
-wmap = dict(zip(atoms50.tolist(), w50))
-w = np.array([wmap[a] for a in T5["atom"][:50]])
+simulations50 = np.array([n["simulation"] for n in TOPK["neighbours"]])
+assert set(T5["simulation"][:50].tolist()) == set(simulations50.tolist())  # ranks 1-50 = stock k = 50 set
+wmap = dict(zip(simulations50.tolist(), w50))
+w = np.array([wmap[a] for a in T5["simulation"][:50]])
 ma = ax_mm(MX - MR, A_MID - MR, 2 * MR, 2 * MR)
 ma.set_xlim(MX - MR, MX + MR)
 ma.set_ylim(A_MID + MR, A_MID - MR)
@@ -222,7 +222,7 @@ ufa_range = float(UFA.max() - UFA.min())  # DIPY unc = weighted IQR / library ra
 iqr = rot(q["force_old__unc_ufa"]).astype(float) * ufa_range
 i, j, _ = TOPK["query_voxel"]["ijk"]
 qr, qc = q["mask"].shape[1] - 1 - j, i  # np.rot90: (i, j) -> (n - 1 - j, i)
-assert abs(ufa[qr, qc] - mean_ufa) < 1e-4  # the starred pixel is the weighted mean of the 50 atoms
+assert abs(ufa[qr, qc] - mean_ufa) < 1e-4  # the starred pixel is the weighted mean of the 50 simulations
 NUMBERS["a|query IQR"] = iqr[qr, qc]
 r0, r1, c0, c1 = crop_box(qmask)
 mh = A_CB - A_CT
@@ -278,7 +278,7 @@ for key in ("DIPY-VP", "FORCE-physio"):
     full[ivm] = _ivf[f"fit|{key}"]
     iv[key] = full  # S0, f, D*, D
 qti_wls_ufa = rot(q["QTI-WLS__ufa"]).astype(float)
-# FORCE QTI maps: DIPY master, 500,000 atoms on the measured b-tensors, broadened diffusivities,
+# FORCE QTI maps: DIPY master, 500,000 simulations on the measured b-tensors, broadened diffusivities,
 # QTI-apparent labels (qti_master_btens.py); same slice and voxels as maps_slice.npz
 MQ = np.load(QTI / "master_btens" / "maps_slice_z33.npz")
 MJ = json.load(open(QTI / "master_btens" / "timings.json"))["wide"]

@@ -3,7 +3,7 @@
   "host": "grg1",
   "cpu": "13th Gen Intel(R) Core(TM) i7-13700",
   "cores": 12,
-  "atoms": 500000,
+  "simulations": 500000,
   "dipy": "1.13.0.dev0+git20261213.a960304",
   "dipy_file": "site-packages/dipy/__init__.py",
   "start": "2026-12-21 12:34:31",

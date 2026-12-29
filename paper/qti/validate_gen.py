@@ -1,14 +1,14 @@
 """Gates for the new simulation components (gen_lib.py). All must PASS.
 
 G1 closed-form powder stick == 20k-direction numerical orientation average
-G2 rotation: same seed with/without per-atom rotation -> identical
+G2 rotation: same seed with/without per-simulation rotation -> identical
    rotation-invariant labels (exact QTI metrics, fractions), different
    signals; rotated-kernel signal == dipy single_tensor/btens synthesis of
    the rotated compartments
 G3 CSF substitution with csf_d in (3.5, 3.5) == generator run with csf_d=3.5
 G4 GM neurite substitution (closed form) == qti_force.apply_gm_neurites
-   (500-direction numerical powder average) on the same atoms
-G5 exact QTI labels vs DIPY QTI fit to the noise-free atom signals
+   (500-direction numerical powder average) on the same simulations
+G5 exact QTI labels vs DIPY QTI fit to the noise-free simulation signals
    (b<=2000 cumulant fit; agreement expected, not identity)
 """
 
@@ -141,7 +141,7 @@ app = qf.qti_metrics(p)
 for kk in ("md", "ufa", "fa"):
     r = np.corrcoef(app[kk], F[f"q_{kk}"])[0, 1]
     res[f"G5_rho_exact_vs_qtiapparent_{kk}"] = float(r)
-    print(f"G5 {kk}: corr(exact label, QTI on noise-free atom) = {r:.3f}; median "
+    print(f"G5 {kk}: corr(exact label, QTI on noise-free simulation) = {r:.3f}; median "
           f"exact {np.median(F[f'q_{kk}']):.4g} apparent {np.nanmedian(app[kk]):.4g}")
 import json  # noqa: E402
 

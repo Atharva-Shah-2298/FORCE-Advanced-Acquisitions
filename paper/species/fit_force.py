@@ -102,7 +102,7 @@ def main(sp):
     update_json(p(sp, "timings_raw.json"), {
         "force_load_s": t_load,
         "library_generation_s": t_gen, "library_generation_cores": 14,
-        "library_atoms": 500_000, "library_volumes": int(len(bvals)),
+        "library_simulations": 500_000, "library_volumes": int(len(bvals)),
         "force_fit_s": t_fit, "force_fit_cores": N_WORKERS, "force_fit_voxels": int(n),
         "force_fit_vox_per_s": n / t_fit,
         "force_peaks_s": t_peaks, "force_save_s": t_save, "gpu": False,

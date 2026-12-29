@@ -60,14 +60,14 @@ draw, so its last digit can change.
 - **`compare.py`** compares with the known truth and with the reference fits, which are stored in the `data` folders: DIPY
   VarPro for IVIM, graymatter_swissknife for the grey-matter models and DIPY QTI+ for QTI.
 
-`--atoms 50000` after `simulate.py` gives a quick trial. Its results are less accurate, so `compare.py` marks some of them
+`--simulations 50000` after `simulate.py` gives a quick trial. Its results are less accurate, so `compare.py` marks some of them
 `DIFFERENT`; the values of the paper need the full 500,000.
 
 ## Use your own model
 
 ```python
 from force import match
-library = {"signals": signals, "f": f, "D": D}   # simulated: atoms x measurements, and the parameters of each atom
+library = {"signals": signals, "f": f, "D": D}   # signals: simulations x measurements; f, D: one value per simulation
 estimates = match(library, data)                 # data: voxels x measurements -> estimates["f"], estimates["f_iqr"], ...
 ```
 

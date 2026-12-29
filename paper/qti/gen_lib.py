@@ -2,17 +2,17 @@
 
 Stock ``FORCEModel.generate`` (DIPY generator) with the b-tensor kernel
 injected (S = sum_c f_c exp(-B:D_c), exact for Gaussian compartments) plus the
-oracle moment columns of qti_force.py that give every atom exact
+oracle moment columns of qti_force.py that give every simulation exact
 diffusion-tensor-distribution (DTD) moments -> exact QTI labels. Only the
 simulation side changes between models; matching is never touched.
 
 Model components (all optional, see MODELS):
   diff      WM/GM diffusivity priors passed to the generator
-  rotate    per-atom uniformly random rotation of the whole fibre
+  rotate    per-simulation uniformly random rotation of the whole fibre
             configuration (applied in the kernel), i.e. continuous fibre
             orientations instead of the 362 sphere vertices of the stock
-            generator. Crossing angles are preserved (one rotation per atom).
-  csf_d     per-atom free-water diffusivity ~ U(lo, hi) (exact substitution
+            generator. Crossing angles are preserved (one rotation per simulation).
+  csf_d     per-simulation free-water diffusivity ~ U(lo, hi) (exact substitution
             of the generator's fixed-3.0 ball, which is linear in the signal)
   gm        GM as tissue: isotropically oriented neurites (sticks, fraction
             f_n, axial Da) + extracellular ball at the generator-drawn GM
@@ -22,15 +22,15 @@ Model components (all optional, see MODELS):
             stock-prior pool (the generator draws Dirichlet(2,1,1) and
             P(1,2,3 fibres) = (0.1, 0.2, 0.7)).
   remix     new (WM, GM, CSF) fractions drawn from Dirichlet(remix) and the
-            atom re-composed exactly: the generator's signal is linear in the
+            simulation re-composed exactly: the generator's signal is linear in the
             three pools, GM/CSF pools are balls with known diffusivity (GM from
             the probe column), so the WM pool is recovered as
-            (S - f_gm S_gm - f_csf S_csf) / f_wm (pool atoms with f_wm > 0.15)
+            (S - f_gm S_gm - f_csf S_csf) / f_wm (pool simulations with f_wm > 0.15)
             and re-mixed; labels follow the generator's mixing rules. Unlike
             importance resampling this reaches the near-pure-tissue corners
             that Dirichlet(2,1,1) almost never draws.
 
-Usage: gen_lib.py MODEL N_ATOMS SEED NCPU   ->  libs/<MODEL>_<N>_s<SEED>.npz
+Usage: gen_lib.py MODEL N_SIMULATIONS SEED NCPU   ->  libs/<MODEL>_<N>_s<SEED>.npz
 """
 
 import os
@@ -55,7 +55,7 @@ WIDE = {"wm_d_par_range": (1.5e-3, 3.0e-3), "wm_d_perp_range": (0.2e-3, 1.5e-3),
 GM = {"fn": (0.05, 0.6), "da": (1.2e-3, 3.0e-3)}
 OLD_FIB = np.array([0.1, 0.2, 0.7])  # stock generator priors
 OLD_TIS = np.array([2.0, 1.0, 1.0])
-# sparse tissue-fraction prior: Dirichlet(0.6, 0.5, 0.3) puts ~12 % of atoms
+# sparse tissue-fraction prior: Dirichlet(0.6, 0.5, 0.3) puts ~12 % of simulations
 # at f_wm > 0.9 (stock Dirichlet(2,1,1): 2.8 %) and covers all simplex edges
 MIX = (0.6, 0.5, 0.3)
 
@@ -92,11 +92,11 @@ MODELS = {
 }
 
 # ---------------------------------------------------------------------------
-# per-atom rotation: the stock worker calls create_mixed_signal once per atom
+# per-simulation rotation: the stock worker calls create_mixed_signal once per simulation
 # (resolved from the module at call time); the wrapper draws one rotation per
-# atom from an independent generator seeded by a hash of the worker's seeded
+# simulation from an independent generator seeded by a hash of the worker's seeded
 # global RNG state (reproducible, and it does not consume the generator's
-# stream, so the atoms are otherwise identical to the stock ones).
+# stream, so the simulations are otherwise identical to the stock ones).
 # ---------------------------------------------------------------------------
 _ROT = [None]
 
@@ -224,7 +224,7 @@ def powder_stick(da, b, bd):
 
 def substitute_csf(sims, n_real, b_real, rng, lo, hi, d_gen):
     """Replace the generator's free-water ball (diffusivity d_gen) by one with
-    a per-atom diffusivity ~ U(lo, hi) on the real and probe columns."""
+    a per-simulation diffusivity ~ U(lo, hi) on the real and probe columns."""
     csf = sims["csf_fraction"].astype(np.float64)
     d = rng.uniform(lo, hi, len(csf))
     bb = np.concatenate([b_real, [qf.B_PROBE]])
@@ -247,7 +247,7 @@ def substitute_gm(sims, btens_real, csf_d, rng, fn_range, da_range):
     v2 = qf._sym21((V[:, :, None] * V[:, None, :]).mean(0)[None])[0]
     e6 = np.array([1, 1, 1, 0, 0, 0], dtype=np.float64)
     e21 = qf._sym21(np.outer(e6, e6)[None])[0]
-    _, _, d = qf.atom_moments(sims, n_real, csf_d=csf_d)
+    _, _, d = qf.simulation_moments(sims, n_real, csf_d=csf_d)
     gm = sims["gm_fraction"].astype(np.float64)
     n = len(gm)
     fn = rng.uniform(*fn_range, n)
@@ -268,14 +268,14 @@ def substitute_gm(sims, btens_real, csf_d, rng, fn_range, da_range):
 
 
 def remix_tissue(sims, n_real, b_real, rng, alpha, d_csf_gen, gm_range, f_new=None):
-    """Exact re-composition of each atom with new tissue fractions. Where the
+    """Exact re-composition of each simulation with new tissue fractions. Where the
     generator's GM fraction is < 0.01 its ball diffusivity is not resolvable
     from the probe column and is redrawn from the GM prior."""
     sig = sims["signals"].astype(np.float64)
     wm = sims["wm_fraction"].astype(np.float64)
     gm = sims["gm_fraction"].astype(np.float64)
     csf = sims["csf_fraction"].astype(np.float64)
-    _, _, d_gm_old = qf.atom_moments(sims, n_real, csf_d=d_csf_gen)
+    _, _, d_gm_old = qf.simulation_moments(sims, n_real, csf_d=d_csf_gen)
     d_gm = np.where(gm < 0.01, rng.uniform(*gm_range, len(gm)), d_gm_old)
     n = len(wm)
     if f_new is None:
@@ -353,9 +353,9 @@ def generate(model, n, seed, ncpu):
         csf_d = substitute_csf(sims, qs.N_COL, b_real, rng, *cfg["csf_d"], csf_d)
     if cfg.get("gm"):
         substitute_gm(sims, qs.BTENS, csf_d, rng, cfg["gm"]["fn"], cfg["gm"]["da"])
-    D6, M2, _ = qf.atom_moments(sims, qs.N_COL, csf_d=csf_d, gm_in_oracle=bool(cfg.get("gm")))
+    D6, M2, _ = qf.simulation_moments(sims, qs.N_COL, csf_d=csf_d, gm_in_oracle=bool(cfg.get("gm")))
     met = qf.qti_metrics_from_moments(D6, M2)
-    # atoms with (numerically) no WM have an isotropic mean tensor: FA is 0/0
+    # simulations with (numerically) no WM have an isotropic mean tensor: FA is 0/0
     met["fa"] = np.where(np.isfinite(met["fa"]), met["fa"], 0.0)
     out = {k: sims[k] for k in qs.STOCK + ("labels", "fraction_array", "ufa_wm")}
     for k in ("csf_d", "gm_fn", "gm_da", "gm_d_ec"):
@@ -382,7 +382,7 @@ if __name__ == "__main__":
     with open(f"{qs.ROOT}/results/gen_timings.jsonl", "a") as fh:
         fh.write(json.dumps(rec) + "\n")
     q = {k: out[f"q_{k}"] for k in ("ufa", "md", "c_md")}
-    print(f"{name}: {n} atoms (pool {n_pool}) in {timing['total_s']:.0f}s on {ncpu} cores; "
+    print(f"{name}: {n} simulations (pool {n_pool}) in {timing['total_s']:.0f}s on {ncpu} cores; "
           f"uFA median {np.nanmedian(q['ufa']):.3f}, MD median {np.nanmedian(q['md']):.2e}, "
           f"C_MD median {np.nanmedian(q['c_md']):.3f}; nonfinite labels "
           f"{int(sum((~np.isfinite(out[f'q_{k}'])).sum() for k in qf.METRICS))}", flush=True)

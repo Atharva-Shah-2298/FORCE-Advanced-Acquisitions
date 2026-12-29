@@ -19,11 +19,11 @@ def signal(b, f, d_star, d):
     return f[:, None] * np.exp(-np.outer(d_star, b)) + (1 - f)[:, None] * np.exp(-np.outer(d, b))
 
 
-def simulate_library(b, atoms, seed=0):
+def simulate_library(b, simulations, seed=0):
     rng = np.random.default_rng(seed)
-    f = rng.uniform(*F, atoms)
-    d_star = np.exp(rng.uniform(*np.log(D_STAR), atoms))
-    d = np.exp(rng.uniform(*np.log(D), atoms))
+    f = rng.uniform(*F, simulations)
+    d_star = np.exp(rng.uniform(*np.log(D_STAR), simulations))
+    d = np.exp(rng.uniform(*np.log(D), simulations))
     return {"signals": signal(b, f, d_star, d), "f": f, "D_star": d_star, "D": d}
 
 
@@ -43,10 +43,10 @@ def simulate_test_voxels(b, voxels=3000, seed=42):
 
 if __name__ == "__main__":
     ap = argparse.ArgumentParser()
-    ap.add_argument("--atoms", type=int, default=500_000)
+    ap.add_argument("--simulations", type=int, default=500_000)
     args = ap.parse_args()
     OUT.mkdir(exist_ok=True)
     b = np.loadtxt(get_fnames(name="ivim")[1])  # b-values of DIPY's IVIM dataset (s/mm^2)
-    np.savez(OUT / "library.npz", **{k: v.astype(np.float32) for k, v in simulate_library(b, args.atoms).items()})
+    np.savez(OUT / "library.npz", **{k: v.astype(np.float32) for k, v in simulate_library(b, args.simulations).items()})
     np.savez(OUT / "test_voxels.npz", **simulate_test_voxels(b))
-    print(f"IVIM library: {args.atoms} atoms x {len(b)} b-values -> {OUT / 'library.npz'}")
+    print(f"IVIM library: {args.simulations} simulations x {len(b)} b-values -> {OUT / 'library.npz'}")

@@ -31,7 +31,7 @@
    "total_s": 779.3407473564148
   },
   "library_generation_dipy": "1.13.0.dev0+git20261105.631bda8",
-  "atoms": 2000000,
+  "simulations": 2000000,
   "library_labels_s": 30.649422777001746,
   "library_s": 809.9901701334165,
   "force_fit": {

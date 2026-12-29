@@ -1,8 +1,8 @@
 """In-silico accuracy vs exact ground truth on the measured 121-volume protocol.
 
 Test sets (20k voxels each, exact QTI truth from DTD moments):
-  old-prior  atoms from the stock-prior generator (model 'default', seed 2)
-  new-prior  atoms from the new-prior generator (seed 2; library uses seed 1)
+  old-prior  simulations from the stock-prior generator (model 'default', seed 2)
+  new-prior  simulations from the new-prior generator (seed 2; library uses seed 1)
   ood        independent numpy generator of qti_lte_pte/eval_sim.py (Watson-
              dispersed stick+zeppelin, GM neurites + restricted-like slow
              soma ball D 0.1-0.4 + extracellular, free water 2.8-3.1) --
@@ -13,7 +13,7 @@ libraries; DIPY QTI WLS (all voxels) and SDPdc = QTI+ (3000-voxel subset).
 Metrics per parameter: MAE, RMSE, bias, Spearman rho, implausible fraction.
 
 Usage: sim.py OLD_LIB NEW_LIB NEW_MODEL NCPU
-  NEW_MODEL: a gen_lib.py model name, or lib:<name> = held-out atoms of the
+  NEW_MODEL: a gen_lib.py model name, or lib:<name> = held-out simulations of the
   new prior from a separately seeded library file (empirical-Bayes v4)
 """
 

@@ -179,7 +179,7 @@ def main(sp, do_render=True):
         "plot with .T and origin='lower'). Keys '<plane>__<map>' for plane in axial/coronal/sagittal "
         f"at anat indices x={x}, y={y}, z={z}. force_* = FORCE posterior means (k=50, beta=2000): "
         "fa, md, rd (mm2/s), nd (NDI), odi, wm/gm_fraction, fw (=csf_fraction, free water), ufa, "
-        "num_fibers (posterior mean), peak_count (fibres of best-match atom); "
+        "num_fibers (posterior mean), peak_count (fibres of best-match simulation); "
         "force_unc_iqr_<p> = weighted IQR of the 50 neighbours / library range (DIPY uncertainty_<p>); "
         "force_entropy = softmax-weight entropy (n_eff = exp(entropy)); force_ambiguity_global / "
         "force_uncertainty_global = DIPY score-based global indices. dti_* = WLS DTI comparator "

@@ -1,10 +1,10 @@
-"""Gates for the continuous forward model (fwd.py) and the v4 atoms (eb.py).
+"""Gates for the continuous forward model (fwd.py) and the v4 simulations (eb.py).
 
 G8  compartment formula == dipy.sims.voxel.multi_tensor with the measured
     b-tensors (no dispersion: c2 from the exact axis)
 G9  Watson quadrature (10 x 8 nodes) == Monte-Carlo Watson average (2e5
     rejection samples) for kappa in {1, 5, 30}
-G10 exact atom moments vs DIPY QTI-WLS on the noise-free atom signal
+G10 exact simulation moments vs DIPY QTI-WLS on the noise-free simulation signal
     (agreement expected up to b<=2000 cumulant truncation)
 """
 
@@ -54,7 +54,7 @@ P = E["params"]
 names = [str(x) for x in E["names"]]
 sig, D6s, M2s = [], [], []
 for i in range(400):
-    s_, D6, M2, _, _ = eb.atom(eb.jitter(P[i % len(P)], names, rng), names)
+    s_, D6, M2, _, _ = eb.simulation(eb.jitter(P[i % len(P)], names, rng), names)
     sig.append(s_)
     D6s.append(D6)
     M2s.append(M2)

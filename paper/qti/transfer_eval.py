@@ -8,7 +8,7 @@ Per method (FORCE libraries; QTI-WLS; QTI+ = SDPdc):
   lte2pte   fit b0 + LTE, predict all PTE volumes (FORCE only; QTI is not
             identifiable from LTE alone) + shape-blind baseline (LTE powder
             mean of the same shell)
-  rho       Spearman vs QTI+ (all 377 volumes) with QTI-apparent atom labels
+  rho       Spearman vs QTI+ (all 377 volumes) with QTI-apparent simulation labels
 Usage: transfer_eval.py Z NCPU LIB [LIB ...]
 """
 
@@ -93,7 +93,7 @@ for name in libs:
     t1 = time.time()
     f_all = qs.Force(L, np.ones(qs.N_COL, bool)).fit(V)
     tim[name] = {"cv_seconds_5_folds": t_cv, "full_fit_seconds": time.time() - t1, "cores": ncpu,
-                 "voxels": len(sel), "atoms": len(L["signals"])}
+                 "voxels": len(sel), "simulations": len(L["signals"])}
     rho = {}
     for k in qs.REPORT:
         for t, m in TIS.items():

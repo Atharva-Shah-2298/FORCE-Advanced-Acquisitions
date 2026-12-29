@@ -1,5 +1,5 @@
-"""A. library_cloud data (query voxel on axial slice z = 33, the slice of the Fig. 1 maps): stock DIPY FORCEModel on the stock-default-prior 500k-atom
-library (Kerkela LTE/PTE protocol, 121 vols), PCA embedding of the cosine-normalised atom
+"""A. library_cloud data (query voxel on axial slice z = 33, the slice of the Fig. 1 maps): stock DIPY FORCEModel on the stock-default-prior 500k-simulation
+library (Kerkela LTE/PTE protocol, 121 vols), PCA embedding of the cosine-normalised simulation
 signals, one real WM crossing voxel, its stock top-50 neighbours and softmax weights."""
 import json, os, sys
 for v in ("OMP_NUM_THREADS", "OPENBLAS_NUM_THREADS", "MKL_NUM_THREADS", "NUMEXPR_NUM_THREADS"):
@@ -58,16 +58,16 @@ yq = (q - mu) @ P3.T
 f1 = m.fit(V[i])
 params = ("wm_fraction", "gm_fraction", "csf_fraction", "nd", "dispersion", "num_fibers", "q_md", "q_fa", "q_ufa")
 out = {
-    "library": f"qti_stock/libs/{LIB}.npz: DIPY stock default prior (WM/GM/CSF Dirichlet(2,1,1), P(1,2,3 fibres)=(0.1,0.2,0.7)), {len(Xn)} atoms, Kerkela 2021 LTE/PTE protocol (b0 + 30 dirs x LTE/PTE x b1000/2000; 121 vols)",
+    "library": f"qti_stock/libs/{LIB}.npz: DIPY stock default prior (WM/GM/CSF Dirichlet(2,1,1), P(1,2,3 fibres)=(0.1,0.2,0.7)), {len(Xn)} simulations, Kerkela 2021 LTE/PTE protocol (b0 + 30 dirs x LTE/PTE x b1000/2000; 121 vols)",
     "matching": "dipy.reconst.force.FORCEModel as shipped: cosine top-k index, k=50, posterior_beta=2000, fibre-count penalty; weights = softmax(2000*(cos - penalty))",
-    "embedding": "PCA (SVD on 100k random atoms) of L2-normalised atom signals, mean-centred; all atoms + query projected with the same 3 components",
+    "embedding": "PCA (SVD on 100k random simulations) of L2-normalised simulation signals, mean-centred; all simulations + query projected with the same 3 components",
     "pca_explained_variance_ratio": evr,
     "query_voxel": {"dataset": "Kerkela 2021 LTE/PTE in-vivo brain (DIPY qte_lte_pte), audited 121-vol", "ijk": ijk.tolist(),
                      "dti_fa": float(qs.P["fa_dti"][vox]), "dti_md_mm2s": float(qs.P["md_dti"][vox]),
                      "posterior_mean": {p: float(np.asarray(getattr(f1, {"q_md": "md", "q_fa": "fa", "q_ufa": "ufa_voxel"}.get(p, p)))) for p in params},
                      "pca_xyz": yq.tolist()},
     "n_eff": neff,
-    "neighbours": [{"rank": r + 1, "atom": int(a), "cosine_minus_penalty": float(S[r]), "weight": float(W[r]),
+    "neighbours": [{"rank": r + 1, "simulation": int(a), "cosine_minus_penalty": float(S[r]), "weight": float(W[r]),
                     **{p: float(L[p][a]) for p in params}, "pca_xyz": Y[a].tolist()} for r, a in enumerate(nb)],
     "param_notes": "wm/gm/csf_fraction, nd (neurite density), dispersion (ODI), num_fibers: DIPY stock labels; q_md (mm2/s), q_fa, q_ufa: exact DTD labels",
 }

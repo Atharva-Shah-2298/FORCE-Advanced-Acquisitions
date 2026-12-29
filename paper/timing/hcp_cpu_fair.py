@@ -18,7 +18,7 @@ from pathlib import Path
 
 ap = argparse.ArgumentParser()
 ap.add_argument("--cores", type=int, default=12)
-ap.add_argument("--atoms", type=int, default=500000)
+ap.add_argument("--simulations", type=int, default=500000)
 ap.add_argument("--out", type=Path, required=True)
 ap.add_argument("--data", type=Path, required=True, help="output folder of hcp_prep_raw.py")
 ap.add_argument("--chunk", type=int, default=5000)
@@ -39,7 +39,7 @@ def sh(c):
 
 
 T = {"meta": {"host": platform.node(), "cpu": sh("grep -m1 'model name' /proc/cpuinfo | cut -d: -f2").strip(),
-              "cores": args.cores, "atoms": args.atoms, "dipy": dipy.__version__,
+              "cores": args.cores, "simulations": args.simulations, "dipy": dipy.__version__,
               "dipy_file": str(Path(dipy.__file__).resolve()),
               "start": time.strftime("%Y-%m-%d %H:%M:%S"),
               "load_at_start": os.getloadavg()},

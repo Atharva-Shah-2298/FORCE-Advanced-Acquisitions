@@ -6,7 +6,7 @@ water, each a set of diffusion tensors D_i with weights w_i. For a measurement w
     S = sum_i w_i exp(-B:D_i)
 
 The b-tensors are in the gradient table (gtab.btens). DIPY tabulates the fibre signals once as Chebyshev series in the
-diffusivity, so that each atom is a table look-up (dipy.sims.force.fiber_signal_table).
+diffusivity, so that each simulation is a table look-up (dipy.sims.force.fiber_signal_table).
 Labels: what DIPY's QTI reports for each noise-free signal, so that FORCE and QTI estimate the same quantity.
 """
 import argparse
@@ -35,15 +35,15 @@ def labels(signals):
 
 if __name__ == "__main__":
     ap = argparse.ArgumentParser()
-    ap.add_argument("--atoms", type=int, default=500_000)
+    ap.add_argument("--simulations", type=int, default=500_000)
     args = ap.parse_args()
     OUT.mkdir(exist_ok=True)
     gtab, _ = load_gradients()
     t = time.time()
-    sims = generate_force_simulations(gtab, num_simulations=args.atoms, num_cpus=os.cpu_count(), seed=1, compute_dti=False,
+    sims = generate_force_simulations(gtab, num_simulations=args.simulations, num_cpus=os.cpu_count(), seed=1, compute_dti=False,
                                       diffusivity_config=DIFFUSIVITIES, verbose=False)
     library = {k: np.array(sims[k], dtype=np.float32) for k in ("signals", "num_fibers")}
-    print(f"QTI: {args.atoms} atoms x {len(gtab.bvals)} measurements simulated in {time.time() - t:.0f} s", flush=True)
+    print(f"QTI: {args.simulations} simulations x {len(gtab.bvals)} measurements simulated in {time.time() - t:.0f} s", flush=True)
     with ProcessPoolExecutor(os.cpu_count()) as pool:
         parts = list(pool.map(labels, np.array_split(library["signals"], 4 * os.cpu_count())))
     for m in parts[0]:

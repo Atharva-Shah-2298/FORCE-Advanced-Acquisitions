@@ -1,7 +1,7 @@
 {
  "meta": {
   "rep": 1,
-  "atoms": 500000,
+  "simulations": 500000,
   "cpus": 12,
   "dipy": "1.13.0.dev0+git20261213.a960304",
   "dipy_file": "site-packages/dipy/__init__.py",
@@ -21,7 +21,7 @@
   "args": {
    "rep": "1",
    "out_root": "results/hcp_cpu_fair",
-   "atoms": "500000",
+   "simulations": "500000",
    "voxels": "None",
    "cpus": "12",
    "variants": "cpu",

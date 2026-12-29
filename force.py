@@ -2,7 +2,7 @@
 
 For each voxel, DIPY finds the k library signals most similar to the measured signal (cosine similarity; exact top-k
 search, pruned with a low-rank bound) and turns the similarities into weights (softmax, sharpness beta). An estimate is the weighted mean of the parameter over those k
-atoms; its uncertainty is the weighted interquartile range (IQR).
+simulations; its uncertainty is the weighted interquartile range (IQR).
 
 `dipy` here is the installed DIPY package (https://dipy.org), not a folder of this repository.
 """
@@ -15,7 +15,7 @@ from dipy.reconst.force import (FORCEFit, FORCEModel, compute_microstructure_unc
 def match(library, data, k=50, beta=2000.0, chunk=20_000):
     """Estimate the parameters of every voxel.
 
-    library : dict with "signals" (atoms x measurements) and one array per parameter (atoms). Optional "num_fibers":
+    library : dict with "signals" (simulations x measurements) and one array per parameter (simulations). Optional "num_fibers":
         DIPY then subtracts 1e-5 per fibre from the similarity.
     data : array (voxels x measurements), measurements in the order of library["signals"]
     Returns a dict: "<parameter>" (estimate) and "<parameter>_iqr" (uncertainty), one value per voxel.
@@ -30,7 +30,7 @@ def match(library, data, k=50, beta=2000.0, chunk=20_000):
 
         @staticmethod
         def _posterior_params_batched(neighbors, W, d, lib_idx):
-            # neighbors, W : (voxels x k) index and weight of the matched atoms
+            # neighbors, W : (voxels x k) index and weight of the matched simulations
             out = {"predicted_signal": posterior_mean_signal(d["signals"], W, neighbors)}
             for n in names:
                 values = d[n][neighbors]

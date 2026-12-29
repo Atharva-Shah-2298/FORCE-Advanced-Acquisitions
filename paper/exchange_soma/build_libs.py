@@ -1,4 +1,4 @@
-"""Build the 500k-atom FORCE libraries with graymatter_swissknife's own forward models."""
+"""Build the 500k-simulation FORCE libraries with graymatter_swissknife's own forward models."""
 import json
 import sys
 import time
@@ -17,8 +17,8 @@ for model in models:
     S = C.clean_signals(model, X)
     dt = time.perf_counter() - t0
     np.savez(f'{C.WS}/libs/{model}_lib.npz', X=X, clean=S.astype(np.float32), sigma=sigma)
-    tim[model] = {'seconds': dt, 'atoms': len(X), 'cores': C.NCORES,
-                  'us_per_atom_wall': dt / len(X) * 1e6, 'n_features': S.shape[1]}
+    tim[model] = {'seconds': dt, 'simulations': len(X), 'cores': C.NCORES,
+                  'us_per_simulation_wall': dt / len(X) * 1e6, 'n_features': S.shape[1]}
     print(model, tim[model], flush=True)
     json.dump(tim, open(f'{C.WS}/results/timing_libs_{"_".join(models)}.json', 'w'), indent=1)
 print('ALL DONE')

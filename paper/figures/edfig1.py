@@ -65,7 +65,7 @@ def crop_box(mask, pad=1):
 
 q = np.load(QTI / "maps_slice.npz")
 qm = json.load(open(QTI / "metrics.json"))
-# FORCE maps: DIPY master, 500,000 atoms on the measured b-tensors, broadened diffusivity ranges,
+# FORCE maps: DIPY master, 500,000 simulations on the measured b-tensors, broadened diffusivity ranges,
 # QTI-apparent labels (qti_master_btens.py; maps_slice_z33.npz = the same slice and voxels)
 MQ = np.load(QTI / "master_btens" / "maps_slice_z33.npz")
 MJ = json.load(open(QTI / "master_btens" / "timings.json"))["wide"]

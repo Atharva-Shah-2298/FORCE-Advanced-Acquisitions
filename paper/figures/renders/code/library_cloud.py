@@ -1,8 +1,8 @@
 """A. library_cloud: the FORCE retrieval step made visible.
 
 Input: out/library_cloud/embedding.npz + topk_neighbours.json written by lib_data.py
-(stock DIPY FORCEModel, stock-default-prior library of 500k atoms, Kerkela LTE/PTE protocol,
-PCA of L2-normalised atom signals; one real WM crossing voxel; stock top-50 + softmax weights).
+(stock DIPY FORCEModel, stock-default-prior library of 500k simulations, Kerkela LTE/PTE protocol,
+PCA of L2-normalised simulation signals; one real WM crossing voxel; stock top-50 + softmax weights).
 Renders: hero (whole library, oblique) and zoom (neighbourhood), transparent background.
 """
 import os
@@ -16,8 +16,8 @@ from rcommon import PAL, Renderer, icosphere, merge, mesh, rgb, tube
 OUT = ""  # PUT PATH HERE: folder for the images and arrays written by this script
 COLOR_BY, VMIN, VMAX = "wm_fraction", 0.0, 1.0
 N_SHOW = 120_000
-N_ZOOM = 3500  # local library atoms drawn around the query in the zoom
-FADE = 0.5  # far atoms mixed with up to 50 % white (light depth fade)
+N_ZOOM = 3500  # local library simulations drawn around the query in the zoom
+FADE = 0.5  # far simulations mixed with up to 50 % white (light depth fade)
 VERM = PAL["force"]
 
 
@@ -89,12 +89,12 @@ if __name__ == "__main__":
     ctr = (np.percentile(Y, 0.5, 0) + np.percentile(Y, 99.5, 0)) / 2
     VIEWS = {
         "hero": dict(view=np.array([-0.55, -0.62, -0.56]), up=(0, 0, 1), centre=ctr, radius=0.62,
-                     r_atom=0.0024, r_q=0.024, r_nb=(0.0025, 0.0078), r_line=0.0009, region=None, halo=20),
+                     r_simulation=0.0024, r_q=0.024, r_nb=(0.0025, 0.0078), r_line=0.0009, region=None, halo=20),
         "zoom": dict(view=np.array([-0.55, -0.62, -0.56]), up=(0, 0, 1), centre=None, radius=None,
-                     r_atom=0.00075, r_q=0.0075, r_nb=(0.0011, 0.0036), r_line=0.00022, region=True, halo=14),
+                     r_simulation=0.00075, r_q=0.0075, r_nb=(0.0011, 0.0036), r_line=0.00022, region=True, halo=14),
     }
     meta = {"colour_by": COLOR_BY, "cmap": "viridis", "vmin": VMIN, "vmax": VMAX,
-            "depth_fade": f"atoms mixed with white by up to {FADE:.0%} with depth along the view",
+            "depth_fade": f"simulations mixed with white by up to {FADE:.0%} with depth along the view",
             "embedding": J["embedding"], "pca_explained_variance_ratio": J["pca_explained_variance_ratio"],
             "views": {}}
     for name, P in VIEWS.items():
@@ -116,9 +116,9 @@ if __name__ == "__main__":
         if P["region"]:  # soft spherical vignette of the local library
             rr = np.clip(np.linalg.norm(pts - centre, axis=1) / dist[idx].max(), 0, 1)[:, None]
             cols = cols * (1 - 0.55 * rr ** 2) + 0.55 * rr ** 2
-        # layer 1: library atoms
+        # layer 1: library simulations
         R = Renderer(size=(3400, 3400), ssaa=2)
-        R.add(sphere_cloud(pts, P["r_atom"], cols))
+        R.add(sphere_cloud(pts, P["r_simulation"], cols))
         R.camera(centre, vd, P["up"], rad)
         cloud = R.shot(None, crop=False)
         # layer 2: query + top-k (own depth buffer, composited on top so it is never buried)
@@ -140,11 +140,11 @@ if __name__ == "__main__":
         R.camera(centre, vd, P["up"], rad)
         hi_img = R.shot(None, crop=False)
         out = composite(cloud, hi_img, halo_px=P["halo"])
-        for nm, im in (("", out), ("_layer_atoms", cloud), ("_layer_topk", hi_img)):
+        for nm, im in (("", out), ("_layer_simulations", cloud), ("_layer_topk", hi_img)):
             im = im.crop(BOX(out)) if True else im
             im.save(f"{OUT}/library_{name}{nm}.png")
         print(name, out.crop(BOX(out)).size)
         meta["views"][name] = {"view_dir_pca": vd.tolist(), "up_pca": list(P["up"]),
                                "centre_pca": np.asarray(centre).tolist(), "radius": float(rad),
-                               "n_atoms_drawn": int(len(idx) + len(nb))}
+                               "n_simulations_drawn": int(len(idx) + len(nb))}
     json.dump(meta, open(f"{OUT}/render_meta.json", "w"), indent=1)

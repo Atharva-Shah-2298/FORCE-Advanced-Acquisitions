@@ -21,7 +21,7 @@ and hours of computing. To simulate, match and check the results, use the folder
 - Paths are left empty. Search for `PUT PATH HERE`: the comment on that line says which data go there
 - Extra packages: `ray`, `psutil`, `threadpoolctl`, `tqdm`, `svgutils`, `fury`, `h5py`, `scikit-image`, `cvxpy`
 
-DIPY: the version in `requirements.txt`. Exception: the scripts for the earlier 2-million-atom QTI library (`gen_lib.py`,
+DIPY: the version in `requirements.txt`. Exception: the scripts for the earlier 2-million-simulation QTI library (`gen_lib.py`,
 `qti_force.py`, `sim.py`, `validate_gen.py`, for Fig. 1e, Fig. 2d and Extended Data Fig. 1b-d) were run
 with DIPY commit 631bda8, before the Chebyshev generator, and need its function `dipy.sims._multi_tensor_omp.multi_tensor`.
 

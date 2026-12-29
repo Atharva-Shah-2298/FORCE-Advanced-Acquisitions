@@ -26,7 +26,7 @@ sys.path.insert(0, str(HERE))
 ap = argparse.ArgumentParser()
 ap.add_argument('--rep', type=int, required=True)
 ap.add_argument('--out-root', type=Path, default=HERE.parent / 'results' / 'pr_runs')
-ap.add_argument('--atoms', type=int, default=500000)
+ap.add_argument('--simulations', type=int, default=500000)
 ap.add_argument('--voxels', type=int, default=None, help='debug: limit fitted voxels')
 ap.add_argument('--cpus', type=int, default=24)
 ap.add_argument('--variants', default='cpu,gpu,acc')
@@ -72,7 +72,7 @@ def sh(cmd):
 
 
 meta = {
-    'rep': args.rep, 'atoms': args.atoms, 'cpus': args.cpus,
+    'rep': args.rep, 'simulations': args.simulations, 'cpus': args.cpus,
     'dipy': dipy.__version__, 'dipy_file': str(Path(dipy.__file__).resolve()),
     'dipy_force_py_sha1': sh(f'sha1sum {sims_force.__file__}').split()[0],
     'worktree_head': sh(f'git -C {args.worktree} rev-parse HEAD'),
@@ -150,7 +150,7 @@ sims_force.fiber_signal_table = _timed_table
 tqdm.tqdm = TimedBar
 with rec.stage('generate_total') as st:
     simulations = sims_force.generate_force_simulations(
-        gtab, num_simulations=args.atoms, num_cpus=args.cpus, batch_size=args.batch,
+        gtab, num_simulations=args.simulations, num_cpus=args.cpus, batch_size=args.batch,
         compute_dti=True, compute_dki=True, verbose=False)
 tqdm.tqdm = _orig_tqdm
 sims_force.fiber_signal_table = _orig_table
@@ -177,7 +177,7 @@ gc.collect()
 with rec.stage('io_read_library'):
     sim = load_force_simulations(lib_path)
 sim = {k: np.asarray(v) for k, v in sim.items()}
-assert sim['signals'].shape == (args.atoms, bvals.size)
+assert sim['signals'].shape == (args.simulations, bvals.size)
 if not args.keep_library:
     lib_path.unlink()
 

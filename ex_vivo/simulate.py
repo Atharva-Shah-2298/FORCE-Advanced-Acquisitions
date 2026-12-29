@@ -26,13 +26,13 @@ if __name__ == "__main__":
     ap = argparse.ArgumentParser()
     ap.add_argument("specimen", nargs="?", default="pig", choices=RANGES)
     ap.add_argument("--data", type=Path, default=HERE / "data" / "pig_slice.npz", help="npz with bvals and bvecs")
-    ap.add_argument("--atoms", type=int, default=500_000)
+    ap.add_argument("--simulations", type=int, default=500_000)
     args = ap.parse_args()
     d, t = np.load(args.data), time.time()
     gtab = gradient_table(d["bvals"], bvecs=d["bvecs"], b0_threshold=50)
-    sims = generate_force_simulations(gtab, num_simulations=args.atoms, num_cpus=os.cpu_count(), compute_dti=True,
+    sims = generate_force_simulations(gtab, num_simulations=args.simulations, num_cpus=os.cpu_count(), compute_dti=True,
                                       verbose=False, diffusivity_config=RANGES[args.specimen])
     (HERE / "output").mkdir(exist_ok=True)
     np.savez(HERE / "output" / "library.npz", **{k: np.array(sims[k], dtype=np.float32) for k in
              ("signals", "num_fibers", "md", "fa", "nd", "dispersion", "wm_fraction", "gm_fraction", "csf_fraction")})
-    print(f"Ex vivo library ({args.specimen}): {args.atoms} atoms in {time.time() - t:.0f} s -> {HERE / 'output' / 'library.npz'}")
+    print(f"Ex vivo library ({args.specimen}): {args.simulations} simulations in {time.time() - t:.0f} s -> {HERE / 'output' / 'library.npz'}")

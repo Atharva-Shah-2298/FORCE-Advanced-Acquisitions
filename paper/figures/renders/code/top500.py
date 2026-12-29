@@ -21,6 +21,6 @@ nb = nb[0]
 order = np.argsort(-cos, kind="stable")  # stock retrieval ranks by cosine; the penalty enters the softmax only
 nb, cos = nb[order], cos[order]
 S = cos - m._penalty_array[nb]
-nb50 = np.array([n["atom"] for n in t["neighbours"]])
+nb50 = np.array([n["simulation"] for n in t["neighbours"]])
 print("top50 same set:", set(nb[:50].tolist()) == set(nb50.tolist()), "cos50", cos[49], "cos51", cos[50], "cos500", cos[-1])
-np.savez_compressed(f"{OUT}/top500.npz", atom=nb, cos=cos, score=S, q_ufa=L["q_ufa"][nb], ufa_range=np.array([L["q_ufa"].min(), L["q_ufa"].max()]))
+np.savez_compressed(f"{OUT}/top500.npz", simulation=nb, cos=cos, score=S, q_ufa=L["q_ufa"][nb], ufa_range=np.array([L["q_ufa"].min(), L["q_ufa"].max()]))

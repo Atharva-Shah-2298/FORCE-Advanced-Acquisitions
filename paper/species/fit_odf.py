@@ -1,8 +1,8 @@
 """Re-run the stock FORCE fit (identical call to fit_force.py) to keep the posterior fODF.
 
-The first run (fit_force.py) saved the maps and the best-match-atom peaks but dropped the
+The first run (fit_force.py) saved the maps and the best-match-simulation peaks but dropped the
 posterior ODF that FORCE computes in posterior mode (sum over the k=50 neighbours of the
-softmax weight x each atom's max-normalised ODF on the 362-direction library sphere).
+softmax weight x each simulation's max-normalised ODF on the 362-direction library sphere).
 Here the same model (same library seed 2298, same priors, k=50, beta=2000, penalty 1e-5) is
 re-fitted and DIPY's stock `force_peaks` converts that posterior ODF to SH (order 8,
 descoteaux07 legacy basis). The FORCE FA map is re-derived and compared to the saved one to
@@ -86,7 +86,7 @@ def main(sp):
         "what": "SH (order 8, descoteaux07 legacy basis, DIPY force_peaks) of the FORCE posterior "
                 "ODF: sum_i w_i * ODF_i / max over the k=50 neighbours, library sphere 362 dirs",
         "settings": {"n_neighbors": 50, "posterior_beta": 2000.0, "penalty": 1e-5,
-                     "library_atoms": 500_000, "library_seed": 2298, "priors": priors},
+                     "library_simulations": 500_000, "library_seed": 2298, "priors": priors},
         "refit_fa_max_abs_diff_vs_first_run": float(np.max(np.abs(fa - fa_old))),
         "load_s": t_load, "library_generation_s": t_gen, "fit_s": t_fit,
         "fit_cores": N_WORKERS, "sh_conversion_s": t_sh, "save_s": t_save, "voxels": int(n),
